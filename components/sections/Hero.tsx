@@ -43,19 +43,19 @@ const HEAD_Y = RING.cy + RING.r * Math.sin(HEAD_ANGLE);
 // pairs at matching heights so the two sides always read as level; `i >> 1`
 // gives the pair, which also drives the float phase so a pair can't drift out
 // of alignment mid-animation.
-// Below lg the stage is only ~335px across and the ring fills its middle, so
-// the two side pairs sit clear of it — above the ring's top (13.6% of the
-// frame) and below its bottom (68.7%) — rather than at the mid-height the wide
-// stage can afford.
+// The ring occupies 13.6%–68.7% of the frame's height. Below lg the pills flank
+// its upper and lower quarters, where it has narrowed enough to leave room:
+// pushed outside that band they detach from the artwork, reading as though they
+// belong to whatever sits above or below the stage.
 const orbitPos = [
-  { at: "left-0 top-[2%] lg:top-[8%]" },
-  { at: "right-0 top-[2%] lg:top-[8%]" },
-  { at: "left-0 top-[70%] lg:-left-5 lg:top-[52%]" },
-  { at: "right-0 top-[70%] lg:-right-5 lg:top-[52%]" },
+  { at: "left-0 top-[16%] lg:top-[8%]" },
+  { at: "right-0 top-[16%] lg:top-[8%]" },
+  { at: "left-0 top-[55%] lg:-left-5 lg:top-[52%]" },
+  { at: "right-0 top-[55%] lg:-right-5 lg:top-[52%]" },
   // Centred under the artwork. The pull-back is a motion value rather than a
   // `-translate-x-1/2` class because framer-motion owns this element's
   // transform for the entrance, and a class would just be overwritten.
-  { at: "left-1/2 top-[86%] lg:top-[82%]", centre: true },
+  { at: "left-1/2 top-[76%] lg:top-[82%]", centre: true },
 ];
 
 export function Hero() {
