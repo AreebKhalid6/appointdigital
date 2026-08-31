@@ -52,10 +52,14 @@ export const hero = {
     { value: "24/7", label: "Support Available", icon: "/images/icons/support.svg" },
   ],
   // Pills that float around the 3D artwork
+  // Order matters: entries 0/1 and 2/3 become the mirrored left/right pairs
+  // flanking the artwork, so each pair holds two labels of similar length. Pair
+  // a long label with a short one and the gap between them stops being centred
+  // on the artwork, which makes the centred pill below read as off-centre.
   orbits: [
     { label: "Web Development", icon: "Globe" },
-    { label: "Mobile Apps", icon: "Smartphone" },
     { label: "eCommerce Stores", icon: "ShoppingCart" },
+    { label: "Mobile Apps", icon: "Smartphone" },
     { label: "UI/UX Design", icon: "Palette" },
     { label: "Custom Software", icon: "Code2" },
   ],
