@@ -4,35 +4,39 @@
  */
 
 export const nav = [
-  { label: "Home", href: "/" },
+  // `icon` names resolve through components/ui/Icon.tsx; the mobile menu draws
+  // one per row instead of the plain text list the desktop dropdown uses.
+  { label: "Home", href: "/", icon: "House" },
   {
     label: "Services",
     href: "/services",
+    icon: "LayoutGrid",
     children: [
-      { label: "Logo Design & Branding", href: "/services/branding" },
-      { label: "Website Design", href: "/services/website-design" },
-      { label: "eCommerce Development", href: "/services/ecommerce" },
-      { label: "Mobile App Development", href: "/services/mobile-apps" },
-      { label: "Custom Software", href: "/services/software" },
-      { label: "Digital Marketing", href: "/services/marketing" },
+      { label: "Logo Design & Branding", href: "/services/branding", icon: "PenTool" },
+      { label: "Website Design", href: "/services/website-design", icon: "MonitorSmartphone" },
+      { label: "eCommerce Development", href: "/services/ecommerce", icon: "ShoppingBag" },
+      { label: "Mobile App Development", href: "/services/mobile-apps", icon: "Smartphone" },
+      { label: "Custom Software", href: "/services/software", icon: "Braces" },
+      { label: "Digital Marketing", href: "/services/marketing", icon: "TrendingUp" },
     ],
   },
   {
     label: "Packages",
     href: "/packages",
+    icon: "Package",
     children: [
-      { label: "Logo Design Packages", href: "/packages/logo" },
-      { label: "Website Packages", href: "/packages/website" },
-      { label: "eCommerce Packages", href: "/packages/ecommerce" },
-      { label: "Mobile App Packages", href: "/packages/mobile" },
-      { label: "Software Packages", href: "/packages/software" },
-      { label: "Marketing Packages", href: "/packages/marketing" },
+      { label: "Logo Design Packages", href: "/packages/logo", icon: "Palette" },
+      { label: "Website Packages", href: "/packages/website", icon: "LayoutTemplate" },
+      { label: "eCommerce Packages", href: "/packages/ecommerce", icon: "ShoppingCart" },
+      { label: "Mobile App Packages", href: "/packages/mobile", icon: "TabletSmartphone" },
+      { label: "Software Packages", href: "/packages/software", icon: "Boxes" },
+      { label: "Marketing Packages", href: "/packages/marketing", icon: "Megaphone" },
     ],
   },
-  { label: "Our Work", href: "/our-work" },
-  { label: "About Us", href: "/about" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Our Work", href: "/our-work", icon: "FolderOpen" },
+  { label: "About Us", href: "/about", icon: "Users" },
+  { label: "Blog", href: "/blog", icon: "Newspaper" },
+  { label: "Contact", href: "/contact", icon: "MessageSquare" },
 ] as const;
 
 export const hero = {

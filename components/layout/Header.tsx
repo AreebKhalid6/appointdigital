@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, type Variants } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import { ArrowUpRight, ChevronDown, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -23,7 +23,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the drawer is open, and let Escape close it.
+  // Lock body scroll while the menu is open, and let Escape close it.
   useEffect(() => {
     if (!mobileOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
@@ -35,18 +35,25 @@ export function Header() {
     };
   }, [mobileOpen]);
 
-  // The accordion is shared with the desktop hover menu, so a group left open
-  // in one shouldn't be sitting open the next time the other is used.
-  const closeDrawer = () => {
+  // The accordion state is shared with the desktop hover menu, so a group left
+  // open in one shouldn't be sitting open the next time the other is used.
+  const closeMenu = () => {
     setMobileOpen(false);
     setOpenGroup(null);
   };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
+      {/*
+        The bar sits above the overlay rather than under it, so the toggle stays
+        put and morphs in place instead of the panel needing a close button of
+        its own. backdrop-filter lives here and not on <header>, because there
+        it would make the header the containing block for the overlay's fixed
+        positioning and trap the whole menu inside these 72px.
+      */}
       <div
         className={cn(
-          "relative z-10 transition-all duration-300",
+          "relative z-20 transition-all duration-300",
           scrolled || mobileOpen
             ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl"
             : "bg-transparent",
@@ -105,69 +112,70 @@ export function Header() {
               <Button href="/contact" size="sm" arrow className="hidden sm:inline-flex">
                 Get A Free Quote
               </Button>
-
-              {/*
-                The bars morph into a cross rather than swapping icons, so the
-                button reads as one control in both states.
-              */}
-              <button
-                type="button"
-                onClick={() => (mobileOpen ? closeDrawer() : setMobileOpen(true))}
-                className="relative grid size-11 place-items-center rounded-2xl border border-white/15 bg-white/5 text-white backdrop-blur transition-colors hover:border-white/30 lg:hidden"
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileOpen}
-              >
-                <AnimatePresence initial={false} mode="wait">
-                  {mobileOpen ? (
-                    <motion.span
-                      key="close"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                    >
-                      <X className="size-5" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="open"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                    >
-                      <Menu className="size-5" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </button>
+              <MenuToggle
+                open={mobileOpen}
+                onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
+              />
             </div>
           </div>
         </Container>
       </div>
 
-      <MobileDrawer
+      <MobileMenu
         open={mobileOpen}
         openGroup={openGroup}
         setOpenGroup={setOpenGroup}
-        onClose={closeDrawer}
+        onClose={closeMenu}
       />
     </header>
   );
 }
 
-// Each row waits on the one above it, so the list resolves top-down instead of
-// the whole panel appearing at once.
+/**
+ * Two rules that cross into an X. Drawn rather than swapped between two icons
+ * so the shape moves continuously and the control reads as one object.
+ */
+function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
+  const bar = "absolute h-[1.5px] rounded-full bg-white";
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={open ? "Close menu" : "Open menu"}
+      aria-expanded={open}
+      aria-controls="mobile-menu"
+      className="relative grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition-colors hover:border-white/35 lg:hidden"
+    >
+      <motion.span
+        className={bar}
+        animate={{ y: open ? 0 : -4, rotate: open ? 45 : 0, width: 18 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.span
+        className={bar}
+        animate={{ y: open ? 0 : 4, rotate: open ? -45 : 0, width: open ? 18 : 12 }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </button>
+  );
+}
+
+// The panel opens as a circle growing out of the toggle — 88% across, level
+// with the middle of the 72px bar — rather than sliding in from an edge.
+const REVEAL_FROM = "circle(0% at 88% 36px)";
+const REVEAL_TO = "circle(150% at 88% 36px)";
+
+// Rows resolve top-down instead of the whole list arriving at once.
 const ROW: Variants = {
-  hidden: { opacity: 0, x: 24 },
+  hidden: { opacity: 0, y: 18 },
   show: (i: number) => ({
     opacity: 1,
-    x: 0,
-    transition: { delay: 0.12 + i * 0.045, duration: 0.35, ease: [0.22, 1, 0.36, 1] },
+    y: 0,
+    transition: { delay: 0.16 + i * 0.05, duration: 0.42, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
-function MobileDrawer({
+function MobileMenu({
   open,
   openGroup,
   setOpenGroup,
@@ -178,53 +186,55 @@ function MobileDrawer({
   setOpenGroup: (v: string | null) => void;
   onClose: () => void;
 }) {
+  const reduceMotion = useReducedMotion();
+  const reveal = reduceMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : {
+        initial: { clipPath: REVEAL_FROM },
+        animate: { clipPath: REVEAL_TO },
+        exit: { clipPath: REVEAL_FROM },
+      };
+
   return (
     <AnimatePresence>
       {open && (
-        <>
-          {/* Scrim. Tapping anywhere off the panel closes it. */}
-          <motion.button
-            type="button"
-            aria-label="Close menu"
-            onClick={onClose}
-            className="fixed inset-0 z-0 cursor-default bg-ink-950/60 backdrop-blur-sm lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+        <motion.div
+          id="mobile-menu"
+          className="fixed inset-0 z-10 overflow-hidden bg-ink-950 lg:hidden"
+          {...reveal}
+          transition={{ duration: 0.55, ease: [0.83, 0, 0.17, 1] }}
+        >
+          {/* The hero's own violet/magenta bloom, so the panel belongs to it. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-24 -top-16 size-80 rounded-full opacity-60 blur-[100px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(124,58,237,0.75), rgba(217,70,239,0.3) 55%, transparent 72%)",
+            }}
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -bottom-24 -left-20 size-72 rounded-full opacity-50 blur-[110px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(33,150,243,0.6), rgba(124,58,237,0.25) 55%, transparent 72%)",
+            }}
           />
 
-          <motion.div
-            id="mobile-menu"
-            className="fixed inset-y-0 right-0 z-10 flex w-[86%] max-w-sm flex-col overflow-hidden border-l border-white/10 bg-ink-950/95 backdrop-blur-2xl lg:hidden"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 34 }}
-          >
-            {/* Same violet bloom the hero uses, so the panel belongs to the page. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full opacity-50 blur-[90px]"
-              style={{
-                background:
-                  "radial-gradient(circle, rgba(124,58,237,0.6), rgba(217,70,239,0.25) 55%, transparent 72%)",
-              }}
-            />
-
-            <div className="relative flex h-[72px] shrink-0 items-center justify-between px-6">
-              <Logo />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close menu"
-                className="grid size-9 place-items-center rounded-xl border border-white/15 bg-white/5 text-white/80 transition-colors hover:text-white"
+          <div className="no-scrollbar relative flex h-full flex-col overflow-y-auto pb-8 pt-[72px]">
+            <Container>
+              <motion.p
+                custom={0}
+                variants={ROW}
+                initial="hidden"
+                animate="show"
+                className="flex items-center justify-center gap-2 pb-3 pt-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white/35"
               >
-                <X className="size-4.5" />
-              </button>
-            </div>
+                <Sparkles className="size-3 text-brand-magenta" />
+                Menu
+              </motion.p>
 
-            <nav className="no-scrollbar relative flex-1 overflow-y-auto px-6 pb-6">
               <ul>
                 {nav.map((item, i) => {
                   const children = "children" in item ? item.children : undefined;
@@ -232,43 +242,50 @@ function MobileDrawer({
                   return (
                     <motion.li
                       key={item.label}
-                      custom={i}
+                      custom={i + 1}
                       variants={ROW}
                       initial="hidden"
                       animate="show"
-                      className="border-b border-white/[0.07] last:border-0"
+                      className="border-b border-white/[0.06] last:border-0"
                     >
-                      <div className="flex items-center">
+                      <div className="flex items-center gap-3">
                         <Link
                           href={item.href}
                           onClick={onClose}
-                          className={cn(
-                            "group flex flex-1 items-center gap-3 py-4 text-[17px] font-semibold tracking-[-0.01em] transition-colors",
-                            item.label === "Home"
-                              ? "text-gradient"
-                              : "text-white/85 hover:text-white",
-                          )}
+                          className="group flex flex-1 items-center gap-3.5 py-3.5 text-left"
                         >
-                          {/* Index rail — gives the list a rhythm the old one lacked. */}
-                          <span className="w-6 shrink-0 text-[10px] font-bold tabular-nums text-white/25">
-                            0{i + 1}
+                          <span
+                            className={cn(
+                              "grid size-10 shrink-0 place-items-center rounded-2xl border transition-colors",
+                              item.label === "Home"
+                                ? "border-transparent bg-brand-gradient text-white"
+                                : "border-white/10 bg-white/[0.04] text-brand-magenta group-hover:border-white/25",
+                            )}
+                          >
+                            <Icon name={item.icon} className="size-[18px]" strokeWidth={1.9} />
                           </span>
-                          {item.label}
-                          <ArrowUpRight className="size-4 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-60" />
+
+                          <span className="flex-1 text-[17px] font-semibold tracking-[-0.01em] text-white/90 group-hover:text-white">
+                            {item.label}
+                          </span>
+
+                          {!children && (
+                            <ArrowUpRight className="size-4 shrink-0 text-white/25 transition-colors group-hover:text-white/70" />
+                          )}
                         </Link>
 
                         {children && (
                           <button
                             type="button"
                             onClick={() => setOpenGroup(expanded ? null : item.label)}
-                            className={cn(
-                              "grid size-8 shrink-0 place-items-center rounded-lg border transition-colors",
-                              expanded
-                                ? "border-transparent bg-brand-gradient text-white"
-                                : "border-white/12 text-white/50",
-                            )}
                             aria-label={`Toggle ${item.label} submenu`}
                             aria-expanded={expanded}
+                            className={cn(
+                              "grid size-8 shrink-0 place-items-center rounded-full border transition-colors",
+                              expanded
+                                ? "border-transparent bg-white text-ink-950"
+                                : "border-white/12 text-white/45",
+                            )}
                           >
                             <ChevronDown
                               className={cn(
@@ -280,30 +297,35 @@ function MobileDrawer({
                         )}
                       </div>
 
+                      {/* Children read as a tile grid rather than an indented list. */}
                       <AnimatePresence initial={false}>
                         {children && expanded && (
-                          <motion.ul
+                          <motion.div
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            {/* The rule lines the children up under the label. */}
-                            <div className="ml-6 border-l border-white/10 pb-3 pl-4">
+                            <ul className="grid grid-cols-2 gap-2 pb-4 pt-0.5">
                               {children.map((child) => (
                                 <li key={child.label}>
                                   <Link
                                     href={child.href}
                                     onClick={onClose}
-                                    className="block py-2 text-[13.5px] text-white/50 transition-colors hover:text-brand-magenta"
+                                    className="flex h-full items-center gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-2.5 text-left transition-colors hover:border-brand-violet/50 hover:bg-white/[0.06]"
                                   >
-                                    {child.label}
+                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-violet/25 text-brand-magenta">
+                                      <Icon name={child.icon} className="size-3.5" />
+                                    </span>
+                                    <span className="text-[11.5px] font-medium leading-tight text-white/70">
+                                      {child.label}
+                                    </span>
                                   </Link>
                                 </li>
                               ))}
-                            </div>
-                          </motion.ul>
+                            </ul>
+                          </motion.div>
                         )}
                       </AnimatePresence>
                     </motion.li>
@@ -312,19 +334,19 @@ function MobileDrawer({
               </ul>
 
               <motion.div
-                custom={nav.length}
+                custom={nav.length + 1}
                 variants={ROW}
                 initial="hidden"
                 animate="show"
-                className="mt-7 space-y-3"
+                className="mt-7 grid gap-2.5"
               >
                 <Button href="/contact" arrow className="w-full" onClick={onClose}>
-                  Get A Free Quote
+                  Start Your Project
                 </Button>
 
                 <a
                   href={`tel:${footer.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 transition-colors hover:border-white/25"
+                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors hover:border-white/25"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-violet/25 text-brand-magenta">
                     <Phone className="size-4" />
@@ -341,15 +363,13 @@ function MobileDrawer({
               </motion.div>
 
               <motion.div
-                custom={nav.length + 1}
+                custom={nav.length + 2}
                 variants={ROW}
                 initial="hidden"
                 animate="show"
-                className="mt-7 border-t border-white/[0.07] pt-5"
+                className="mt-7 border-t border-white/[0.06] pt-5"
               >
-                {/* Five 36px icons plus the region line don't fit on one row at
-                    this panel width, so they stack rather than crowd. */}
-                <div className="flex gap-2">
+                <div className="flex justify-center gap-2">
                   {footer.socials.map((s) => (
                     <a
                       key={s.label}
@@ -361,13 +381,13 @@ function MobileDrawer({
                     </a>
                   ))}
                 </div>
-                <p className="mt-4 text-[10.5px] text-white/30">
-                  {footer.regions.join(" · ")} &nbsp;·&nbsp; {footer.copyright}
+                <p className="mt-4 text-center text-[10.5px] text-white/30">
+                  {footer.regions.join(" · ")}
                 </p>
               </motion.div>
-            </nav>
-          </motion.div>
-        </>
+            </Container>
+          </div>
+        </motion.div>
       )}
     </AnimatePresence>
   );
