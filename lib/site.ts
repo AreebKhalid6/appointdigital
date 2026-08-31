@@ -156,12 +156,12 @@ export const work = {
   cta: { label: "View All Projects", href: "/our-work" },
   // `image` points at the 4:3 project artwork in public/images/work/.
   items: [
-    { title: "Fintech Platform", category: "Web Application", filter: "Website", image: "/images/work/fintech-platform.svg" },
-    { title: "Restaurant Website", category: "Web Development", filter: "Website", image: "/images/work/restaurant-website.svg" },
-    { title: "Fashion eCommerce", category: "eCommerce Development", filter: "eCommerce", image: "/images/work/fashion-ecommerce.svg" },
-    { title: "Healthcare Portal", category: "Web Development", filter: "Website", image: "/images/work/healthcare-portal.svg" },
-    { title: "SaaS Dashboard", category: "Software Development", filter: "Software", image: "/images/work/saas-dashboard.svg" },
-    { title: "Mobile Application", category: "Mobile Development", filter: "Mobile App", image: "/images/work/mobile-app.svg" },
+    { title: "Fintech Platform", category: "Web Application", filter: "Website", image: "/images/work/fintech-platform.jpg" },
+    { title: "Restaurant Website", category: "Web Development", filter: "Website", image: "/images/work/restaurant-website.jpg" },
+    { title: "Fashion eCommerce", category: "eCommerce Development", filter: "eCommerce", image: "/images/work/fashion-ecommerce.jpg" },
+    { title: "Healthcare Portal", category: "Web Development", filter: "Website", image: "/images/work/healthcare-portal.jpg" },
+    { title: "SaaS Dashboard", category: "Software Development", filter: "Software", image: "/images/work/saas-dashboard.jpg" },
+    { title: "Mobile Application", category: "Mobile Development", filter: "Mobile App", image: "/images/work/mobile-app.jpg" },
   ],
 };
 
@@ -285,7 +285,7 @@ export const blog = {
       tag: "Design",
       readTime: "5 min read",
       slug: "website-design-trends-2026",
-      cover: "/images/blog/website-design-trends-2026.svg",
+      cover: "/images/blog/website-design-trends-2026.jpg",
     },
     {
       day: "09",
@@ -294,7 +294,7 @@ export const blog = {
       tag: "Development",
       readTime: "6 min read",
       slug: "ai-future-of-ecommerce",
-      cover: "/images/blog/ai-future-of-ecommerce.svg",
+      cover: "/images/blog/ai-future-of-ecommerce.jpg",
     },
     {
       day: "03",
@@ -303,7 +303,7 @@ export const blog = {
       tag: "Technology",
       readTime: "4 min read",
       slug: "custom-software-to-scale",
-      cover: "/images/blog/custom-software-to-scale.svg",
+      cover: "/images/blog/custom-software-to-scale.jpg",
     },
     {
       day: "30",
@@ -312,7 +312,7 @@ export const blog = {
       tag: "Marketing",
       readTime: "7 min read",
       slug: "seo-strategies-that-convert",
-      cover: "/images/blog/seo-strategies-that-convert.svg",
+      cover: "/images/blog/seo-strategies-that-convert.jpg",
     },
   ],
 };

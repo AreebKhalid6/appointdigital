@@ -137,7 +137,7 @@ export function Hero() {
           </motion.div>
 
           {/* ---- 3D artwork + orbiting pills ---- */}
-          <div className="relative mx-auto hidden w-full max-w-lg lg:block xl:max-w-2xl 2xl:max-w-3xl">
+          <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-2xl 2xl:max-w-3xl">
             {/*
               Both layers carry real alpha — the render is glow-on-black, so
               the black is absence of light, not background — which lets the
@@ -146,7 +146,7 @@ export function Hero() {
               reads larger without squeezing the neighbouring columns.
             */}
             <motion.div
-              className="relative -mx-6 aspect-[5/4] w-[calc(100%+3rem)] xl:-mx-10 xl:w-[calc(100%+5rem)]"
+              className="relative aspect-[5/4] w-full lg:-mx-6 lg:w-[calc(100%+3rem)] xl:-mx-10 xl:w-[calc(100%+5rem)]"
               animate={reduceMotion ? undefined : { y: [0, -4, 0, 4, 0] }}
               transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
             >
@@ -155,7 +155,7 @@ export function Hero() {
                 alt="Appoint Digital 3D logo on a glowing podium"
                 fill
                 priority
-                sizes="(min-width: 1536px) 48rem, (min-width: 1280px) 42rem, 34rem"
+                sizes="(min-width: 1536px) 48rem, (min-width: 1280px) 42rem, (min-width: 1024px) 34rem, 90vw"
                 className="object-contain"
               />
 
@@ -341,12 +341,15 @@ export function Hero() {
                   aria-hidden
                   fill
                   priority
-                  sizes="(min-width: 1536px) 19rem, (min-width: 1280px) 17rem, 14rem"
+                  sizes="(min-width: 1536px) 19rem, (min-width: 1280px) 17rem, (min-width: 1024px) 14rem, 36vw"
                   className="object-contain"
                 />
               </motion.div>
             </motion.div>
 
+            {/*
+              On lg+ the pills ring the artwork at the measured positions above.
+            */}
             {hero.orbits.map((o, i) => {
               // A mirrored pair shares its entrance delay and float phase, so
               // the left and right pills stay level with each other instead of
@@ -355,30 +358,34 @@ export function Hero() {
               return (
                 <motion.div
                   key={o.label}
-                  className={`absolute ${orbitPos[i].at}`}
+                  className={`absolute hidden lg:block ${orbitPos[i].at}`}
                   initial={{ opacity: 0, scale: 0.85, x: orbitPos[i].centre ? "-50%" : 0 }}
                   animate={{ opacity: 1, scale: 1, x: orbitPos[i].centre ? "-50%" : 0 }}
                   transition={{ delay: 0.5 + pair * 0.14, duration: 0.5 }}
                 >
-                  <motion.div
-                    animate={reduceMotion ? undefined : { y: [0, pair % 2 ? 9 : -9, 0] }}
-                    transition={{
-                      duration: 4.4 + pair * 0.6,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-800/80 px-3 py-2 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md"
-                  >
-                    <span className="grid size-7 place-items-center rounded-lg bg-brand-violet/30 text-brand-magenta">
-                      <Icon name={o.icon} className="size-3.5" />
-                    </span>
-                    <span className="whitespace-nowrap text-[11px] font-medium text-white/90">
-                      {o.label}
-                    </span>
-                  </motion.div>
+                  <OrbitPill orbit={o} pair={pair} reduceMotion={reduceMotion} />
                 </motion.div>
               );
             })}
+
+            {/*
+              Below lg the stage is only a few hundred pixels across, so those
+              same positions would drop the side pills straight onto the ring.
+              They wrap into a row beneath the art instead — same pills, same
+              float, laid out somewhere they can actually be read.
+            */}
+            <div className="mt-6 flex flex-wrap justify-center gap-2 lg:hidden">
+              {hero.orbits.map((o, i) => (
+                <motion.div
+                  key={o.label}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5 + (i >> 1) * 0.14, duration: 0.5 }}
+                >
+                  <OrbitPill orbit={o} pair={i >> 1} reduceMotion={reduceMotion} />
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           {/* ---- Quote form ---- */}
@@ -392,5 +399,32 @@ export function Hero() {
         </div>
       </Container>
     </section>
+  );
+}
+
+// One orbiting pill. Shared by both layouts so the desktop ring and the mobile
+// row can never drift apart in styling; only the positioning around it differs.
+function OrbitPill({
+  orbit,
+  pair,
+  reduceMotion,
+}: {
+  orbit: (typeof hero.orbits)[number];
+  pair: number;
+  reduceMotion: boolean | null;
+}) {
+  return (
+    <motion.div
+      animate={reduceMotion ? undefined : { y: [0, pair % 2 ? 9 : -9, 0] }}
+      transition={{ duration: 4.4 + pair * 0.6, repeat: Infinity, ease: "easeInOut" }}
+      className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-800/80 px-3 py-2 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md"
+    >
+      <span className="grid size-7 place-items-center rounded-lg bg-brand-violet/30 text-brand-magenta">
+        <Icon name={orbit.icon} className="size-3.5" />
+      </span>
+      <span className="whitespace-nowrap text-[11px] font-medium text-white/90">
+        {orbit.label}
+      </span>
+    </motion.div>
   );
 }
