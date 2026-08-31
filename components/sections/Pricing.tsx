@@ -27,7 +27,7 @@ export function Pricing() {
           <div
             role="tablist"
             aria-label="Billing period"
-            className="flex shrink-0 rounded-full border border-mist-200 bg-white p-1"
+            className="mx-auto flex shrink-0 rounded-full border border-mist-200 bg-white p-1 lg:mx-0"
           >
             {pricing.toggle.map((t) => (
               <button
@@ -66,7 +66,7 @@ export function Pricing() {
                   </span>
                 )}
 
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-center gap-2.5 lg:justify-start">
                   <span className={`grid size-9 place-items-center rounded-xl ${tints[p.tint]}`}>
                     <Icon name={p.icon} className="size-4" strokeWidth={2} />
                   </span>
@@ -86,7 +86,7 @@ export function Pricing() {
 
                 <ul className="mt-5 flex-1 space-y-2.5">
                   {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-[12.5px] text-slate-body">
+                    <li key={f} className="flex items-start justify-center gap-2 text-[12.5px] text-slate-body lg:justify-start">
                       <Check className="mt-0.5 size-3.5 shrink-0 text-brand-violet" strokeWidth={3} />
                       {f}
                     </li>

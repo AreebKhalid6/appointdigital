@@ -27,13 +27,13 @@ export function Services() {
           {services.items.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.06}>
               <article className="card-light group flex h-full flex-col rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-violet/30 hover:shadow-[0_20px_50px_-24px_rgba(124,58,237,0.45)]">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-center lg:justify-between">
                   <span
                     className={`grid size-11 place-items-center rounded-xl ${tints[s.tint]}`}
                   >
                     <Icon name={s.icon} className="size-5" strokeWidth={2} />
                   </span>
-                  <ArrowRight className="size-4 -translate-x-1 text-brand-violet opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                  <ArrowRight className="hidden size-4 -translate-x-1 text-brand-violet opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 lg:block" />
                 </div>
 
                 <h3 className="mt-5 text-[15px] font-bold leading-snug text-slate-heading">
@@ -42,7 +42,7 @@ export function Services() {
 
                 <ul className="mt-4 flex-1 space-y-2">
                   {s.points.map((p) => (
-                    <li key={p} className="flex items-start gap-2 text-[12.5px] text-slate-body">
+                    <li key={p} className="flex items-start justify-center gap-2 text-[12.5px] text-slate-body lg:justify-start">
                       <Check className="mt-0.5 size-3.5 shrink-0 text-brand-violet" strokeWidth={3} />
                       {p}
                     </li>
@@ -51,7 +51,7 @@ export function Services() {
 
                 <Link
                   href={s.href}
-                  className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-bold text-slate-heading transition-colors hover:text-brand-violet"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 text-[12.5px] font-bold text-slate-heading transition-colors hover:text-brand-violet lg:justify-start"
                 >
                   Learn More
                   <ArrowRight className="size-3.5 text-brand-magenta" strokeWidth={2.5} />

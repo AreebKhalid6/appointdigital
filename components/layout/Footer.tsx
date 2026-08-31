@@ -14,7 +14,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-5 max-w-xs text-[13.5px] leading-relaxed">{footer.blurb}</p>
-            <div className="mt-6 flex gap-2.5">
+            <div className="mt-6 flex justify-center gap-2.5 lg:justify-start">
               {footer.socials.map((s) => (
                 <a
                   key={s.label}
@@ -78,7 +78,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center gap-4 border-t border-white/8 py-7 text-[12.5px] md:flex-row md:justify-between">
           <p>{footer.copyright}</p>
-          <p className="flex items-center gap-2.5">
+          <p className="flex items-center justify-center gap-2.5 lg:justify-start">
             {footer.regions.map((r, i) => (
               <span key={r} className="flex items-center gap-2.5">
                 {i > 0 && <span className="text-white/20">|</span>}
@@ -88,7 +88,7 @@ export function Footer() {
           </p>
           <a
             href={`tel:${footer.phone.replace(/\s/g, "")}`}
-            className="flex items-center gap-2 transition-colors hover:text-white"
+            className="flex items-center justify-center gap-2 transition-colors hover:text-white lg:justify-start"
           >
             <Phone className="size-3.5" />
             {footer.phone}

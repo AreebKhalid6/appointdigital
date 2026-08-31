@@ -137,3 +137,26 @@
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Below lg every section collapses to a single column, and left-aligned copy
+ * under a centred hero read as unmoored — so the whole page centres there and
+ * the multi-column desktop layout keeps its left alignment. Scoped to main and
+ * footer: the header's drawer is a nav list and stays left-aligned.
+ *
+ * Fields are excluded because centred typing is disorienting, and marquee /
+ * filter rails because they scroll rather than wrap.
+ */
+@media (max-width: 1023.98px) {
+  main,
+  footer {
+    text-align: center;
+  }
+
+  main :is(input, textarea, select),
+  footer :is(input, textarea, select),
+  main .no-scrollbar,
+  footer .no-scrollbar {
+    text-align: left;
+  }
+}

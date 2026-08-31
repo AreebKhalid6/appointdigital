@@ -102,11 +102,11 @@ export function CtaBanner() {
                 </form>
               )}
 
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+              <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
                 {ctaBanner.assurances.map((a) => (
                   <li
                     key={a}
-                    className="flex items-center gap-1.5 text-[11.5px] font-medium text-white/80"
+                    className="flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-white/80"
                   >
                     <span className="size-1.5 rounded-full bg-white/70" />
                     {a}

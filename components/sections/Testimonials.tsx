@@ -17,7 +17,7 @@ export function Testimonials() {
               <span className="text-gradient">{testimonials.titleGradient}</span>
             </h2>
 
-            <div className="mt-6 flex items-center gap-3">
+            <div className="mt-6 flex items-center justify-center gap-3 lg:justify-start">
               <span className="text-[32px] font-extrabold leading-none text-slate-heading">
                 {testimonials.rating}
               </span>
@@ -36,11 +36,11 @@ export function Testimonials() {
             {testimonials.items.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.1}>
                 <figure className="card-light flex h-full flex-col rounded-2xl p-5">
-                  <Quote className="size-6 fill-rose-400 text-rose-400" />
+                  <Quote className="mx-auto size-6 shrink-0 fill-rose-400 text-rose-400 lg:mx-0" />
                   <blockquote className="mt-4 flex-1 text-[13px] leading-relaxed text-slate-body">
                     {t.quote}
                   </blockquote>
-                  <figcaption className="mt-5 flex items-center gap-3 border-t border-mist-200 pt-4">
+                  <figcaption className="mt-5 flex items-center justify-center gap-3 border-t border-mist-200 pt-4 lg:justify-start">
                     <span
                       className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-400 to-blue-400 text-[13px] font-bold text-white"
                       aria-hidden

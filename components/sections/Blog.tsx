@@ -21,7 +21,7 @@ export function Blog() {
           </div>
           <Link
             href={blog.cta.href}
-            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-brand-violet transition-colors hover:text-brand-purple"
+            className="inline-flex items-center justify-center gap-1.5 text-[13px] font-semibold text-brand-violet transition-colors hover:text-brand-purple lg:justify-start"
           >
             {blog.cta.label}
             <ArrowRight className="size-3.5" strokeWidth={2.5} />
@@ -56,7 +56,7 @@ export function Blog() {
                   </h3>
                 </Link>
 
-                <p className="mt-2.5 flex items-center gap-2 text-[11.5px]">
+                <p className="mt-2.5 flex items-center justify-center gap-2 text-[11.5px] lg:justify-start">
                   <span className="font-semibold text-brand-violet">{post.tag}</span>
                   <span className="text-mist-300">•</span>
                   <span className="text-slate-body">{post.readTime}</span>

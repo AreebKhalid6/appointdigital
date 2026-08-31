@@ -43,15 +43,19 @@ const HEAD_Y = RING.cy + RING.r * Math.sin(HEAD_ANGLE);
 // pairs at matching heights so the two sides always read as level; `i >> 1`
 // gives the pair, which also drives the float phase so a pair can't drift out
 // of alignment mid-animation.
+// Below lg the stage is only ~335px across and the ring fills its middle, so
+// the two side pairs sit clear of it — above the ring's top (13.6% of the
+// frame) and below its bottom (68.7%) — rather than at the mid-height the wide
+// stage can afford.
 const orbitPos = [
-  { at: "left-0 top-[8%]" },
-  { at: "right-0 top-[8%]" },
-  { at: "-left-5 top-[52%]" },
-  { at: "-right-5 top-[52%]" },
+  { at: "left-0 top-[2%] lg:top-[8%]" },
+  { at: "right-0 top-[2%] lg:top-[8%]" },
+  { at: "left-0 top-[70%] lg:-left-5 lg:top-[52%]" },
+  { at: "right-0 top-[70%] lg:-right-5 lg:top-[52%]" },
   // Centred under the artwork. The pull-back is a motion value rather than a
   // `-translate-x-1/2` class because framer-motion owns this element's
   // transform for the entrance, and a class would just be overwritten.
-  { at: "left-1/2 top-[82%]", centre: true },
+  { at: "left-1/2 top-[86%] lg:top-[82%]", centre: true },
 ];
 
 export function Hero() {
@@ -77,7 +81,7 @@ export function Hero() {
         <div className="grid items-center gap-10 py-14 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-6 lg:py-20">
           {/* ---- Copy column ---- */}
           <motion.div
-            className="order-2 min-w-0 lg:order-1"
+            className="min-w-0"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -98,11 +102,11 @@ export function Hero() {
               ))}
             </h1>
 
-            <p className="mt-5 max-w-md text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-5 max-w-md text-[14.5px] leading-relaxed text-white/55 lg:mx-0">
               {hero.body}
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Button href={hero.primaryCta.href} size="lg" arrow>
                 {hero.primaryCta.label}
               </Button>
@@ -114,7 +118,7 @@ export function Hero() {
             {/* Stat strip — icons are the supplied brand SVGs */}
             <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
               {hero.stats.map((s) => (
-                <div key={s.label} className="flex items-center gap-2.5">
+                <div key={s.label} className="flex items-center justify-center gap-2.5 lg:justify-start">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={s.icon}
@@ -138,7 +142,7 @@ export function Hero() {
           </motion.div>
 
           {/* ---- 3D artwork + orbiting pills ---- */}
-          <div className="relative order-1 mx-auto w-full min-w-0 max-w-sm sm:max-w-md lg:order-2 lg:max-w-lg xl:max-w-2xl 2xl:max-w-3xl">
+          <div className="relative mx-auto w-full min-w-0 max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-2xl 2xl:max-w-3xl">
             {/*
               Both layers carry real alpha — the render is glow-on-black, so
               the black is absence of light, not background — which lets the
@@ -348,9 +352,6 @@ export function Hero() {
               </motion.div>
             </motion.div>
 
-            {/*
-              On lg+ the pills ring the artwork at the measured positions above.
-            */}
             {hero.orbits.map((o, i) => {
               // A mirrored pair shares its entrance delay and float phase, so
               // the left and right pills stay level with each other instead of
@@ -359,7 +360,7 @@ export function Hero() {
               return (
                 <motion.div
                   key={o.label}
-                  className={`absolute hidden lg:block ${orbitPos[i].at}`}
+                  className={`absolute ${orbitPos[i].at}`}
                   initial={{ opacity: 0, scale: 0.85, x: orbitPos[i].centre ? "-50%" : 0 }}
                   animate={{ opacity: 1, scale: 1, x: orbitPos[i].centre ? "-50%" : 0 }}
                   transition={{ delay: 0.5 + pair * 0.14, duration: 0.5 }}
@@ -368,31 +369,11 @@ export function Hero() {
                 </motion.div>
               );
             })}
-
-            {/*
-              Below lg the stage is only a few hundred pixels across, so those
-              same positions would drop the side pills straight onto the ring.
-              They wrap into a row beneath the art instead — same pills, same
-              float, laid out somewhere they can actually be read.
-            */}
-            <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto px-5 sm:flex-wrap sm:justify-center sm:px-0 lg:hidden">
-              {hero.orbits.map((o, i) => (
-                <motion.div
-                  key={o.label}
-                  className="shrink-0"
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.5 + (i >> 1) * 0.14, duration: 0.5 }}
-                >
-                  <OrbitPill orbit={o} pair={i >> 1} reduceMotion={reduceMotion} />
-                </motion.div>
-              ))}
-            </div>
           </div>
 
           {/* ---- Quote form ---- */}
           <motion.div
-            className="order-3 min-w-0"
+            className="min-w-0"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
@@ -420,12 +401,12 @@ function OrbitPill({
     <motion.div
       animate={reduceMotion ? undefined : { y: [0, pair % 2 ? 9 : -9, 0] }}
       transition={{ duration: 4.4 + pair * 0.6, repeat: Infinity, ease: "easeInOut" }}
-      className="flex items-center gap-2 rounded-2xl border border-white/15 bg-ink-800/80 px-3 py-2 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md"
+      className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-ink-800/85 px-2 py-1.5 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.9)] backdrop-blur-md lg:gap-2 lg:rounded-2xl lg:px-3 lg:py-2"
     >
-      <span className="grid size-7 place-items-center rounded-lg bg-brand-violet/30 text-brand-magenta">
-        <Icon name={orbit.icon} className="size-3.5" />
+      <span className="grid size-5 place-items-center rounded-md bg-brand-violet/30 text-brand-magenta lg:size-7 lg:rounded-lg">
+        <Icon name={orbit.icon} className="size-2.5 lg:size-3.5" />
       </span>
-      <span className="whitespace-nowrap text-[11px] font-medium text-white/90">
+      <span className="whitespace-nowrap text-[9px] font-medium text-white/90 lg:text-[11px]">
         {orbit.label}
       </span>
     </motion.div>

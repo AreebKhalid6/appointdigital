@@ -34,7 +34,7 @@ export function WhyUs() {
             {why.pillars.map((p, i) => (
               <Reveal key={p.title} delay={i * 0.08}>
                 <article className="card-light h-full rounded-2xl p-5 transition-shadow hover:shadow-[0_18px_44px_-24px_rgba(16,16,48,0.28)]">
-                  <span className="grid size-10 place-items-center rounded-xl bg-violet-100 text-brand-violet">
+                  <span className="mx-auto grid size-10 place-items-center rounded-xl bg-violet-100 text-brand-violet lg:mx-0">
                     <Icon name={p.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <h3 className="mt-4 text-[15px] font-bold text-slate-heading">
