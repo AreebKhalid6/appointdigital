@@ -63,55 +63,21 @@ export function Header() {
           <div className="flex h-[72px] items-center justify-between gap-4">
             <Logo />
 
-            {/* Desktop nav */}
-            <nav className="hidden items-center gap-7 lg:flex">
-              {nav.map((item) => {
-                const children = "children" in item ? item.children : undefined;
-                return (
-                  <div
-                    key={item.label}
-                    className="relative"
-                    onMouseEnter={() => children && setOpenGroup(item.label)}
-                    onMouseLeave={() => setOpenGroup(null)}
-                  >
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-1 text-sm font-medium transition-colors",
-                        item.label === "Home"
-                          ? "text-brand-magenta"
-                          : "text-white/75 hover:text-white",
-                      )}
-                    >
-                      {item.label}
-                      {children && <ChevronDown className="size-3.5 opacity-70" />}
-                    </Link>
-
-                    {children && openGroup === item.label && (
-                      <div className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-4">
-                        <ul className="card-dark overflow-hidden rounded-2xl p-2 shadow-2xl shadow-black/50">
-                          {children.map((child) => (
-                            <li key={child.label}>
-                              <Link
-                                href={child.href}
-                                className="block rounded-xl px-3.5 py-2.5 text-[13px] text-white/70 transition-colors hover:bg-white/8 hover:text-white"
-                              >
-                                {child.label}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
+            <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
             <div className="flex items-center gap-3">
-              <Button href="/contact" size="sm" arrow className="hidden sm:inline-flex">
-                Get A Free Quote
-              </Button>
+              {/*
+                Below lg the menu carries its own "Start Your Project" CTA, so a
+                second quote button in the bar is the same ask twice. The
+                wrapper owns the breakpoint because Button hard-codes
+                `inline-flex`, and a `hidden` handed to it through className
+                loses to that in the cascade instead of overriding it.
+              */}
+              <div className="hidden lg:block">
+                <Button href="/contact" size="sm" arrow>
+                  Get A Free Quote
+                </Button>
+              </div>
               <MenuToggle
                 open={mobileOpen}
                 onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
@@ -128,6 +94,146 @@ export function Header() {
         onClose={closeMenu}
       />
     </header>
+  );
+}
+
+/**
+ * The wide nav. Items are pills with a single highlight that slides between
+ * them, and a group opens a panel of icon tiles built from the same nav data
+ * the mobile menu draws — so a service looks the same wherever it appears.
+ */
+function DesktopNav({
+  openGroup,
+  setOpenGroup,
+}: {
+  openGroup: string | null;
+  setOpenGroup: (v: string | null) => void;
+}) {
+  const [hovered, setHovered] = useState<string | null>(null);
+
+  return (
+    <nav
+      className="hidden items-center lg:flex"
+      onMouseLeave={() => {
+        setHovered(null);
+        setOpenGroup(null);
+      }}
+    >
+      {nav.map((item) => {
+        const children = "children" in item ? item.children : undefined;
+        const active = item.label === "Home";
+        const open = openGroup === item.label;
+
+        return (
+          <div
+            key={item.label}
+            className="relative"
+            onMouseEnter={() => {
+              setHovered(item.label);
+              // Entering an item with no children also dismisses whichever
+              // panel was open, so one can't linger under a different label.
+              setOpenGroup(children ? item.label : null);
+            }}
+            onFocus={() => children && setOpenGroup(item.label)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setOpenGroup(null);
+              }
+            }}
+          >
+            {/* One shared pill that travels, rather than a fade per item. */}
+            {hovered === item.label && (
+              <motion.span
+                layoutId="navHover"
+                aria-hidden
+                className="absolute inset-0 rounded-full bg-white/[0.07]"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
+
+            <Link
+              href={item.href}
+              className={cn(
+                "relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors",
+                active || hovered === item.label ? "text-white" : "text-white/70",
+              )}
+            >
+              {item.label}
+              {children && (
+                <ChevronDown
+                  className={cn(
+                    "size-3.5 opacity-60 transition-transform duration-300",
+                    open && "rotate-180",
+                  )}
+                />
+              )}
+              {active && (
+                <span
+                  aria-hidden
+                  className="bg-brand-gradient absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full"
+                />
+              )}
+            </Link>
+
+            <AnimatePresence>
+              {children && open && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 6 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  // The padding, not a margin, keeps the pointer inside the
+                  // hover region while it crosses from the label to the panel.
+                  className="absolute left-1/2 top-full w-[33rem] -translate-x-1/2 pt-4"
+                >
+                  <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-ink-900/95 p-3 shadow-2xl shadow-black/60 backdrop-blur-2xl">
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full opacity-50 blur-[70px]"
+                      style={{
+                        background:
+                          "radial-gradient(circle, rgba(124,58,237,0.8), transparent 70%)",
+                      }}
+                    />
+
+                    <ul className="relative grid grid-cols-2 gap-1">
+                      {children.map((child) => (
+                        <li key={child.label}>
+                          <Link
+                            href={child.href}
+                            className="group/i flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-white/[0.06]"
+                          >
+                            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-violet/20 text-brand-magenta transition-colors group-hover/i:bg-brand-violet/40">
+                              <Icon name={child.icon} className="size-4" strokeWidth={1.9} />
+                            </span>
+                            <span className="text-[13px] font-medium leading-tight text-white/75 transition-colors group-hover/i:text-white">
+                              {child.label}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="relative mt-2 flex items-center justify-between rounded-2xl bg-white/[0.03] px-4 py-3">
+                      <span className="text-[11.5px] text-white/45">
+                        Not sure which one you need?
+                      </span>
+                      <Link
+                        href={item.href}
+                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-magenta transition-colors hover:text-white"
+                      >
+                        View all {item.label}
+                        <ArrowUpRight className="size-3.5" strokeWidth={2.5} />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </nav>
   );
 }
 

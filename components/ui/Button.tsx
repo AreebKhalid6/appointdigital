@@ -4,6 +4,10 @@ import { cn } from "@/lib/utils";
 
 type Variant = "gradient" | "dark" | "outline" | "outline-dark" | "ghost";
 
+// `cn` concatenates rather than merging, so a display utility passed through
+// `className` sits alongside this `inline-flex` and the cascade — not argument
+// order — picks the winner. `hidden` handed in here loses. Wrap the button in
+// an element that carries the breakpoint instead.
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet";
 
