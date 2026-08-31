@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Variant = "gradient" | "dark" | "outline" | "outline-dark" | "ghost";
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-violet";
+
+const sizes = {
+  sm: "h-9 px-4 text-[13px]",
+  md: "h-11 px-6 text-sm",
+  lg: "h-[52px] px-7 text-[15px]",
+};
+
+const variants: Record<Variant, string> = {
+  gradient:
+    "bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.7)] hover:shadow-[0_12px_32px_-8px_rgba(124,58,237,0.9)] hover:-translate-y-0.5",
+  dark: "bg-ink-900 text-white hover:bg-ink-800 hover:-translate-y-0.5",
+  outline:
+    "border border-mist-300 bg-white text-slate-heading hover:border-brand-violet hover:text-brand-violet",
+  "outline-dark":
+    "border border-white/25 text-white hover:border-white/60 hover:bg-white/5",
+  ghost: "text-brand-violet hover:gap-3",
+};
+
+export function Button({
+  href,
+  children,
+  variant = "gradient",
+  size = "md",
+  arrow = false,
+  className,
+  type,
+  ...rest
+}: {
+  href?: string;
+  children: React.ReactNode;
+  variant?: Variant;
+  size?: keyof typeof sizes;
+  arrow?: boolean;
+  className?: string;
+  type?: "button" | "submit";
+} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  const classes = cn(base, sizes[size], variants[variant], className);
+  const inner = (
+    <>
+      {children}
+      {arrow && <ArrowRight className="size-4 shrink-0" strokeWidth={2.5} />}
+    </>
+  );
+
+  if (href) {
+    return (
+      <Link href={href} className={classes}>
+        {inner}
+      </Link>
+    );
+  }
+  return (
+    <button type={type ?? "button"} className={classes} {...rest}>
+      {inner}
+    </button>
+  );
+}

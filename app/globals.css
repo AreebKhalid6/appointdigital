@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Brand palette (sampled from the Appoint Digital design) ---- */
+  --color-brand-purple: #a020f0;
+  --color-brand-violet: #7c3aed;
+  --color-brand-indigo: #6366f1;
+  --color-brand-blue: #2196f3;
+  --color-brand-cyan: #22d3ee;
+  --color-brand-magenta: #d946ef;
+
+  /* Dark sections */
+  --color-ink-950: #05050c;
+  --color-ink-900: #0a0a18;
+  --color-ink-850: #0d0d1f;
+  --color-ink-800: #12122b;
+  --color-ink-700: #1c1c3d;
+  --color-ink-600: #2a2a52;
+
+  /* Light sections */
+  --color-mist-50: #fafaff;
+  --color-mist-100: #f4f4fb;
+  --color-mist-200: #ececf6;
+  --color-mist-300: #dedeee;
+
+  --color-slate-body: #5b5b76;
+  --color-slate-heading: #0f0f2d;
+
+  /* Type */
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * {
+    border-color: color-mix(in oklab, var(--color-ink-600) 30%, transparent);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-mist-50);
+    color: var(--color-slate-body);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-brand-violet) 30%, transparent);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  /* Gradient text used across every section heading */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-purple),
+      var(--color-brand-violet) 45%,
+      var(--color-brand-blue)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-brand-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-violet),
+      var(--color-brand-purple) 50%,
+      var(--color-brand-blue)
+    );
+  }
+
+  .bg-brand-gradient-soft {
+    background-image: linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--color-brand-violet) 12%, transparent),
+      color-mix(in oklab, var(--color-brand-blue) 12%, transparent)
+    );
+  }
+
+  /* Glow behind the hero artwork and dark-section accents */
+  .glow-violet {
+    box-shadow: 0 0 90px -10px color-mix(in oklab, var(--color-brand-violet) 65%, transparent);
+  }
+
+  .card-light {
+    background: #fff;
+    border: 1px solid var(--color-mist-200);
+    box-shadow: 0 1px 2px rgba(16, 16, 48, 0.04), 0 8px 24px -12px rgba(16, 16, 48, 0.1);
+  }
+
+  .card-dark {
+    background: color-mix(in oklab, var(--color-ink-800) 70%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-ink-600) 60%, transparent);
+    backdrop-filter: blur(12px);
+  }
+
+  /* Hides scrollbar on the filter/marquee rails */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Trust-bar marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
