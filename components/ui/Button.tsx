@@ -32,6 +32,7 @@ export function Button({
   arrow = false,
   className,
   type,
+  onClick,
   ...rest
 }: {
   href?: string;
@@ -41,7 +42,10 @@ export function Button({
   arrow?: boolean;
   className?: string;
   type?: "button" | "submit";
-} & React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  // Widened past the button element so a link-rendered Button can carry one
+  // too — the mobile drawer needs its CTA to close the drawer as it navigates.
+  onClick?: React.MouseEventHandler<HTMLElement>;
+} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "onClick">) {
   const classes = cn(base, sizes[size], variants[variant], className);
   const inner = (
     <>
@@ -52,13 +56,13 @@ export function Button({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} className={classes} onClick={onClick}>
         {inner}
       </Link>
     );
   }
   return (
-    <button type={type ?? "button"} className={classes} {...rest}>
+    <button type={type ?? "button"} className={classes} onClick={onClick} {...rest}>
       {inner}
     </button>
   );

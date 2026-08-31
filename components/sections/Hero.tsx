@@ -77,6 +77,7 @@ export function Hero() {
         <div className="grid items-center gap-10 py-14 lg:grid-cols-[0.95fr_1.15fr_0.8fr] lg:gap-6 lg:py-20">
           {/* ---- Copy column ---- */}
           <motion.div
+            className="order-2 min-w-0 lg:order-1"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -137,7 +138,7 @@ export function Hero() {
           </motion.div>
 
           {/* ---- 3D artwork + orbiting pills ---- */}
-          <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-lg xl:max-w-2xl 2xl:max-w-3xl">
+          <div className="relative order-1 mx-auto w-full min-w-0 max-w-sm sm:max-w-md lg:order-2 lg:max-w-lg xl:max-w-2xl 2xl:max-w-3xl">
             {/*
               Both layers carry real alpha — the render is glow-on-black, so
               the black is absence of light, not background — which lets the
@@ -374,10 +375,11 @@ export function Hero() {
               They wrap into a row beneath the art instead — same pills, same
               float, laid out somewhere they can actually be read.
             */}
-            <div className="mt-6 flex flex-wrap justify-center gap-2 lg:hidden">
+            <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto px-5 sm:flex-wrap sm:justify-center sm:px-0 lg:hidden">
               {hero.orbits.map((o, i) => (
                 <motion.div
                   key={o.label}
+                  className="shrink-0"
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.5 + (i >> 1) * 0.14, duration: 0.5 }}
@@ -390,6 +392,7 @@ export function Hero() {
 
           {/* ---- Quote form ---- */}
           <motion.div
+            className="order-3 min-w-0"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
