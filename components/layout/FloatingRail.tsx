@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUp, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUp, MessageCircle, MessagesSquare, Phone, X } from "lucide-react";
 
 const actions = [
-  { label: "Live Chat", icon: MessageCircle, href: "#chat" },
+  { label: "Live Chat", icon: MessagesSquare, href: "#chat" },
   { label: "WhatsApp", icon: MessageCircle, href: "https://wa.me/" },
   { label: "Request a Call", icon: Phone, href: "tel:+442012345678" },
 ];
@@ -25,19 +25,26 @@ export function FloatingRail() {
 
   return (
     <>
-      {/* Contact rail */}
+      {/*
+       * Contact rail. The page is full-bleed, so the rail has to live inside
+       * the Container's side gutter or it lands on top of the hero form. The
+       * gutter is 64px at xl and 96px at 2xl, so the rail runs icon-only until
+       * 2xl and only then unfurls its labels.
+       */}
       <div className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
-        <ul className="flex flex-col gap-1 rounded-l-2xl bg-white py-3 pl-3 pr-2.5 shadow-[0_8px_40px_-12px_rgba(16,16,48,0.25)]">
+        <ul className="flex flex-col gap-1 rounded-l-2xl bg-white py-2 pl-2 pr-1.5 shadow-[0_8px_40px_-12px_rgba(16,16,48,0.25)] 2xl:py-3 2xl:pl-2.5 2xl:pr-2">
           {actions.map(({ label, icon: I, href }) => (
             <li key={label}>
               <a
                 href={href}
-                className="flex w-16 flex-col items-center gap-1 rounded-xl px-1 py-2.5 text-center transition-colors hover:bg-mist-100"
+                title={label}
+                aria-label={label}
+                className="flex w-10 flex-col items-center gap-1 rounded-xl px-1 py-2 text-center transition-colors hover:bg-mist-100 2xl:w-16 2xl:py-2.5"
               >
                 <span className="grid size-8 place-items-center rounded-full bg-violet-100 text-brand-violet">
                   <I className="size-4" />
                 </span>
-                <span className="text-[9.5px] font-medium leading-tight text-slate-body">
+                <span className="hidden text-[9.5px] font-medium leading-tight text-slate-body 2xl:block">
                   {label}
                 </span>
               </a>

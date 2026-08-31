@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingRail } from "@/components/layout/FloatingRail";
+import { MeetingPopup } from "@/components/layout/MeetingPopup";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -55,7 +56,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={jakarta.variable}>
-      <body>
+      {/*
+        Grammarly, ColorZilla and friends stamp their own attributes onto
+        <body> before React hydrates, which React then reports as a mismatch.
+        Nothing we render here differs between server and client, so the
+        warning is suppressed for this one element only.
+      */}
+      <body suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-heading"
@@ -66,6 +73,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <FloatingRail />
+        <MeetingPopup />
       </body>
     </html>
   );

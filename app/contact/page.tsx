@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import { MapPin } from "lucide-react";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageHero } from "@/components/ui/PageHero";
+import { Reveal } from "@/components/ui/Reveal";
+import { Icon, tints } from "@/components/ui/Icon";
+import { ContactForm } from "@/components/sections/ContactForm";
+import { UrgentBanner } from "@/components/sections/UrgentBanner";
+import { contactDetails, contactPage } from "@/lib/pages";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Talk to Appoint Digital about your website, ecommerce store or app. Offices in Croydon, Dublin and Menlo Park — replies within one business hour.",
+};
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow={contactPage.eyebrow}
+        title={contactPage.title}
+        titleGradient={contactPage.titleGradient}
+        body={contactPage.body}
+        image={contactPage.image}
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        primaryCta={{ label: "Book a meeting", href: "#enquiry" }}
+      />
+
+      {/* Channels */}
+      <section className="bg-white py-12 sm:py-14">
+        <Container>
+          <div className="grid gap-5 sm:grid-cols-3">
+            {contactPage.channels.map((c, i) => (
+              <Reveal key={c.label} delay={i * 0.06}>
+                <a
+                  href={c.href}
+                  className="card-light flex h-full items-start gap-4 rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(16,16,48,0.35)]"
+                >
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${tints[c.tint]}`}>
+                    <Icon name={c.icon} className="size-5" strokeWidth={2} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[11.5px] font-bold uppercase tracking-wide text-slate-body/70">
+                      {c.label}
+                    </p>
+                    <p className="mt-1 truncate text-[14.5px] font-bold text-slate-heading">
+                      {c.value}
+                    </p>
+                    <p className="mt-0.5 text-[11.5px] text-slate-body">{c.note}</p>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Form + offices */}
+      <section id="enquiry" className="scroll-mt-24 bg-mist-50 py-16 sm:py-20">
+        <Container>
+          <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            <ContactForm />
+
+            <div className="text-left">
+              <SectionHeading
+                eyebrow={contactPage.officesHeading.eyebrow}
+                title={contactPage.officesHeading.title}
+                gradient={contactPage.officesHeading.titleGradient}
+              />
+
+              <ul className="mt-8 space-y-4">
+                {contactDetails.offices.map((o, i) => (
+                  <Reveal key={o.city} delay={i * 0.06}>
+                    <li className="card-light rounded-2xl p-5">
+                      <div className="flex items-center gap-2.5">
+                        <span aria-hidden className="text-[18px] leading-none">
+                          {o.flag}
+                        </span>
+                        <h3 className="text-[14.5px] font-bold text-slate-heading">{o.city}</h3>
+                        <span className="ml-auto shrink-0 rounded-full bg-violet-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-violet">
+                          {o.label}
+                        </span>
+                      </div>
+
+                      <address className="mt-3 flex gap-2.5 not-italic">
+                        <MapPin className="mt-0.5 size-3.5 shrink-0 text-brand-violet" />
+                        <span className="text-[12.5px] leading-relaxed text-slate-body">
+                          {o.lines.map((l) => (
+                            <span key={l} className="block">
+                              {l}
+                            </span>
+                          ))}
+                        </span>
+                      </address>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <UrgentBanner />
+    </>
+  );
+}
