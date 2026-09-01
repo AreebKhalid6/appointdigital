@@ -7,8 +7,8 @@ import { contactDetails } from "@/lib/pages";
 
 /**
  * The dark banner every inner page opens with. Same ink/bloom treatment as the
- * home hero so the pages read as one site, with a photo instead of the 3D
- * artwork — the home page keeps that to itself.
+ * home hero so the pages read as one site. Most pages show a photo; pass `art`
+ * to swap that frame for an animated stage instead (see MascotOrbit).
  */
 export function PageHero({
   eyebrow,
@@ -16,6 +16,7 @@ export function PageHero({
   titleGradient,
   body,
   image,
+  art,
   breadcrumb,
   primaryCta = { label: "Start your project", href: "/contact" },
 }: {
@@ -24,6 +25,7 @@ export function PageHero({
   titleGradient: string;
   body: string;
   image: string;
+  art?: React.ReactNode;
   breadcrumb: { label: string; href?: string }[];
   primaryCta?: { label: string; href: string };
 }) {
@@ -88,22 +90,24 @@ export function PageHero({
           </div>
 
           <div className="relative">
-            {/* The frame is the glow; the photo sits inside it at full bleed. */}
-            <div className="glow-violet relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
-              <Image
-                src={image}
-                alt=""
-                aria-hidden
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-                priority
-              />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-tr from-ink-950/70 via-ink-950/10 to-transparent"
-              />
-            </div>
+            {art ?? (
+              /* The frame is the glow; the photo sits inside it at full bleed. */
+              <div className="glow-violet relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
+                <Image
+                  src={image}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                  priority
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-tr from-ink-950/70 via-ink-950/10 to-transparent"
+                />
+              </div>
+            )}
           </div>
         </div>
       </Container>

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
+import { MascotOrbit } from "@/components/ui/MascotOrbit";
+import { LiveImage } from "@/components/ui/LiveImage";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { Faqs } from "@/components/sections/Faqs";
@@ -13,9 +14,22 @@ import { ProcessStrip } from "@/components/sections/ProcessStrip";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { getServicePage, servicePages } from "@/lib/pages";
 
-/** Prerenders all six at build time; anything else 404s. */
+// Every service now has its own bespoke route, so this template renders
+// nothing — a slug listed here would have both routes claiming the same path.
+// The file is kept only because `servicePages` still holds the per-service
+// deliverables and FAQs; delete both together when that copy is retired.
+const BESPOKE = [
+  "website-design",
+  "ecommerce",
+  "branding",
+  "mobile-apps",
+  "software",
+  "marketing",
+];
+
+/** Prerenders nothing while every slug is bespoke; anything else 404s. */
 export function generateStaticParams() {
-  return servicePages.map((s) => ({ slug: s.slug }));
+  return servicePages.filter((s) => !BESPOKE.includes(s.slug)).map((s) => ({ slug: s.slug }));
 }
 
 export const dynamicParams = false;
@@ -50,6 +64,7 @@ export default async function ServiceDetailPage({
         titleGradient={service.titleGradient}
         body={service.body}
         image={service.image}
+        art={<MascotOrbit />}
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Services", href: "/services" },
@@ -85,18 +100,7 @@ export default async function ServiceDetailPage({
               </ul>
             </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_80px_-40px_rgba(16,16,48,0.6)]">
-                <Image
-                  src={service.overview.image}
-                  alt=""
-                  aria-hidden
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            </Reveal>
+            <LiveImage src={service.overview.image} />
           </div>
         </Container>
       </section>

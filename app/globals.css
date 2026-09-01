@@ -71,6 +71,23 @@
     color: transparent;
   }
 
+  /*
+   * The services design runs its headline gradient from magenta rather than
+   * purple, so "Drive Real Results" reads pink → violet → blue across its
+   * three words. `.text-gradient` stays the site-wide default.
+   */
+  .text-gradient-magenta {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-brand-magenta),
+      #a855f7 42%,
+      var(--color-brand-blue)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   .bg-brand-gradient {
     background-image: linear-gradient(
       100deg,
@@ -115,6 +132,91 @@
   }
 }
 
+/*
+ * The services-hero mascot's hover.
+ *
+ * CSS keyframes rather than a JS animation: these run on the compositor and
+ * keep going when the tab is throttled or the main thread is busy, where a
+ * requestAnimationFrame loop stalls. The rise and the tilt are separate
+ * animations on nested elements so they can run on different periods — 6s
+ * against 11s never lands in the same pose twice, which is what stops the
+ * float reading as a metronome. Distances are percentages so they scale with
+ * the artwork instead of shrinking on a phone.
+ */
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-6%);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(3.4%);
+  }
+}
+
+@keyframes mascot-tilt {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-2.2deg) scale(1.025);
+  }
+  50% {
+    transform: rotate(0deg) scale(1);
+  }
+  75% {
+    transform: rotate(2.2deg) scale(0.99);
+  }
+}
+
+/* The bloom breathes with him. It carries its own centring translate because
+   the keyframe owns `transform` outright. */
+@keyframes mascot-bloom {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+.animate-mascot-bob {
+  animation: mascot-bob 6s ease-in-out infinite;
+}
+
+.animate-mascot-tilt {
+  animation: mascot-tilt 11s ease-in-out infinite;
+}
+
+.animate-mascot-bloom {
+  animation: mascot-bloom 7s ease-in-out infinite;
+}
+
+/* The gentle drift under the 3D renders. Duration is set per instance so two
+   stages on the same page never breathe in lockstep. */
+@keyframes art-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.8%);
+  }
+}
+
+.animate-art-float {
+  animation: art-float 12s ease-in-out infinite;
+}
+
 /* Trust-bar marquee */
 @keyframes marquee {
   from {
@@ -130,7 +232,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee {
+  .animate-marquee,
+  .animate-art-float,
+  .animate-mascot-bob,
+  .animate-mascot-tilt,
+  .animate-mascot-bloom {
     animation: none;
   }
   html {

@@ -755,3 +755,1713 @@ export const urgentBanner = {
   callbackLabel: "Request a callback",
   callbackHref: "/contact",
 };
+
+// ---------------------------------------------------------------------------
+// Services page
+//
+// Transcribed from image/services.png. The page is its own dark composition
+// rather than the shared light PageHero/card treatment, so its copy lives here
+// instead of being derived from `servicePages` — those drive the six detail
+// pages, which carry the longer sales copy.
+// ---------------------------------------------------------------------------
+
+export const servicesShowcase = {
+  hero: {
+    eyebrow: "OUR SERVICES",
+    titleLine1: "Digital Solutions",
+    titleLead: "That",
+    titleGradient: "Drive Real Results",
+    body: "We offer a full suite of digital services to help your brand stand out, scale up, and stay ahead.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+  },
+
+  whatWeDo: {
+    title: "What We",
+    accent: "Do",
+    body: "From strategy to execution, we provide end-to-end digital services to grow your business online.",
+  },
+
+  // `slug` routes each card at the matching detail page; `accent` keys the
+  // colour map in components/ui/Icon.tsx.
+  cards: [
+    {
+      slug: "branding",
+      icon: "Pencil",
+      accent: "violet",
+      name: "Brand Identity & Logo Design",
+      body: "Creating memorable brands that connect and leave a lasting impact.",
+      points: ["Logo Design", "Brand Guidelines", "Visual Identity", "Marketing Assets"],
+    },
+    {
+      slug: "website-design",
+      icon: "SquareCode",
+      accent: "blue",
+      name: "Website Design & Development",
+      body: "Beautiful, responsive websites built for performance and conversions.",
+      points: ["Corporate Websites", "Landing Pages", "WordPress Development", "Custom Development"],
+    },
+    {
+      slug: "ecommerce",
+      icon: "ShoppingCart",
+      accent: "emerald",
+      name: "eCommerce Development",
+      body: "Powerful online stores designed to sell more and scale seamlessly.",
+      points: ["Shopify Stores", "WooCommerce", "Custom eCommerce", "Payment Integration"],
+    },
+    {
+      slug: "mobile-apps",
+      icon: "Smartphone",
+      accent: "orange",
+      name: "Mobile Application Development",
+      body: "Custom mobile apps that deliver seamless experiences.",
+      points: ["iOS Applications", "Android Applications", "UI/UX Design", "App Maintenance"],
+    },
+    {
+      slug: "software",
+      icon: "Code2",
+      accent: "purple",
+      name: "Custom Software Development",
+      body: "Tailored software solutions to automate processes and drive efficiency.",
+      points: ["SaaS Platforms", "CRM Systems", "Automation", "Business Solutions"],
+    },
+    {
+      slug: "marketing",
+      icon: "Megaphone",
+      accent: "magenta",
+      name: "Digital Marketing Growth",
+      body: "Data-driven marketing strategies that grow your brand online.",
+      points: ["SEO Optimization", "PPC Advertising", "Social Media Marketing", "Lead Generation"],
+    },
+  ],
+
+  howWeWork: {
+    title: "How We",
+    accent: "Work",
+    body: "A simple, transparent process that turns ideas into powerful digital solutions.",
+  },
+
+  steps: [
+    { n: "01", icon: "MessageSquareText", accent: "violet", title: "Discover", body: "We understand your business, goals, and challenges." },
+    { n: "02", icon: "FileText", accent: "blue", title: "Plan", body: "We strategize and create a custom roadmap." },
+    { n: "03", icon: "PenTool", accent: "emerald", title: "Design", body: "We design engaging, user-centric experiences." },
+    { n: "04", icon: "Code2", accent: "orange", title: "Develop", body: "We build with clean code and latest technologies." },
+    { n: "05", icon: "Rocket", accent: "purple", title: "Launch & Grow", body: "We launch, optimize, and scale your success." },
+  ],
+
+  stats: [
+    { icon: "Rocket", value: "250+", label: "Projects Completed" },
+    { icon: "Users", value: "150+", label: "Happy Clients" },
+    { icon: "Award", value: "5+", label: "Years of Experience" },
+    { icon: "Smile", value: "99%", label: "Client Satisfaction" },
+  ],
+
+  cta: {
+    lead: "Have a",
+    accent: "Project",
+    trail: "in Mind?",
+    body: "Let's discuss your idea and create something extraordinary together.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Client quotes
+//
+// One pool, because these are the words real clients gave us — the service
+// pages pick from it rather than each carrying invented testimonials of its
+// own. Pages that were designed with their own quotes (digital marketing)
+// keep those instead.
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Package boilerplate
+//
+// The terms are identical on every service's cards, so they live once here and
+// each service spreads them beside its own three plans.
+// ---------------------------------------------------------------------------
+
+export const packageTerms = {
+  rushNote: "*Rush delivery = $500",
+  chat: { label: "Live chat", href: "#chat" },
+  phone: "+44 20 3633 3784",
+  orderCta: "Order now",
+  footnote: "Need a custom quote?",
+  footnoteCta: { label: "Talk to the team", href: "/contact" },
+};
+
+export const clientReviews = [
+  {
+    quote:
+      "Without ripping my budget and keeping my deadline's urgency in focus, Appoint Digital provided me with a stunning website live and running within just a week. It was an effortless task working with this team of experts who know how to work. Highly recommended services with excellent customer care staff.",
+    name: "John Atak",
+    role: "Head of Marketing",
+  },
+  {
+    quote:
+      "I just launched my website 3 months ago which was designed and developed by Appoint Digital and it has been a smooth sailing ever since. The team is ever helpful and supportive whenever I hit them up for any guidance or updates. Plus, my website is also highly user friendly. No regrets at all!",
+    name: "Mia Green",
+    role: "Deputy Sales Manager",
+  },
+  {
+    quote:
+      "Right from the beginning to the very end, my experience with Appoint Digital was incredible. Their team is highly helpful and patient with my gazillion questions. They really listen to you and give you what YOU WANT. The technical expertise they have is astounding. I was thoroughly pleased with my final website.",
+    name: "Simone Steiner",
+    role: "Business Director",
+  },
+  {
+    quote:
+      "Extremely pleased with my decision to work with Appoint Digital. I needed my website on an urgent basis and they respected my deadline without compromising on quality. Their team is extremely experienced. I needed very detailed pages with my services and call to action being flawless and they exceeded my expectations.",
+    name: "Bobby Downsey",
+    role: "Business Owner",
+  },
+  {
+    quote:
+      "I got my website made by Appoint Digital a little over a month ago and have not faced any issue so far. The work seems to be fool proof and everything is exceptionally well organised on the website. I would recommend them to everyone who wants a pocket friendly option with a trustworthy team.",
+    name: "Thomas Fletcher",
+    role: "Sales Manager",
+  },
+  {
+    quote:
+      "I had a logo designed by another professional. The logo was generally my design but wasn't functional. Appoint Digital took the logo and revamped it making it much better in design and gave me the tools to use it how I need.",
+    name: "Latricia B. Robinson",
+    role: "Product Manager",
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Website design & development
+//
+// Transcribed from image/web develpme t.png. Like the services page this is
+// its own dark composition rather than the shared light service-detail
+// template, so its copy lives here.
+// ---------------------------------------------------------------------------
+
+export const webDesignPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Website Design &",
+    titleGradient: "Development",
+    body: "We design and develop stunning, high-performing websites that are responsive, user-friendly, and built to convert.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: ["Modern Designs", "Mobile Responsive", "SEO Friendly", "Lightning Fast"],
+  },
+
+  offer: {
+    title: "What",
+    accent: "We Offer",
+    body: "End-to-end website solutions tailored to your business goals.",
+    cards: [
+      {
+        icon: "PenTool",
+        accent: "violet",
+        title: "Custom Website Design",
+        body: "Unique, modern, and user-centric designs that reflect your brand and engage your audience.",
+      },
+      {
+        icon: "SquareCode",
+        accent: "blue",
+        title: "Website Development",
+        body: "Clean, scalable, and secure code that ensures high performance and flexibility.",
+      },
+      {
+        icon: "MonitorSmartphone",
+        accent: "emerald",
+        title: "Responsive Design",
+        body: "Pixel-perfect websites that work seamlessly on all devices and screen sizes.",
+      },
+      {
+        icon: "Gauge",
+        accent: "orange",
+        title: "Performance Optimization",
+        body: "Lightning-fast websites optimized for speed, SEO and user experience.",
+      },
+      {
+        icon: "Search",
+        accent: "purple",
+        title: "SEO Friendly Structure",
+        body: "Built with SEO best practices to help your website rank higher and get noticed.",
+      },
+      {
+        icon: "ShieldCheck",
+        accent: "violet",
+        title: "Maintenance & Support",
+        body: "Ongoing support and maintenance to keep your website secure and up-to-date.",
+      },
+    ],
+  },
+
+  process: {
+    heading: {
+      title: "Our",
+      accent: "Process",
+      body: "A simple and transparent process to bring your vision to life.",
+    },
+    steps: [
+      { n: "01", icon: "MessageSquareText", accent: "violet", title: "Discover", body: "We understand your business, goals, and requirements." },
+      { n: "02", icon: "FileText", accent: "blue", title: "Plan", body: "We strategize and create a custom roadmap." },
+      { n: "03", icon: "PenTool", accent: "emerald", title: "Design", body: "We design wireframes and stunning visuals." },
+      { n: "04", icon: "Code2", accent: "orange", title: "Develop", body: "We build with clean code and modern technologies." },
+      { n: "05", icon: "Rocket", accent: "purple", title: "Launch", body: "We test, deploy, and launch your website." },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We combine creativity, technology, and strategy to deliver websites that drive real business results.",
+    points: [
+      "10+ Years of Experience",
+      "100% Client Satisfaction",
+      "On-Time Delivery",
+      "Transparent Communication",
+      "Money-Back Guarantee",
+    ],
+    stats: [
+      { value: "250+", label: "Websites Delivered" },
+      { value: "150+", label: "Happy Clients" },
+      { value: "99%", label: "Client Satisfaction" },
+      { value: "5+", label: "Years of Experience" },
+    ],
+  },
+
+  tech: {
+    title: "Technologies",
+    accent: "We Use",
+    body: "We use the latest technologies to build powerful and future-ready websites.",
+    // `logo` keys resolve through components/ui/TechLogos.tsx; `tint` is the
+    // brand colour the pill borrows on hover. Grouped front-end → back-end →
+    // data → CMS and commerce → tooling, so the rail reads as a stack rather
+    // than a pile of badges.
+    items: [
+      { logo: "html5", label: "HTML5", tint: "#e34f26" },
+      { logo: "css3", label: "CSS3", tint: "#2965f1" },
+      { logo: "javascript", label: "JavaScript", tint: "#f7df1e" },
+      { logo: "typescript", label: "TypeScript", tint: "#3178c6" },
+      { logo: "react", label: "React", tint: "#61dafb" },
+      { logo: "nextjs", label: "Next.js", tint: "#ffffff" },
+      { logo: "vue", label: "Vue.js", tint: "#41b883" },
+      { logo: "tailwind", label: "Tailwind CSS", tint: "#38bdf8" },
+      { logo: "nodejs", label: "Node.js", tint: "#5fa04e" },
+      { logo: "express", label: "Express", tint: "#94a3b8" },
+      { logo: "php", label: "PHP", tint: "#8892bf" },
+      { logo: "laravel", label: "Laravel", tint: "#ff2d20" },
+      { logo: "mongodb", label: "MongoDB", tint: "#4faa41" },
+      { logo: "mysql", label: "MySQL", tint: "#00758f" },
+      { logo: "postgres", label: "PostgreSQL", tint: "#336791" },
+      { logo: "graphql", label: "GraphQL", tint: "#e10098" },
+      { logo: "wordpress", label: "WordPress", tint: "#21759b" },
+      { logo: "shopify", label: "Shopify", tint: "#95bf47" },
+      { logo: "woocommerce", label: "WooCommerce", tint: "#7f54b3" },
+      { logo: "figma", label: "Figma", tint: "#a259ff" },
+    ],
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your business",
+    body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages/website" },
+    plans: [
+      {
+        icon: "LayoutTemplate",
+        tint: "blue",
+        name: "Budget",
+        tagline: "Hassle free website",
+        price: "$699",
+        was: "$3495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Customized design",
+          "Up to 5 pages",
+          "Content management system (CMS)",
+          "Mobile responsive layout",
+          "Contact form integration",
+          "Basic SEO setup",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+          "100% satisfaction guarantee",
+          "100% unique design guarantee",
+          "100% money back guarantee",
+        ],
+      },
+      {
+        icon: "MonitorSmartphone",
+        tint: "violet",
+        name: "Best Seller",
+        tagline: "Complete business website",
+        price: "$1099",
+        was: "$5495",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Customized design",
+          "Up to 15 pages",
+          "Content management system (CMS)",
+          "Blog & news module",
+          "Contact & enquiry forms",
+          "Advanced on-page SEO",
+          "Speed & Core Web Vitals tuning",
+          "5 promotional banners",
+          "Security protocol",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+        ],
+      },
+      {
+        icon: "Rocket",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "Smart website solution",
+        price: "$2999",
+        was: "$14995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Customized design",
+          "Unlimited pages",
+          "Unlimited design concepts",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+          "Custom landing page design",
+          "Unique banner slider",
+          "Featured services showcase",
+          "Blog & news module",
+          "Advanced contact & booking forms",
+          "Mobile responsive",
+          "Third-party API integration",
+          "Multi language support",
+          "Customer log-in area",
+          "Social media plugins",
+          "Complete W3C certified markup",
+          "Speed & Core Web Vitals tuning",
+          "100% ownership rights",
+        ],
+      },
+    ],
+  },
+
+  reviews: {
+    title: "What our website",
+    accent: "clients say",
+    body: "Six of the people whose sites we designed, built and launched.",
+    items: clientReviews,
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before a build starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How long does a website build take?",
+        a: "Most sites launch in about 2 to 6 weeks depending on page count, content readiness and integrations. Brochure sites sit at the shorter end; builds with custom functionality need longer. You get a stage-by-stage timeline before we start.",
+      },
+      {
+        q: "Can you redesign my existing website?",
+        a: "Often, yes. We audit what you have first — structure, content, traffic and speed — then tell you honestly whether a redesign on the current platform or a rebuild gives you better value.",
+      },
+      {
+        q: "Will my website be mobile friendly?",
+        a: "Every build is responsive from 320px to ultrawide and tested on real devices, not just a browser resize. Mobile is usually the majority of your traffic, so it is designed first rather than adapted afterwards.",
+      },
+      {
+        q: "Which platforms do you build on?",
+        a: "WordPress for content-led sites your team will run day to day, and Next.js or React where the site needs custom functionality or maximum speed. We recommend the platform after we understand the brief, not before.",
+      },
+      {
+        q: "Do packages include hosting and a domain?",
+        a: "Hosting and domains are billed separately so you own them outright and are never locked to us. We will set both up for you, recommend a host that suits the build, and hand over every credential.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "You get training on the CMS, documentation and a dedicated account manager. Content changes are yours to make for free through the CMS; new features are quoted separately, and optional care plans cover updates, backups and monitoring.",
+      },
+    ],
+  },
+
+  cta: {
+    lead: "Ready to Build Your",
+    accent: "Dream Website?",
+    trail: "",
+    body: "Let's turn your ideas into a powerful digital experience.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// eCommerce development
+//
+// Transcribed from image/epage.png. Its three renders (image/e1–e3.png) ship
+// as public/images/ecom-hero, ecom-store and ecom-cta.
+// ---------------------------------------------------------------------------
+
+export const ecommercePage = {
+  hero: {
+    eyebrow: "ECOMMERCE DEVELOPMENT",
+    titleLine1: "Build Your",
+    titleGradient: "Online Store",
+    titleLine3: "for Greater Growth.",
+    body: "We create high-performance eCommerce websites and apps that are secure, scalable, and designed to deliver seamless shopping experiences and higher conversions.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: [
+      { icon: "ShieldCheck", label: "Secure", sub: "Transactions" },
+      { icon: "TrendingUp", label: "High", sub: "Conversions" },
+      { icon: "Expand", label: "Scalable", sub: "for Growth" },
+      { icon: "Headset", label: "24/7", sub: "Support" },
+    ],
+  },
+
+  offer: {
+    title: "What",
+    accent: "We Offer",
+    body: "End-to-end eCommerce solutions to help you sell, scale and succeed online.",
+    cards: [
+      {
+        icon: "ShoppingCart",
+        accent: "violet",
+        title: "Custom Ecommerce Websites",
+        body: "Tailored online stores that match your brand and business goals.",
+      },
+      {
+        icon: "Smartphone",
+        accent: "blue",
+        title: "Mobile Commerce Apps",
+        body: "Feature-rich shopping apps for iOS & Android platforms.",
+      },
+      {
+        icon: "Store",
+        accent: "emerald",
+        title: "Shopify Development",
+        body: "Powerful Shopify stores with custom themes and integrations.",
+      },
+      {
+        icon: "ShoppingBag",
+        accent: "purple",
+        title: "WooCommerce Development",
+        body: "Flexible and scalable WordPress eCommerce solutions.",
+      },
+      {
+        icon: "CreditCard",
+        accent: "orange",
+        title: "Payment Gateway Integration",
+        body: "Secure and seamless payment solutions for global reach.",
+      },
+      {
+        icon: "ChartNoAxesCombined",
+        accent: "magenta",
+        title: "Ongoing Support & Maintenance",
+        body: "Keep your store updated, secure and performing at its best.",
+      },
+    ],
+  },
+
+  process: {
+    heading: {
+      title: "Our",
+      accent: "Process",
+      body: "A simple and transparent process to turn your eCommerce idea into a successful business.",
+    },
+    steps: [
+      { n: "01", icon: "Lightbulb", accent: "violet", title: "Discover", body: "We understand your goals, target audience and business needs." },
+      { n: "02", icon: "PenTool", accent: "violet", title: "Plan & Design", body: "We create a strategy, wireframes and stunning UI/UX designs." },
+      { n: "03", icon: "Code2", accent: "violet", title: "Develop", body: "We build your store with clean code and robust features." },
+      { n: "04", icon: "ClipboardCheck", accent: "violet", title: "Test", body: "We ensure everything works perfectly across all devices." },
+      { n: "05", icon: "Rocket", accent: "violet", title: "Launch & Grow", body: "We deploy your store and help you scale with ongoing support." },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We combine technology, creativity and eCommerce expertise to build online stores that sell.",
+    points: [
+      "User-Centric & Conversion-Focused Design",
+      "Secure & Scalable Architecture",
+      "Expert Team with eCommerce Experience",
+      "On-Time Delivery & Ongoing Support",
+    ],
+    stats: [
+      { value: "120+", label: "Ecommerce Projects" },
+      { value: "99%", label: "Client Satisfaction" },
+      { value: "5+", label: "Years of Experience" },
+    ],
+  },
+
+  tech: {
+    title: "Technologies",
+    accent: "We Use",
+    body: "We work with the best tools and platforms to build powerful and scalable eCommerce solutions.",
+    items: [
+      { logo: "shopify", label: "Shopify", tint: "#95bf47" },
+      { logo: "woocommerce", label: "WooCommerce", tint: "#7f54b3" },
+      { logo: "wordpress", label: "WordPress", tint: "#21759b" },
+      { logo: "react", label: "React", tint: "#61dafb" },
+      { logo: "nextjs", label: "Next.js", tint: "#ffffff" },
+      { logo: "nodejs", label: "Node.js", tint: "#5fa04e" },
+      { logo: "mongodb", label: "MongoDB", tint: "#4faa41" },
+    ],
+  },
+
+  reviews: {
+    title: "What our store",
+    accent: "owners say",
+    body: "A few of the businesses now selling through what we built.",
+    items: clientReviews.slice(2, 5),
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your store",
+    body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages" },
+    plans: [
+      {
+        icon: "ShoppingCart",
+        tint: "blue",
+        name: "Budget",
+        tagline: "Hassle free store",
+        price: "$699",
+        was: "$3495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Customized design",
+          "Up to 50 products",
+          "Content management system (CMS)",
+          "Mini shopping cart integration",
+          "Payment module integration",
+          "Easy product search",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+          "100% satisfaction guarantee",
+          "100% unique design guarantee",
+          "100% money back guarantee",
+        ],
+      },
+      {
+        icon: "Store",
+        tint: "violet",
+        name: "Best Seller",
+        tagline: "Hassle free store",
+        price: "$1099",
+        was: "$5495",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Customized design",
+          "Up to 250 products",
+          "Content management system (CMS)",
+          "Full shopping cart integration",
+          "Payment module integration",
+          "Easy product search",
+          "Product reviews",
+          "5 promotional banners",
+          "Security protocol",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "Smart store solution",
+        price: "$2999",
+        was: "$14995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Customized design",
+          "Unlimited products",
+          "Unlimited categories",
+          "Unlimited logo design concepts",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+          "Ecommerce store design",
+          "Product detail page design",
+          "Unique banner slider",
+          "Featured products showcase",
+          "Full shopping cart integration",
+          "Product rating & reviews",
+          "Mobile responsive",
+          "Payment gateway integration",
+          "Multi currency support",
+          "Customer log-in area",
+          "Social media plugins",
+          "100% ownership rights",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things store owners ask before a build starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How long does an ecommerce build take?",
+        a: "Most first stores launch in about 3 to 6 weeks depending on catalogue size, content readiness and integrations. Larger catalogues and custom checkout flows need more time, and you get a stage-by-stage timeline before we start.",
+      },
+      {
+        q: "Can you migrate my existing store?",
+        a: "Yes. We move products, customers, orders and URLs across, and set up redirects so the rankings you already have follow you rather than starting again.",
+      },
+      {
+        q: "Will my store be mobile friendly?",
+        a: "Every build is responsive and tested on real devices. Most stores take the majority of their traffic — and an increasing share of their checkout — on a phone, so mobile is designed first.",
+      },
+      {
+        q: "Which platforms do you build on?",
+        a: "Shopify where you want to run it yourself with minimal overhead, WooCommerce where you already live in WordPress, and a custom build where the catalogue or checkout does something off the shelf cannot.",
+      },
+      {
+        q: "Do packages include payment gateways?",
+        a: "Payment module integration is included. Gateway accounts (Stripe, PayPal, Klarna and the rest) are opened in your name so the money lands with you directly and you own the relationship.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "You get training on the admin, documentation and a dedicated account manager. Adding products and content is yours to do for free; new features are quoted separately, and care plans cover updates, backups and monitoring.",
+      },
+    ],
+  },
+
+  cta: {
+    eyebrow: "READY TO LAUNCH YOUR ONLINE STORE?",
+    title: "Let's Build Your eCommerce",
+    titleLine2: "Store Together.",
+    body: "Get a custom, high-performing eCommerce solution that turns visitors into loyal customers.",
+    button: { label: "Get Started Today", href: "/contact" },
+    assurances: [
+      { icon: "PhoneCall", label: "Free Consultation" },
+      { icon: "Compass", label: "Custom Strategy" },
+      { icon: "ShieldCheck", label: "100% Confidential" },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Brand identity & logo design
+//
+// Transcribed from image/brandinng.png. Its three renders (image/b1–b3.png)
+// ship as public/images/brand-hero, brand-stationery and brand-cta.
+// ---------------------------------------------------------------------------
+
+export const brandingPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Brand Identity &",
+    titleGradient: "Logo Design",
+    body: "We craft unique brand identities and timeless logos that connect, communicate, and leave a lasting impression.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: ["Creative & Unique", "Strategic Approach", "Timeless Design", "100% Original"],
+  },
+
+  offer: {
+    title: "What",
+    accent: "We Offer",
+    body: "Complete brand identity solutions that define your business and set you apart.",
+    cards: [
+      {
+        icon: "PenTool",
+        accent: "violet",
+        title: "Logo Design",
+        body: "Unique, memorable, and versatile logos that represent your brand perfectly.",
+      },
+      {
+        icon: "Pencil",
+        accent: "blue",
+        title: "Brand Identity",
+        body: "Full brand identity design that includes colors, fonts, and visual elements.",
+      },
+      {
+        icon: "FileText",
+        accent: "purple",
+        title: "Brand Guidelines",
+        body: "Comprehensive brand guidelines to ensure consistency across all platforms.",
+      },
+      {
+        icon: "CreditCard",
+        accent: "blue",
+        title: "Business Stationery",
+        body: "Professional business cards, letterheads, envelopes, and other stationery designs.",
+      },
+      {
+        icon: "Images",
+        accent: "magenta",
+        title: "Brand Assets",
+        body: "Social media kits, icons, patterns, and other brand assets for digital presence.",
+      },
+    ],
+  },
+
+  process: {
+    heading: {
+      title: "Our",
+      accent: "Process",
+      body: "A collaborative approach to bring your brand vision to life.",
+    },
+    steps: [
+      { n: "01", icon: "MessageSquareText", accent: "violet", title: "Discover", body: "We learn about your business, goals, audience, and competitors." },
+      { n: "02", icon: "FileText", accent: "blue", title: "Research", body: "We analyze and research to find the perfect brand direction." },
+      { n: "03", icon: "PenTool", accent: "emerald", title: "Design", body: "We create unique concepts and refined designs that represent your brand." },
+      { n: "04", icon: "Star", accent: "orange", title: "Refine", body: "We collaborate and refine the design until it's perfect for your brand." },
+      { n: "05", icon: "Send", accent: "purple", title: "Deliver", body: "We deliver all final files and guidelines for consistent brand use." },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    points: [
+      "Creative and experienced design team",
+      "Strategic and research-driven approach",
+      "100% custom and original designs",
+      "Unlimited revisions until you're satisfied",
+      "Fast turnaround and on-time delivery",
+      "Dedicated support and long-term partnership",
+    ],
+    stats: [
+      { icon: "Award", value: "250+", label: "Brands Designed" },
+      { icon: "Smile", value: "99%", label: "Client Satisfaction" },
+      { icon: "CalendarDays", value: "5+", label: "Years of Experience" },
+      { icon: "ShieldCheck", value: "100%", label: "Original Designs" },
+    ],
+  },
+
+  tech: {
+    title: "Tools",
+    accent: "We Design With",
+    body: "The industry-standard kit we use to draw, refine and hand over every identity.",
+    items: [
+      { logo: "figma", label: "Figma", tint: "#a259ff" },
+      { logo: "illustrator", label: "Illustrator", tint: "#ff9a00" },
+      { logo: "photoshop", label: "Photoshop", tint: "#31a8ff" },
+      { logo: "indesign", label: "InDesign", tint: "#ff3366" },
+      { logo: "aftereffects", label: "After Effects", tint: "#9999ff" },
+      { logo: "canva", label: "Canva", tint: "#00c4cc" },
+    ],
+  },
+
+  reviews: {
+    title: "What our branding",
+    accent: "clients say",
+    body: "A few of the businesses whose identity we shaped.",
+    items: clientReviews.slice(0, 3),
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your brand",
+    body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages" },
+    plans: [
+      {
+        icon: "PenTool",
+        tint: "violet",
+        name: "Budget",
+        tagline: "A mark to start with",
+        price: "$199",
+        was: "$995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "3 logo design concepts",
+          "Unlimited revisions",
+          "Vector source files (AI, EPS, SVG, PDF)",
+          "Raster exports (PNG, JPG)",
+          "Colour, mono and reversed versions",
+          "Basic colour palette",
+          "Dedicated designer",
+          "48-hour first concepts",
+          "100% ownership rights",
+          "100% satisfaction guarantee",
+          "100% money back guarantee",
+        ],
+      },
+      {
+        icon: "Pencil",
+        tint: "blue",
+        name: "Best Seller",
+        tagline: "A complete identity",
+        price: "$599",
+        was: "$2995",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "6 logo design concepts",
+          "Unlimited revisions",
+          "Full colour palette & type system",
+          "Brand guidelines document",
+          "Business card & letterhead design",
+          "Email signature design",
+          "Social media profile kit",
+          "Vector and raster file pack",
+          "Dedicated designer & art director",
+          "100% ownership rights",
+          "100% money back guarantee",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "The whole brand system",
+        price: "$1499",
+        was: "$7495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Unlimited logo design concepts",
+          "Unlimited revisions",
+          "Brand strategy & positioning workshop",
+          "Competitor and sector research",
+          "Full colour, type and imagery system",
+          "Comprehensive brand guidelines",
+          "Complete stationery suite",
+          "Packaging or signage concepts",
+          "Social media kit & templates",
+          "Icon set and brand patterns",
+          "Presentation and document templates",
+          "Motion logo (animated sting)",
+          "Dedicated designer & art director",
+          "Priority turnaround",
+          "100% ownership rights",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before a brand project starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How long does a brand identity take?",
+        a: "First logo concepts land within 3 to 5 business days. A logo on its own usually completes inside a week; a full identity with guidelines and stationery runs two to three weeks depending on how many rounds of feedback you need.",
+      },
+      {
+        q: "Do I own the logo outright?",
+        a: "Yes. On final payment we transfer 100% ownership rights along with the working source files, so you are never locked into us for future changes.",
+      },
+      {
+        q: "What file formats will I receive?",
+        a: "Vector originals (AI, EPS, SVG, PDF) plus raster exports (PNG with transparency, JPG) in colour, mono and reversed versions — everything a printer or another agency would ask for.",
+      },
+      {
+        q: "How many revisions do I get?",
+        a: "Unlimited, on every package. We keep refining the chosen direction until you are happy rather than counting rounds.",
+      },
+      {
+        q: "Can you refresh our existing logo instead?",
+        a: "Often the better call. We audit what you have, tell you honestly whether a refresh or a rebuild serves you better, and price accordingly.",
+      },
+      {
+        q: "What are brand guidelines for?",
+        a: "They are the rules that keep your brand consistent once other people start using it — logo spacing, colour values, type, imagery and the things not to do. Anyone you hire later works from that document.",
+      },
+    ],
+  },
+
+  cta: {
+    lead: "Ready to Build Your",
+    accent: "Brand Identity?",
+    trail: "",
+    body: "Let's create a powerful brand identity that makes your business unforgettable.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Mobile app development
+//
+// Transcribed from image/mobile app.png. Its two renders (image/m1–m2.png)
+// ship as public/images/mobile-hero and mobile-cta.
+// ---------------------------------------------------------------------------
+
+export const mobileAppsPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Mobile App",
+    titleGradient: "Development",
+    body: "We build powerful, user-friendly, and scalable mobile apps that bring your ideas to life and drive real business results.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: ["User-Centric Design", "High Performance", "Secure & Scalable", "On-Time Delivery"],
+  },
+
+  offer: {
+    title: "Comprehensive",
+    accent: "Mobile App",
+    trail: "Development Services",
+    body: "End-to-end mobile app development solutions tailored to your business goals.",
+    cards: [
+      {
+        icon: "Smartphone",
+        logo: "apple",
+        accent: "violet",
+        title: "iOS App Development",
+        body: "Native iOS apps built with Swift to deliver exceptional performance and user experience.",
+      },
+      {
+        icon: "Smartphone",
+        logo: "android",
+        accent: "emerald",
+        title: "Android App Development",
+        body: "Feature-rich Android apps developed with Kotlin for a wide range of devices and audiences.",
+      },
+      {
+        icon: "Layers",
+        logo: "flutter",
+        accent: "blue",
+        title: "Cross-Platform Apps",
+        body: "Build once, deploy everywhere with Flutter for high performance and lower development costs.",
+      },
+      {
+        icon: "Cloud",
+        accent: "blue",
+        title: "Backend Development",
+        body: "Robust, secure, and scalable backend solutions and APIs to power your mobile applications.",
+      },
+      {
+        icon: "SquarePen",
+        accent: "purple",
+        title: "UI/UX Design",
+        body: "Intuitive and engaging designs that enhance user satisfaction and drive engagement.",
+      },
+      {
+        icon: "Settings",
+        accent: "magenta",
+        title: "App Maintenance",
+        body: "Ongoing support and maintenance to keep your app updated, secure, and performing at best.",
+      },
+    ],
+  },
+
+  process: {
+    heading: {
+      title: "Our",
+      accent: "Mobile App Development",
+      trail: "Process",
+      body: "A proven process to turn your idea into a successful mobile app.",
+    },
+    steps: [
+      { n: "01", icon: "MessageSquareText", accent: "violet", title: "Discover", body: "We understand your idea, business goals, and target audience." },
+      { n: "02", icon: "ClipboardList", accent: "blue", title: "Plan & Research", body: "We analyze, research, and create a roadmap for your app development." },
+      { n: "03", icon: "SquarePen", accent: "emerald", title: "Design", body: "We craft intuitive UI/UX designs focused on user experience." },
+      { n: "04", icon: "Code2", accent: "orange", title: "Develop", body: "Our developers build your app with clean code and best practices." },
+      { n: "05", icon: "ClipboardCheck", accent: "purple", title: "Test", body: "We rigorously test for performance, security, and usability." },
+      { n: "06", icon: "Rocket", accent: "magenta", title: "Launch & Support", body: "We launch your app and provide continuous support for growth." },
+    ],
+  },
+
+  tech: {
+    title: "Technologies",
+    accent: "We Build With",
+    body: "Native where it counts, cross-platform where it pays — and a backend that keeps up.",
+    items: [
+      { logo: "swift", label: "Swift", tint: "#f05138" },
+      { logo: "kotlin", label: "Kotlin", tint: "#7f52ff" },
+      { logo: "flutter", label: "Flutter", tint: "#47c5fb" },
+      { logo: "reactnative", label: "React Native", tint: "#61dafb" },
+      { logo: "firebase", label: "Firebase", tint: "#ffa000" },
+      { logo: "nodejs", label: "Node.js", tint: "#5fa04e" },
+      { logo: "mongodb", label: "MongoDB", tint: "#4faa41" },
+      { logo: "figma", label: "Figma", tint: "#a259ff" },
+    ],
+  },
+
+  reviews: {
+    title: "What our app",
+    accent: "clients say",
+    body: "A few of the teams whose product we shipped.",
+    items: clientReviews.slice(1, 4),
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We ship apps that people keep on their home screen — designed around the job the user opened them to do.",
+    points: [
+      "Native performance where it matters, cross-platform where it pays",
+      "Designed for the store guidelines before review, not after rejection",
+      "Offline-first data and graceful failure on a bad connection",
+      "Analytics and crash reporting wired in from the first build",
+      "Store submission handled for you on both platforms",
+      "Post-launch support, updates and OS-version upgrades",
+    ],
+    stats: [
+      { icon: "Smartphone", value: "80+", label: "Apps Shipped" },
+      { icon: "Star", value: "4.7", label: "Average Store Rating" },
+      { icon: "Rocket", value: "100%", label: "Store Approval Rate" },
+      { icon: "Headset", value: "24/7", label: "Post-Launch Support" },
+    ],
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your app",
+    body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages" },
+    plans: [
+      {
+        icon: "Smartphone",
+        tint: "blue",
+        name: "Budget",
+        tagline: "A first app, done properly",
+        price: "$2499",
+        was: "$12495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Single platform (iOS or Android)",
+          "Up to 6 screens",
+          "Custom UI/UX design",
+          "Cross-platform build with Flutter",
+          "Contact and enquiry forms",
+          "Push notifications",
+          "Analytics integration",
+          "App store submission",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+          "100% money back guarantee",
+        ],
+      },
+      {
+        icon: "TabletSmartphone",
+        tint: "violet",
+        name: "Best Seller",
+        tagline: "Both platforms, one build",
+        price: "$5999",
+        was: "$29995",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "iOS and Android",
+          "Up to 15 screens",
+          "Custom UI/UX design system",
+          "User accounts and authentication",
+          "Backend API and database",
+          "Push notifications & in-app messaging",
+          "Payment or subscription integration",
+          "Analytics and crash reporting",
+          "Store submission on both platforms",
+          "Dedicated designer & developer",
+          "Unlimited revisions",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "A product, not a project",
+        price: "$14999",
+        was: "$74995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "iOS, Android and web app",
+          "Unlimited screens",
+          "Discovery and product strategy phase",
+          "Full design system and prototype",
+          "Native modules where performance demands it",
+          "Scalable backend, API and admin panel",
+          "Offline-first data sync",
+          "Third-party and hardware integrations",
+          "Role-based access and permissions",
+          "Automated testing and CI pipeline",
+          "Analytics, crash reporting and A/B testing",
+          "Store submission and release management",
+          "Dedicated product team",
+          "Priority turnaround",
+          "100% ownership rights",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before an app build starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How long does an app take to build?",
+        a: "A focused first app runs about 6 to 10 weeks. Apps with accounts, payments and a backend run 3 to 5 months. You get a stage-by-stage timeline before we start, and a working build to try at the end of every stage.",
+      },
+      {
+        q: "Native or cross-platform — which do I need?",
+        a: "Cross-platform with Flutter covers most briefs at roughly half the cost of two native builds. We recommend native only where the app leans hard on the camera, sensors, background processing or platform-specific UI.",
+      },
+      {
+        q: "Do you handle App Store and Play Store submission?",
+        a: "Yes, on both platforms, including the store listing, screenshots, privacy declarations and the review process. The accounts are opened in your name so you own the listings.",
+      },
+      {
+        q: "Who owns the code?",
+        a: "You do. On final payment we hand over the repository, the accounts and every credential. There is no licence to keep paying and nothing that stops another team picking it up.",
+      },
+      {
+        q: "What happens when iOS or Android updates?",
+        a: "OS releases break things every year. Care plans cover keeping the app compiling, compliant and on the stores; without one we quote the upgrade when it comes up.",
+      },
+      {
+        q: "Can you take over an existing app?",
+        a: "Often, yes. We audit the codebase first and tell you honestly whether continuing it or rebuilding gives you better value — sometimes the answer is not the one that earns us more.",
+      },
+    ],
+  },
+
+  cta: {
+    lead: "Ready to Build Your Next",
+    accent: "Mobile App?",
+    trail: "",
+    body: "Let's transform your idea into a powerful mobile app that users love.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Custom software development
+//
+// Transcribed from image/custom software.png. Its render (image/c1.png) ships
+// as public/images/software-hero. This design runs its section headings in
+// plain white, so `accent` is deliberately empty throughout.
+// ---------------------------------------------------------------------------
+
+export const softwarePage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Custom Software",
+    titleGradient: "Development",
+    body: "We build powerful, scalable, and secure custom software solutions tailored to your business needs that drive efficiency, innovation, and growth.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: ["Tailored Solutions", "Scalable Architecture", "Secure & Reliable", "High Performance"],
+  },
+
+  offer: {
+    title: "What We Offer",
+    accent: "",
+    body: "We deliver end-to-end custom software solutions to help your business thrive.",
+    cards: [
+      {
+        icon: "MonitorCog",
+        accent: "violet",
+        title: "Custom Software Development",
+        body: "High-quality custom software built from scratch to match your unique business requirements.",
+      },
+      {
+        icon: "AppWindow",
+        accent: "blue",
+        title: "Web Application Development",
+        body: "Robust and scalable web applications with modern technologies for exceptional user experiences.",
+      },
+      {
+        icon: "Smartphone",
+        accent: "magenta",
+        title: "Mobile Application Development",
+        body: "Feature-rich mobile apps for iOS and Android that engage users and grow your business.",
+      },
+      {
+        icon: "Settings",
+        accent: "blue",
+        title: "Enterprise Software Solutions",
+        body: "Powerful enterprise-grade solutions to streamline operations and boost productivity.",
+      },
+      {
+        icon: "Cloud",
+        accent: "purple",
+        title: "Cloud-Based Solutions",
+        body: "Secure, reliable, and scalable cloud solutions to support your business anytime, anywhere.",
+      },
+      {
+        icon: "ShieldCheck",
+        accent: "blue",
+        title: "Third-Party Integration",
+        body: "Seamless integration with APIs, payment gateways, CRMs, ERPs, and other third-party systems.",
+      },
+    ],
+  },
+
+  process: {
+    heading: {
+      title: "Our Development Process",
+      accent: "",
+      body: "We follow a proven process to deliver successful software solutions.",
+    },
+    steps: [
+      { n: "01", icon: "MessageSquareText", accent: "violet", title: "Discover", body: "We understand your business, goals, and challenges." },
+      { n: "02", icon: "ClipboardList", accent: "blue", title: "Plan & Analyze", body: "We analyze requirements and create a detailed project roadmap." },
+      { n: "03", icon: "SquarePen", accent: "emerald", title: "Design", body: "We design intuitive UI/UX and system architecture for the best experience." },
+      { n: "04", icon: "Code2", accent: "orange", title: "Develop", body: "We build your software using agile methodology and best practices." },
+      { n: "05", icon: "ClipboardCheck", accent: "magenta", title: "Test", body: "We perform rigorous testing to ensure quality, security, and performance." },
+      { n: "06", icon: "Rocket", accent: "blue", title: "Deploy & Support", body: "We deploy the solution and provide ongoing support and maintenance." },
+    ],
+  },
+
+  tech: {
+    title: "Technologies We Work With",
+    accent: "",
+    items: [
+      { logo: "react", label: "React", tint: "#61dafb" },
+      { logo: "nextjs", label: "Next.js", tint: "#ffffff" },
+      { logo: "angular", label: "Angular", tint: "#dd0031" },
+      { logo: "nodejs", label: "Node.js", tint: "#5fa04e" },
+      { logo: "laravel", label: "Laravel", tint: "#ff2d20" },
+      { logo: "php", label: "PHP", tint: "#8892bf" },
+      { logo: "dotnet", label: ".NET", tint: "#512bd4" },
+      { logo: "python", label: "Python", tint: "#3776ab" },
+      { logo: "aws", label: "AWS", tint: "#ff9900" },
+      { logo: "docker", label: "Docker", tint: "#2496ed" },
+    ],
+  },
+
+  reviews: {
+    title: "What our software",
+    accent: "clients say",
+    body: "A few of the businesses running on what we built for them.",
+    items: clientReviews.slice(3, 6),
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We build software your team will still be able to change in three years — not a black box only we understand.",
+    points: [
+      "Discovery before code, so the brief is right before it is expensive",
+      "Clean, documented code and a repository you own outright",
+      "Security and access control designed in, not bolted on",
+      "Built to scale with your data, not just your launch week",
+      "Automated tests and a deployment pipeline from day one",
+      "Handover, training and ongoing support after go-live",
+    ],
+    stats: [
+      { icon: "Rocket", value: "250+", label: "Projects Delivered" },
+      { icon: "Smile", value: "98%", label: "Client Satisfaction" },
+      { icon: "Award", value: "10+", label: "Years Experience" },
+      { icon: "ShieldCheck", value: "100%", label: "Code Ownership" },
+    ],
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your business",
+    body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages" },
+    plans: [
+      {
+        icon: "AppWindow",
+        tint: "blue",
+        name: "Budget",
+        tagline: "One process, automated",
+        price: "$2999",
+        was: "$14995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Single web application",
+          "Up to 8 screens",
+          "User accounts and roles",
+          "Database design and setup",
+          "Admin panel",
+          "Reporting and CSV export",
+          "Hosting setup and deployment",
+          "Documentation and training",
+          "Dedicated developer",
+          "Unlimited revisions",
+          "100% ownership rights",
+        ],
+      },
+      {
+        icon: "Settings",
+        tint: "violet",
+        name: "Best Seller",
+        tagline: "The system your team runs on",
+        price: "$7999",
+        was: "$39995",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Multi-module web application",
+          "Up to 25 screens",
+          "Role-based access and permissions",
+          "REST or GraphQL API",
+          "Third-party integrations (CRM, payments, ERP)",
+          "Dashboards and custom reporting",
+          "Automated tests and CI pipeline",
+          "Cloud hosting and monitoring",
+          "Documentation and team training",
+          "Dedicated developer & project manager",
+          "Unlimited revisions",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "Enterprise-grade platform",
+        price: "$19999",
+        was: "$99995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Unlimited modules and screens",
+          "Discovery, architecture and technical strategy",
+          "Web app plus companion mobile app",
+          "Single sign-on and enterprise auth",
+          "Multi-tenant or multi-region architecture",
+          "Full API platform with developer docs",
+          "Data migration from legacy systems",
+          "Audit logging and compliance reporting",
+          "Automated testing and staged releases",
+          "Load testing and performance tuning",
+          "Disaster recovery and backups",
+          "Dedicated product team",
+          "Priority SLA support",
+          "Documentation and ongoing training",
+          "100% ownership rights",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before a software project starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How long does custom software take?",
+        a: "A focused internal tool runs 6 to 10 weeks. A multi-module platform runs 4 to 8 months. We scope in stages so you see working software early and can change direction before it gets expensive.",
+      },
+      {
+        q: "How do you price a project this open-ended?",
+        a: "Discovery comes first and is quoted separately. It produces a specification and a fixed price for the build — so you are not signing a blank cheque, and we are not guessing.",
+      },
+      {
+        q: "Who owns the code and the data?",
+        a: "You do, both. On final payment we hand over the repository, the cloud accounts and every credential. Nothing is licensed back to you and nothing stops another team taking it on.",
+      },
+      {
+        q: "Can you integrate with systems we already use?",
+        a: "Yes — CRMs, ERPs, payment providers, accounting packages and internal APIs. Where a system has no API we look at database or file-level integration before telling you it cannot be done.",
+      },
+      {
+        q: "What about security and compliance?",
+        a: "Role-based access, encryption in transit and at rest, audit logging and dependency scanning are standard. Where you have a specific regime (GDPR, SOC 2, HIPAA) we build to it and document what we did.",
+      },
+      {
+        q: "What happens after launch?",
+        a: "Training, documentation and a dedicated account manager. Support plans cover monitoring, patching, backups and a response SLA; new features are quoted separately as you need them.",
+      },
+    ],
+  },
+
+  cta: {
+    title: "Ready to Build Your Custom Software?",
+    body: "Let's build a solution that's perfect for your business and drives real results.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+    stats: [
+      { icon: "Rocket", value: "250+", label: "Projects Delivered" },
+      { icon: "Smile", value: "98%", label: "Client Satisfaction" },
+      { icon: "Award", value: "10+", label: "Years Experience" },
+      { icon: "Headset", value: "24/7", label: "Support & Maintenance" },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Digital marketing
+//
+// Transcribed from image/digital marketing.png. Its render ships as
+// public/images/marketing-hero.png.
+// ---------------------------------------------------------------------------
+
+export const marketingPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Digital Marketing",
+    titleLead: "That Drives",
+    titleGradient: "Real Results",
+    body: "We create data-driven digital marketing strategies that increase brand visibility, attract the right audience, and grow your business online.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: [
+      { icon: "ChartNoAxesCombined", label: "Data-Driven Strategies" },
+      { icon: "Target", label: "Targeted Audience Reach" },
+      { icon: "TrendingUp", label: "Measurable Growth" },
+      { icon: "CircleDollarSign", label: "ROI-Focused Campaigns" },
+    ],
+  },
+
+  offer: {
+    title: "Our",
+    accent: "Digital Marketing",
+    trail: "Services",
+    cards: [
+      {
+        icon: "Search",
+        accent: "violet",
+        title: "Search Engine Optimization (SEO)",
+        body: "Improve your search rankings and get found by the right audience organically.",
+      },
+      {
+        icon: "MousePointerClick",
+        accent: "blue",
+        title: "Pay-Per-Click Advertising (PPC)",
+        body: "Drive targeted traffic and get instant results with high-converting ad campaigns.",
+      },
+      {
+        icon: "Megaphone",
+        accent: "magenta",
+        title: "Social Media Marketing (SMM)",
+        body: "Build your brand, engage your audience, and grow across all major social platforms.",
+      },
+      {
+        icon: "FileEdit",
+        accent: "emerald",
+        title: "Content Marketing",
+        body: "Create valuable content that attracts, engages, and converts your audience.",
+      },
+      {
+        icon: "Mail",
+        accent: "orange",
+        title: "Email Marketing",
+        body: "Nurture leads and turn subscribers into loyal customers.",
+      },
+      {
+        icon: "Filter",
+        accent: "blue",
+        title: "Conversion Rate Optimization (CRO)",
+        body: "Optimize your website and funnels to convert more visitors into customers.",
+      },
+    ],
+  },
+
+  process: {
+    heading: { title: "Our", accent: "Digital Marketing", trail: "Process" },
+    steps: [
+      { n: "01", icon: "Search", accent: "violet", title: "Research & Analysis", body: "We analyze your business, competitors, and audience to find growth opportunities." },
+      { n: "02", icon: "Target", accent: "blue", title: "Strategy Development", body: "We create a customized strategy tailored to your goals and budget." },
+      { n: "03", icon: "Rocket", accent: "emerald", title: "Campaign Execution", body: "We launch and manage campaigns across the right channels for maximum impact." },
+      { n: "04", icon: "ChartNoAxesCombined", accent: "orange", title: "Monitoring & Optimization", body: "We track performance in real-time and optimize campaigns for better results." },
+      { n: "05", icon: "Trophy", accent: "magenta", title: "Reporting & Growth", body: "We deliver clear reports and insights to ensure consistent growth and ROI." },
+    ],
+  },
+
+  results: {
+    title: "Real Results.",
+    accent: "Real Growth.",
+    body: "We help businesses of all sizes grow online with result-driven marketing strategies.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+    stats: [
+      { icon: "Users", value: "250+", label: "Happy Clients" },
+      { icon: "TrendingUp", value: "300%", label: "Average Traffic Increase" },
+      { icon: "Target", value: "200%", label: "Average ROI Growth" },
+      { icon: "Award", value: "10+", label: "Industries Served" },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We report on revenue, not impressions — and we will tell you when a channel is not worth your money.",
+    points: [
+      "Strategy built on your margins, not on vanity metrics",
+      "Every campaign tracked to a conversion you actually care about",
+      "Transparent reporting you can read without us in the room",
+      "Ad accounts opened in your name and owned by you",
+      "No long tie-ins — we keep the work by earning it",
+      "One team across SEO, paid, social and email, not four silos",
+    ],
+    stats: [
+      { icon: "Users", value: "250+", label: "Happy Clients" },
+      { icon: "TrendingUp", value: "300%", label: "Average Traffic Increase" },
+      { icon: "Target", value: "200%", label: "Average ROI Growth" },
+      { icon: "Award", value: "10+", label: "Industries Served" },
+    ],
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your growth",
+    body: "Monthly retainers, clear scope. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/packages" },
+    plans: [
+      {
+        icon: "Search",
+        tint: "blue",
+        name: "Budget",
+        tagline: "Get found, month one",
+        price: "$499",
+        was: "$2495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Technical SEO audit and fixes",
+          "Keyword research and mapping",
+          "On-page optimisation, up to 10 pages",
+          "Google Business Profile setup",
+          "Google Analytics & Search Console setup",
+          "2 blog posts per month",
+          "Monthly performance report",
+          "Dedicated account manager",
+          "No long-term contract",
+          "100% satisfaction guarantee",
+        ],
+      },
+      {
+        icon: "Megaphone",
+        tint: "violet",
+        name: "Best Seller",
+        tagline: "Search and paid, together",
+        price: "$1299",
+        was: "$6495",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Everything in Budget",
+          "Google Ads management (up to $5k spend)",
+          "Meta Ads management",
+          "Landing page design and testing",
+          "Conversion tracking and attribution",
+          "4 blog posts per month",
+          "Social media management, 3 platforms",
+          "Monthly email campaign",
+          "Fortnightly reporting call",
+          "Dedicated strategist & account manager",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "purple",
+        name: "The Ultimate",
+        tagline: "Full-funnel growth",
+        price: "$2999",
+        was: "$14995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Everything in Best Seller",
+          "Google Ads management (unlimited spend)",
+          "Meta, LinkedIn, TikTok and YouTube Ads",
+          "Full-funnel strategy and roadmap",
+          "Conversion rate optimisation programme",
+          "8 blog posts and 2 long-form assets per month",
+          "Digital PR and link acquisition",
+          "Marketing automation and lead nurture",
+          "Custom reporting dashboard",
+          "Quarterly strategy review",
+          "Dedicated growth team",
+          "Priority support",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before a campaign starts.",
+    viewAll: { label: "View all FAQs", href: "/contact" },
+    items: [
+      {
+        q: "How quickly will I see results?",
+        a: "Paid campaigns produce data in days and meaningful returns within a month. SEO is slower by nature — expect movement at 3 months and compounding results from 6. We will tell you which one your budget is better spent on.",
+      },
+      {
+        q: "Is ad spend included in the price?",
+        a: "No. The retainer covers strategy, build and management; ad spend goes directly to the platforms from your own accounts, so you can see every penny and keep the data if we part ways.",
+      },
+      {
+        q: "Am I tied into a contract?",
+        a: "Retainers run month to month after an initial 3-month period — long enough for the work to show results, short enough that we have to keep earning it.",
+      },
+      {
+        q: "Who owns the ad accounts and data?",
+        a: "You do. Accounts are opened in your name with us added as a manager. If you leave, you keep the accounts, the history and the audiences.",
+      },
+      {
+        q: "What reporting do I get?",
+        a: "A monthly report written in plain English, plus a live dashboard you can open any time. We report on leads and revenue first; impressions and rankings are context, not the headline.",
+      },
+      {
+        q: "Do you work with my industry?",
+        a: "We have run campaigns across ecommerce, healthcare, education, real estate, finance and SaaS. Where we have not worked in a sector we say so, and price the research into the first month.",
+      },
+    ],
+  },
+
+  reviews: {
+    title: "What Our",
+    accent: "Clients",
+    trail: "Say",
+    stars: true,
+    items: [
+      {
+        quote:
+          "Appoint Digital transformed our online presence. Their strategies helped us increase traffic and generate high-quality leads.",
+        name: "John Smith",
+        role: "CEO, TechNova",
+      },
+      {
+        quote:
+          "Professional, responsive, and result-driven team. Our sales have grown significantly since we started working with them.",
+        name: "Sarah Johnson",
+        role: "Marketing Head, Luxe Wear",
+      },
+      {
+        quote:
+          "Their PPC campaigns delivered immediate results and an excellent return on investment. Highly recommended!",
+        name: "Michael Brown",
+        role: "Founder, BuildRight",
+      },
+    ],
+  },
+
+  // The platforms we buy, measure and send through — the same rail the design
+  // closes on, given the pills every other service page uses.
+  tech: {
+    title: "Platforms",
+    accent: "We Work With",
+    items: [
+      { logo: "googleads", label: "Google Ads", tint: "#4285f4" },
+      { logo: "meta", label: "Meta", tint: "#0081fb" },
+      { logo: "youtube", label: "YouTube", tint: "#ff0000" },
+      { logo: "analytics", label: "Google Analytics", tint: "#f9ab00" },
+      { logo: "semrush", label: "Semrush", tint: "#ff642d" },
+      { logo: "hubspot", label: "HubSpot", tint: "#ff7a59" },
+      { logo: "mailchimp", label: "Mailchimp", tint: "#ffe01b" },
+      { logo: "figma", label: "Figma", tint: "#a259ff" },
+    ],
+  },
+};

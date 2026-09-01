@@ -10,3 +10,8 @@ npm-debug.log*
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Design references. These are the source mockups and renders we lay pages out
+# against; nothing the app serves comes from here — everything shipped lives in
+# public/images. Keeping them out of the repo saves ~75MB of PNGs.
+image/
