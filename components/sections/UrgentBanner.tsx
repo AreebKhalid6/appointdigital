@@ -3,10 +3,18 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { contactDetails, urgentBanner } from "@/lib/pages";
 
-/** The closing band on every inner page: call now, or ask us to call you. */
-export function UrgentBanner() {
+/**
+ * The closing band on every inner page: call now, or ask us to call you.
+ *
+ * The default top padding is deliberately tiny — it is designed to sit tight
+ * under a light section. After a dark band that 16px strip reads as a seam
+ * between two dark blocks, so those pages pass `padTop` to open it up. It
+ * replaces the class rather than adding to it: `cn` concatenates, so two
+ * padding utilities would leave the winner to Tailwind's output order.
+ */
+export function UrgentBanner({ padTop = "pt-4" }: { padTop?: string }) {
   return (
-    <section className="bg-mist-50 pb-16 pt-4 sm:pb-24">
+    <section className={`bg-mist-50 pb-16 sm:pb-24 ${padTop}`}>
       <Container>
         <div className="relative overflow-hidden rounded-[28px] bg-ink-950 px-6 py-10 text-center sm:px-12 sm:py-14">
           <div

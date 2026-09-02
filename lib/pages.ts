@@ -15,6 +15,10 @@ export const contactDetails = {
   phoneHref: "tel:+442036333784",
   phoneLabel: "Toll free",
   email: "info@appointdigital.com",
+  // The floating rail and the mobile call button read these, so the number
+  // only has to be corrected in one place.
+  whatsappHref: "https://wa.me/442036333784",
+  liveChatHref: "#chat",
   offices: [
     {
       city: "Croydon, England",
@@ -120,7 +124,6 @@ export const aboutPage = {
   title: "Unconventional design &",
   titleGradient: "custom functionality.",
   body: "Your business website — you can do it, but together we can do it all.",
-  image: "/images/studio/hero/design-team.jpg",
   intro: {
     eyebrow: "WHO WE ARE",
     title: "We craft intelligent websites that create",
@@ -166,7 +169,6 @@ export const workPage = {
   title: "Work that turns ambitious ideas into",
   titleGradient: "growth.",
   body: "Explore the websites and digital products we have built to perform — several of them live and clickable right now.",
-  image: "/images/studio/hero/laptop-analytics.jpg",
   stats: [
     { value: "4885+", label: "Projects delivered" },
     { value: "4.8", label: "Client satisfaction" },
@@ -248,6 +250,41 @@ export const workPage = {
     { name: "Technology design", industry: "Technology", image: "/images/portfolio/technology-01.jpg" },
     { name: "Travel design", industry: "Travel", image: "/images/portfolio/travel-01.jpg" },
   ],
+  industriesHeading: {
+    eyebrow: "INDUSTRIES WE SERVE",
+    title: "Built for the sectors we",
+    titleGradient: "know well",
+    body: "A decade in these markets means we start with the patterns that already convert there, rather than discovering them on your budget.",
+  },
+  industries: [
+    { icon: "ShoppingCart", tint: "violet", label: "Ecommerce", body: "Storefronts, checkouts and catalogues built to shift stock." },
+    { icon: "Stethoscope", tint: "blue", label: "Healthcare", body: "Clinic sites and patient portals that clear compliance." },
+    { icon: "Cloud", tint: "purple", label: "SaaS", body: "Marketing sites and dashboards for subscription products." },
+    { icon: "Building2", tint: "emerald", label: "Real estate", body: "Listings, lettings and admin portals for property teams." },
+    { icon: "UtensilsCrossed", tint: "orange", label: "Hospitality", body: "Bookings, menus and events that fill the diary." },
+    { icon: "GraduationCap", tint: "rose", label: "Education", body: "Course catalogues, enrolment and student portals." },
+    { icon: "HeartHandshake", tint: "pink", label: "Non-profit", body: "Donation flows and campaign sites that raise more." },
+    { icon: "Landmark", tint: "blue", label: "Fintech", body: "Trust-first products where security is the design brief." },
+  ],
+  processHeading: {
+    eyebrow: "HOW A PROJECT RUNS",
+    title: "From first brief to",
+    titleGradient: "launch",
+    body: "Five stages, each with something you can see and sign off. You always know what is happening and what comes next.",
+  },
+  process: [
+    { n: "01", title: "Discover", body: "We learn the brand, the audience and the competitors so the brief is clear before a pixel moves." },
+    { n: "02", title: "Strategy", body: "Sitemap, content plan and conversion goals are settled first, so the design has a job to do." },
+    { n: "03", title: "Design", body: "Layouts, type and imagery crafted to feel premium at every screen size, phone included." },
+    { n: "04", title: "Develop", body: "A clean build with forms, CMS and integrations, tested across browsers and real devices." },
+    { n: "05", title: "Launch & support", body: "Go live with a full handover, then stay close for updates, training and the first weeks of traffic." },
+  ],
+  quotesHeading: {
+    eyebrow: "CLIENT VOICES",
+    title: "What the people who commissioned this work",
+    titleGradient: "say",
+    body: "Verified feedback from the businesses behind the projects above.",
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -258,117 +295,127 @@ export const reviewsPage = {
   eyebrow: "REVIEWS",
   title: "Look what our customers",
   titleGradient: "say about us",
-  body: "Trusted feedback from UK businesses who built websites, stores, apps and animation with Appoint Digital.",
-  image: "/images/studio/hero/digital-meeting.jpg",
+  body: "Verified feedback from US businesses who built websites, stores, apps and campaigns with Appoint Digital.",
   summary: {
     verdict: "Excellent",
     score: "4.8",
     outOf: "5",
-    count: "12 verified reviews",
+    count: "13 verified reviews",
   },
+  // Percentages are the real split of `items` below — ten fives and three
+  // fours. Keep them in step if a review is added or removed, or the bars
+  // start describing a page that isn't there.
   breakdown: [
-    { stars: 5, percent: 83 },
-    { stars: 4, percent: 17 },
+    { stars: 5, percent: 77 },
+    { stars: 4, percent: 23 },
     { stars: 3, percent: 0 },
     { stars: 2, percent: 0 },
     { stars: 1, percent: 0 },
   ],
   items: [
     {
-      name: "Mia Green",
-      city: "Manchester, UK",
-      date: "3 February 2026",
+      name: "Dana Whitfield",
+      city: "Austin, TX",
+      date: "August 18, 2026",
       stars: 5,
-      title: "Smooth ecommerce launch",
-      body: "I launched my ecommerce website three months ago with Appoint Digital and it has been smooth sailing ever since. The team is helpful whenever I need guidance or updates. Highly user friendly store.",
+      title: "Live two weeks early",
+      body: "We had a trade show deadline and everyone we spoke to said it was tight. Appoint Digital had the site live two weeks before it, and the booth traffic actually had somewhere to land. Zero drama the whole way through.",
     },
     {
-      name: "John Atak",
-      city: "London, UK",
-      date: "12 January 2026",
+      name: "Marcus Ellery",
+      city: "Denver, CO",
+      date: "July 29, 2026",
       stars: 5,
-      title: "Stunning website in a week",
-      body: "Without ripping my budget and keeping my deadline in focus, Appoint Digital provided a stunning website live and running within just a week. Effortless to work with and excellent customer care.",
+      title: "Our store finally makes sense",
+      body: "Our old store had products buried four clicks deep. They rebuilt the whole catalogue structure and checkout, and our cart abandonment dropped by roughly a third in the first two months. Worth every dollar.",
     },
     {
-      name: "Simone Steiner",
-      city: "Birmingham, UK",
-      date: "28 November 2025",
-      stars: 5,
-      title: "They listen and deliver",
-      body: "From beginning to end my experience was incredible. The team is patient with questions, listens carefully, and gives you what you want. Technical expertise is astounding.",
-    },
-    {
-      name: "Bobby Downsey",
-      city: "Leeds, UK",
-      date: "19 October 2025",
-      stars: 5,
-      title: "Urgent deadline respected",
-      body: "I needed my website on an urgent basis and they respected the deadline without compromising quality. Detailed service pages and CTAs came out exactly as I needed.",
-    },
-    {
-      name: "Thomas Fletcher",
-      city: "Bristol, UK",
-      date: "8 September 2025",
+      name: "Priya Raman",
+      city: "Seattle, WA",
+      date: "July 6, 2026",
       stars: 4,
-      title: "Pocket friendly and trustworthy",
-      body: "Got my website made just over a month ago and have not faced any issues. Everything is well organised on the site. I recommend them for a trustworthy, affordable option.",
+      title: "Great build, I'd budget more time",
+      body: "The design work was genuinely excellent and the developers caught things our last agency never did. I'd only say give yourself more time on content than you think you need — that was on us, not them, but it stretched the timeline.",
     },
     {
-      name: "Latricia B. Robinson",
-      city: "Nottingham, UK",
-      date: "22 August 2025",
+      name: "Trevor Nolan",
+      city: "Nashville, TN",
+      date: "June 15, 2026",
       stars: 5,
-      title: "Logo revamp done right",
-      body: "I had a logo that was not functional for print and web. Appoint Digital revamped it, improved the design, and gave me files I can actually use across my brand.",
+      title: "They got the brand immediately",
+      body: "Logo, color system, the whole identity. I came in with a vague idea and three bad references and they turned it into something I'm proud to put on a truck. The brand guide alone has saved us a dozen arguments.",
     },
     {
-      name: "Sarah Chen",
-      city: "Cambridge, UK",
-      date: "14 July 2025",
+      name: "Alicia Moreno",
+      city: "Miami, FL",
+      date: "May 22, 2026",
       stars: 5,
-      title: "Explainer video boosted enquiries",
-      body: "The explainer video made our offer instantly clear. Enquiries picked up within the first week of launch. Script, voiceover and animation were all handled in one place.",
+      title: "Bilingual store, no headaches",
+      body: "We needed English and Spanish running side by side with the same inventory, which two other shops told us would be a nightmare. It wasn't. Everything syncs, and my team updates it themselves without calling anyone.",
     },
     {
-      name: "Philip T. Gamez",
-      city: "Glasgow, UK",
-      date: "2 June 2025",
-      stars: 5,
-      title: "Branding campaign to another level",
-      body: "Appoint Digital optimised my branding strategy through animation and web design. From logo to website to campaign assets, they took my brand to another level. Incredible customer service.",
-    },
-    {
-      name: "Joseph V. Weigel",
-      city: "Edinburgh, UK",
-      date: "18 May 2025",
-      stars: 5,
-      title: "Creative video team",
-      body: "I love the creative approach to every video animation project. Artistic, fast and professional workmanship. A fabulous team that understands the brief from day one.",
-    },
-    {
-      name: "Chantel L. Joseph",
-      city: "Cardiff, UK",
-      date: "30 April 2025",
-      stars: 5,
-      title: "Mobile app delivered on scope",
-      body: "Our mobile app project stayed on scope and on brand throughout. Clear milestones, responsive communication, and a polished result on both iOS and Android.",
-    },
-    {
-      name: "James Okonkwo",
-      city: "Liverpool, UK",
-      date: "11 March 2025",
-      stars: 5,
-      title: "Professional from first call",
-      body: "This was my first project with the studio and their work surpassed expectations. They brought my ideas to life in a video and website combo. Efficient and superb at what they do.",
-    },
-    {
-      name: "Emily Hart",
-      city: "Sheffield, UK",
-      date: "6 February 2025",
+      name: "Grant Feldman",
+      city: "Chicago, IL",
+      date: "April 30, 2026",
       stars: 4,
-      title: "Great value for small business",
-      body: "As a small business owner I needed clarity on pricing and delivery. Packages were straightforward, revisions were handled quickly, and the final site looks premium on mobile.",
+      title: "Strong work across a time difference",
+      body: "Quality of the build was high and the project manager was sharp. The time zone means you occasionally wait overnight for an answer, but they set expectations about that up front and always came back when they said they would.",
+    },
+    {
+      name: "Simone Okafor",
+      city: "Atlanta, GA",
+      date: "April 2, 2026",
+      stars: 5,
+      title: "App shipped on scope",
+      body: "iOS and Android, booking and payments, delivered on the milestones we agreed in month one. No surprise change orders, which is not what I've come to expect from app projects. The QA before launch was thorough.",
+    },
+    {
+      name: "Ryan Kessler",
+      city: "Boston, MA",
+      date: "March 11, 2026",
+      stars: 5,
+      title: "Traffic up, and it converts",
+      body: "They rebuilt the site with the SEO baked in rather than bolted on afterward. Six months later organic sessions have roughly doubled and — more importantly — the leads coming through are the right kind.",
+    },
+    {
+      name: "Hannah Voss",
+      city: "Portland, OR",
+      date: "February 19, 2026",
+      stars: 5,
+      title: "A redesign that respected our brand",
+      body: "I was nervous about handing a fifteen-year-old brand to someone new. They kept everything that was working, fixed the parts that were dated, and the long-time customers barely noticed a change other than that it's faster.",
+    },
+    {
+      name: "Diego Salinas",
+      city: "San Diego, CA",
+      date: "January 27, 2026",
+      stars: 4,
+      title: "Honest team, solid result",
+      body: "There was a delay when our product photos came back unusable and we had to reshoot. They flagged it early rather than quietly building around it, which I appreciated. Final site looks sharp and loads fast on phones.",
+    },
+    {
+      name: "Kelsey Brandt",
+      city: "Minneapolis, MN",
+      date: "December 9, 2025",
+      stars: 5,
+      title: "Donations up in the first quarter",
+      body: "We're a small nonprofit and I was worried we'd be the least interesting client on their list. Never felt that way once. The new donation flow lifted recurring gifts noticeably in our first quarter on it.",
+    },
+    {
+      name: "Anthony Ricci",
+      city: "Phoenix, AZ",
+      date: "November 4, 2025",
+      stars: 5,
+      title: "Replaced three spreadsheets",
+      body: "They built us a scheduling and dispatch tool that replaced three spreadsheets and a group text. My crew leads picked it up in an afternoon. That is the highest praise I know how to give a piece of software.",
+    },
+    {
+      name: "Nadia Petrov",
+      city: "New York, NY",
+      date: "September 30, 2025",
+      stars: 5,
+      title: "Site and explainer video together",
+      body: "Having the website and the explainer video handled by one team meant they actually matched — same voice, same look. We stopped losing people on the homepage within about a week of it going up.",
     },
   ],
 };
@@ -382,7 +429,6 @@ export const contactPage = {
   title: "Get in touch",
   titleGradient: "with us",
   body: "Tell us about the project. A strategist — not a call centre — replies within one business hour.",
-  image: "/images/studio/hero/agency-workspace.jpg",
   form: {
     title: "Drop us a line",
     body: "We'll use this to respond about your website, ecommerce or app enquiry.",
@@ -400,10 +446,6 @@ export const contactPage = {
     contactMethods: ["Email", "Phone", "WhatsApp"],
     consent: "Sign me up for updates about web design, ecommerce and studio news.",
     submit: "Send enquiry",
-    sent: {
-      title: "Enquiry sent.",
-      body: "Thanks — a strategist will be in touch within 1 business hour.",
-    },
   },
   channels: [
     {
@@ -447,7 +489,6 @@ export const servicesPage = {
   title: "Web solutions for",
   titleGradient: "every brief.",
   body: "Anything and everything — from ecommerce stores to business websites, portals to web applications. When you work with us you get a diverse team of specialists, not a single generalist.",
-  image: "/images/studio/hero/web-coding.jpg",
   industriesHeading: {
     eyebrow: "INDUSTRIES WE COVER",
     title: "Sector experience that saves you",
@@ -483,7 +524,6 @@ type ServicePage = {
   title: string;
   titleGradient: string;
   body: string;
-  image: string;
   icon: string;
   tint: string;
   overview: {
@@ -510,7 +550,6 @@ export const servicePages: ServicePage[] = [
     title: "A brand people recognise",
     titleGradient: "before they read the name.",
     body: "Original marks, a full identity system and every asset your team needs to apply it — print, web and social.",
-    image: "/images/portfolio/creative-01.jpg",
     icon: "PenTool",
     tint: "violet",
     overview: {
@@ -549,7 +588,6 @@ export const servicePages: ServicePage[] = [
     title: "A website that earns its place in",
     titleGradient: "your marketing budget.",
     body: "Custom design, fast builds and a CMS your team can actually run — with no contract keeping you here.",
-    image: "/images/portfolio/consultancy-01.jpg",
     icon: "MonitorSmartphone",
     tint: "blue",
     overview: {
@@ -588,7 +626,6 @@ export const servicePages: ServicePage[] = [
     title: "An all-in-one",
     titleGradient: "ecommerce solution.",
     body: "Everything you need to make an online store succeed — complete control for you, an effortless run for your customers.",
-    image: "/images/portfolio/fashion-01.jpg",
     icon: "ShoppingCart",
     tint: "emerald",
     overview: {
@@ -627,7 +664,6 @@ export const servicePages: ServicePage[] = [
     title: "iOS and Android apps that ship",
     titleGradient: "on scope and on brand.",
     body: "From first wireframe to a listing on both stores, with clear milestones and communication you do not have to chase.",
-    image: "/images/portfolio/health-01.jpg",
     icon: "Smartphone",
     tint: "rose",
     overview: {
@@ -666,7 +702,6 @@ export const servicePages: ServicePage[] = [
     title: "Software shaped around your business,",
     titleGradient: "not the other way round.",
     body: "Portals, dashboards and internal tools that replace the spreadsheet everyone is quietly terrified of.",
-    image: "/images/portfolio/finance-01.jpg",
     icon: "Code2",
     tint: "purple",
     overview: {
@@ -705,7 +740,6 @@ export const servicePages: ServicePage[] = [
     title: "Traffic that converts,",
     titleGradient: "not traffic that flatters.",
     body: "SEO, paid campaigns and content aimed at enquiries and revenue rather than a vanity chart.",
-    image: "/images/portfolio/entertainment-01.jpg",
     icon: "Megaphone",
     tint: "pink",
     overview: {
@@ -1061,7 +1095,7 @@ export const webDesignPage = {
     accent: "your business",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages/website" },
+    detailsCta: { label: "View details", href: "/pricing#promotional-websites" },
     plans: [
       {
         icon: "LayoutTemplate",
@@ -1320,7 +1354,7 @@ export const ecommercePage = {
     accent: "your store",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages" },
+    detailsCta: { label: "View details", href: "/pricing" },
     plans: [
       {
         icon: "ShoppingCart",
@@ -1566,7 +1600,7 @@ export const brandingPage = {
     accent: "your brand",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages" },
+    detailsCta: { label: "View details", href: "/pricing" },
     plans: [
       {
         icon: "PenTool",
@@ -1819,7 +1853,7 @@ export const mobileAppsPage = {
     accent: "your app",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages" },
+    detailsCta: { label: "View details", href: "/pricing" },
     plans: [
       {
         icon: "Smartphone",
@@ -2069,7 +2103,7 @@ export const softwarePage = {
     accent: "your business",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages" },
+    detailsCta: { label: "View details", href: "/pricing" },
     plans: [
       {
         icon: "AppWindow",
@@ -2312,7 +2346,7 @@ export const marketingPage = {
     accent: "your growth",
     body: "Monthly retainers, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/packages" },
+    detailsCta: { label: "View details", href: "/pricing" },
     plans: [
       {
         icon: "Search",

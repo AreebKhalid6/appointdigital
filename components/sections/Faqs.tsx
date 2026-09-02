@@ -38,7 +38,7 @@ export function Faqs({
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section className={dark ? "relative py-16 sm:py-20" : "bg-white py-16 sm:py-20"}>
+    <section className={dark ? "relative py-16 sm:py-20" : "bg-mist-50 py-16 sm:py-20"}>
       <Container>
         {accent ? (
           <div className="mx-auto max-w-2xl text-center">

@@ -5,9 +5,11 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
+import { Icon, tints } from "@/components/ui/Icon";
 import { WorkGallery } from "@/components/sections/WorkGallery";
+import { ClientQuotes } from "@/components/sections/ClientQuotes";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
-import { workPage } from "@/lib/pages";
+import { clientReviews, workPage } from "@/lib/pages";
 
 export const metadata: Metadata = {
   title: "Our Work",
@@ -23,13 +25,12 @@ export default function OurWorkPage() {
         title={workPage.title}
         titleGradient={workPage.titleGradient}
         body={workPage.body}
-        image={workPage.image}
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Our Work" }]}
         primaryCta={{ label: "Start a project", href: "/contact" }}
       />
 
       {/* Stats */}
-      <section className="bg-white py-12 sm:py-14">
+      <section className="bg-mist-50 py-12 sm:py-14">
         <Container>
           <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {workPage.stats.map((s, i) => (
@@ -126,6 +127,93 @@ export default function OurWorkPage() {
       </section>
 
       <WorkGallery />
+
+      {/* Industries. The gallery above it is the same mist band, so a hairline
+          keeps the two from reading as one endless stretch of light page. */}
+      <section className="border-t border-mist-200 bg-mist-50 py-16 sm:py-20">
+        <Container>
+          <SectionHeading
+            eyebrow={workPage.industriesHeading.eyebrow}
+            title={workPage.industriesHeading.title}
+            gradient={workPage.industriesHeading.titleGradient}
+            body={workPage.industriesHeading.body}
+            center
+            className="mx-auto max-w-2xl"
+          />
+
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {workPage.industries.map((s, i) => (
+              <Reveal key={s.label} delay={Math.min(i, 5) * 0.05}>
+                <li className="card-light flex h-full flex-col items-center rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(16,16,48,0.35)] lg:items-start lg:text-left">
+                  <span className={`grid size-11 place-items-center rounded-2xl ${tints[s.tint]}`}>
+                    <Icon name={s.icon} className="size-5" strokeWidth={2} />
+                  </span>
+                  <h3 className="mt-4 text-[14.5px] font-bold text-slate-heading">{s.label}</h3>
+                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-body">{s.body}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-20">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -left-32 top-10 size-[420px] rounded-full opacity-50 blur-[130px]"
+          style={{
+            background: "radial-gradient(circle, rgba(124,58,237,0.6), transparent 70%)",
+          }}
+        />
+
+        <Container className="relative">
+          <SectionHeading
+            eyebrow={workPage.processHeading.eyebrow}
+            title={workPage.processHeading.title}
+            gradient={workPage.processHeading.titleGradient}
+            body={workPage.processHeading.body}
+            dark
+            center
+            className="mx-auto max-w-2xl"
+          />
+
+          {/*
+            One dashed rule spanning the row behind the numbers rather than a
+            segment per step: the discs are opaque, so they mask it into the
+            gaps, and it can never fall out of step with the column widths. It
+            only appears once the steps are actually side by side.
+          */}
+          <div className="relative mt-12">
+            <div
+              aria-hidden
+              className="absolute left-0 right-0 top-6 hidden border-t border-dashed border-white/15 lg:block"
+            />
+
+            <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+              {workPage.process.map((step, i) => (
+                <Reveal key={step.n} delay={Math.min(i, 5) * 0.07}>
+                  <li className="flex h-full flex-col items-center text-center lg:items-start lg:text-left">
+                    <span className="bg-brand-gradient grid size-12 shrink-0 place-items-center rounded-full text-[15px] font-extrabold text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,0.9)]">
+                      {step.n}
+                    </span>
+                    <h3 className="mt-5 text-[16px] font-bold">{step.title}</h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-white/55">{step.body}</p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </Container>
+      </section>
+
+      <ClientQuotes
+        items={clientReviews}
+        eyebrow={workPage.quotesHeading.eyebrow}
+        title={workPage.quotesHeading.title}
+        titleGradient={workPage.quotesHeading.titleGradient}
+        body={workPage.quotesHeading.body}
+      />
 
       <UrgentBanner />
     </>

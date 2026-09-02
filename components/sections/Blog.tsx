@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { blog } from "@/lib/site";
+import { blogPosts } from "@/lib/blog";
 
 export function Blog() {
   return (
@@ -29,7 +30,7 @@ export function Blog() {
         </div>
 
         <div className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {blog.posts.map((post, i) => (
+          {blogPosts.map((post, i) => (
             <Reveal key={post.slug} delay={i * 0.08}>
               <article className="group h-full">
                 <Link href={`/blog/${post.slug}`} className="block">

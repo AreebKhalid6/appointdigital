@@ -61,6 +61,19 @@ const orbitPos = [
 export function Hero() {
   const reduceMotion = useReducedMotion();
 
+  /** Scrolls the hero's quote form into view and puts the cursor in it. */
+  function startHere() {
+    document
+      .querySelector(hero.secondaryCta.target)
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    // Focus after the scroll has settled. Focusing first makes the browser jump
+    // there instantly, which cancels the smooth scroll it was asked for.
+    window.setTimeout(
+      () => document.getElementById("qf-name")?.focus({ preventScroll: true }),
+      reduceMotion ? 0 : 550,
+    );
+  }
+
   return (
     <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
       {/* Ambient glows */}
@@ -110,7 +123,7 @@ export function Hero() {
               <Button href={hero.primaryCta.href} size="lg" arrow>
                 {hero.primaryCta.label}
               </Button>
-              <Button href={hero.secondaryCta.href} size="lg" variant="outline-dark">
+              <Button size="lg" variant="outline-dark" onClick={startHere}>
                 {hero.secondaryCta.label}
               </Button>
             </div>
@@ -373,7 +386,8 @@ export function Hero() {
 
           {/* ---- Quote form ---- */}
           <motion.div
-            className="min-w-0"
+            id="quote"
+            className="min-w-0 scroll-mt-24"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}

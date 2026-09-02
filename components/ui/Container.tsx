@@ -1,8 +1,11 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Full-bleed content wrapper. The site runs edge-to-edge, so this only
- * supplies the responsive side gutters — no max-width clamp.
+ * Content wrapper. Section backgrounds still run edge-to-edge — this clamps
+ * only what sits inside them, so a headline on a 27" monitor stops stretching
+ * to a line nobody can track back from. The 2xl gutter step is gone: past
+ * 1400px the clamp is what creates the margin, and adding padding on top of it
+ * would narrow the content twice for the same screen.
  */
 export function Container({
   className,
@@ -14,7 +17,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "w-full px-5 sm:px-8 lg:px-12 xl:px-16 2xl:px-24",
+        "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12 xl:px-16",
         className,
       )}
     >

@@ -4,11 +4,17 @@ import { ChevronRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { contactDetails } from "@/lib/pages";
+import { cn } from "@/lib/utils";
 
 /**
  * The dark banner every inner page opens with. Same ink/bloom treatment as the
- * home hero so the pages read as one site. Most pages show a photo; pass `art`
- * to swap that frame for an animated stage instead (see MascotOrbit).
+ * home hero so the pages read as one site.
+ *
+ * Artwork is optional and most pages go without: with nothing beside it the
+ * banner drops the second column entirely and runs as one centred block, which
+ * gives the headline the full width and leans on the bloom for interest rather
+ * than on a stock photo. Pass `art` for a page that has real artwork to show
+ * (see MascotOrbit), or `image` for a photo.
  */
 export function PageHero({
   eyebrow,
@@ -24,11 +30,36 @@ export function PageHero({
   title: string;
   titleGradient: string;
   body: string;
-  image: string;
+  image?: string;
   art?: React.ReactNode;
   breadcrumb: { label: string; href?: string }[];
   primaryCta?: { label: string; href: string };
 }) {
+  const stage =
+    art ??
+    (image ? (
+      /* The frame is the glow; the photo sits inside it at full bleed. */
+      <div className="glow-violet relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
+        <Image
+          src={image}
+          alt=""
+          aria-hidden
+          fill
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          className="object-cover"
+          priority
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-tr from-ink-950/70 via-ink-950/10 to-transparent"
+        />
+      </div>
+    ) : null);
+
+  // ReactNode covers numbers, so `stage && …` could hand `cn` a 0 rather than
+  // a class name. Narrow it once here instead of guarding at each use.
+  const hasStage = Boolean(stage);
+
   return (
     <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
       <div
@@ -45,11 +76,22 @@ export function PageHero({
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-16">
+        <div
+          className={cn(
+            hasStage
+              ? "grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-16"
+              : "mx-auto max-w-3xl py-16 text-center lg:py-24",
+          )}
+        >
           <div>
             {/* Breadcrumb */}
             <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center justify-center gap-1 text-[11.5px] text-white/40 lg:justify-start">
+              <ol
+                className={cn(
+                  "flex flex-wrap items-center justify-center gap-1 text-[11.5px] text-white/40",
+                  hasStage && "lg:justify-start",
+                )}
+              >
                 {breadcrumb.map((c, i) => (
                   <li key={c.label} className="flex items-center gap-1">
                     {i > 0 && <ChevronRight className="size-3 shrink-0" />}
@@ -74,9 +116,21 @@ export function PageHero({
               {title} <span className="text-gradient">{titleGradient}</span>
             </h1>
 
-            <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/60">{body}</p>
+            <p
+              className={cn(
+                "mt-4 text-[14.5px] leading-relaxed text-white/60",
+                hasStage ? "max-w-xl" : "mx-auto max-w-2xl",
+              )}
+            >
+              {body}
+            </p>
 
-            <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:justify-start">
+            <div
+              className={cn(
+                "mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center",
+                hasStage && "lg:justify-start",
+              )}
+            >
               <Button href={primaryCta.href} size="lg" arrow>
                 {primaryCta.label}
               </Button>
@@ -89,26 +143,7 @@ export function PageHero({
             </div>
           </div>
 
-          <div className="relative">
-            {art ?? (
-              /* The frame is the glow; the photo sits inside it at full bleed. */
-              <div className="glow-violet relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
-                <Image
-                  src={image}
-                  alt=""
-                  aria-hidden
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                  priority
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 bg-gradient-to-tr from-ink-950/70 via-ink-950/10 to-transparent"
-                />
-              </div>
-            )}
-          </div>
+          {hasStage && <div className="relative">{stage}</div>}
         </div>
       </Container>
     </section>

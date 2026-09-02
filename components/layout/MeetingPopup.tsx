@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ArrowRight, CalendarCheck, CheckCircle2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, CalendarCheck, Loader2 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { Icon } from "@/components/ui/Icon";
@@ -23,7 +24,8 @@ const labelBase = "mb-1.5 block text-[11.5px] font-semibold text-slate-heading";
 export function MeetingPopup() {
   const [open, setOpen] = useState(false);
   const [service, setService] = useState<string | null>(null);
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sending">("idle");
+  const router = useRouter();
 
   const close = useCallback(() => {
     setOpen(false);
@@ -60,8 +62,11 @@ export function MeetingPopup() {
     e.preventDefault();
     setState("sending");
     // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 900));
-    setState("sent");
+    await new Promise((r) => setTimeout(r, 700));
+    // The invite lives in the root layout, so it survives the navigation —
+    // it has to be dismissed by hand or it would follow them to /thank-you.
+    close();
+    router.push("/thank-you?from=meeting");
   }
 
   return (
@@ -96,128 +101,111 @@ export function MeetingPopup() {
             {meetingPopup.subtitle}
           </p>
 
-          {state === "sent" ? (
-            <div className="mt-7 flex flex-col items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-50 px-5 py-10 text-center">
-              <CheckCircle2 className="size-9 text-emerald-500" />
-              <p className="text-sm font-bold text-slate-heading">
-                {meetingPopup.sent.title}
-              </p>
-              <p className="text-[12.5px] text-slate-body">{meetingPopup.sent.body}</p>
-              <button
-                type="button"
-                onClick={close}
-                className="mt-1 text-[12px] font-bold text-brand-violet hover:underline"
-              >
-                Back to the site
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="mt-5">
-              <fieldset>
-                <legend className={labelBase}>{meetingPopup.fields.service}</legend>
-                <div className="flex flex-wrap gap-1.5">
-                  {meetingPopup.services.map((s) => {
-                    const active = service === s.label;
-                    return (
-                      <button
-                        key={s.label}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setService(active ? null : s.label)}
-                        className={cn(
-                          "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors",
-                          active
-                            ? "bg-brand-gradient border-transparent text-white"
-                            : "border-mist-200 bg-mist-50 text-slate-body hover:border-brand-violet/40 hover:text-slate-heading",
-                        )}
-                      >
-                        <Icon name={s.icon} className="size-3.5" strokeWidth={2} />
-                        {s.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </fieldset>
-              {/* Carries the chip choice into the submitted form data. */}
-              <input type="hidden" name="service" value={service ?? ""} />
+          <form onSubmit={onSubmit} className="mt-5">
+            <fieldset>
+              <legend className={labelBase}>{meetingPopup.fields.service}</legend>
+              <div className="flex flex-wrap gap-1.5">
+                {meetingPopup.services.map((s) => {
+                  const active = service === s.label;
+                  return (
+                    <button
+                      key={s.label}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setService(active ? null : s.label)}
+                      className={cn(
+                        "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors",
+                        active
+                          ? "bg-brand-gradient border-transparent text-white"
+                          : "border-mist-200 bg-mist-50 text-slate-body hover:border-brand-violet/40 hover:text-slate-heading",
+                      )}
+                    >
+                      <Icon name={s.icon} className="size-3.5" strokeWidth={2} />
+                      {s.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+            {/* Carries the chip choice into the submitted form data. */}
+            <input type="hidden" name="service" value={service ?? ""} />
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <label className={labelBase} htmlFor="mp-name">
-                    {meetingPopup.fields.name.label}
-                  </label>
-                  <input
-                    id="mp-name"
-                    name="name"
-                    required
-                    autoComplete="name"
-                    placeholder={meetingPopup.fields.name.placeholder}
-                    className={`${fieldBase} h-11`}
-                  />
-                </div>
-
-                <div>
-                  <label className={labelBase} htmlFor="mp-email">
-                    {meetingPopup.fields.email.label}
-                  </label>
-                  <input
-                    id="mp-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder={meetingPopup.fields.email.placeholder}
-                    className={`${fieldBase} h-11`}
-                  />
-                </div>
-
-                <div>
-                  <label className={labelBase} htmlFor="mp-phone">
-                    {meetingPopup.fields.phone.label}
-                  </label>
-                  <input
-                    id="mp-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder={meetingPopup.fields.phone.placeholder}
-                    className={`${fieldBase} h-11`}
-                  />
-                </div>
-
-                <div className="sm:col-span-2">
-                  <label className={labelBase} htmlFor="mp-message">
-                    {meetingPopup.fields.message.label}
-                  </label>
-                  <textarea
-                    id="mp-message"
-                    name="message"
-                    rows={3}
-                    placeholder={meetingPopup.fields.message.placeholder}
-                    className={`${fieldBase} resize-none py-2.5`}
-                  />
-                </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="sm:col-span-2">
+                <label className={labelBase} htmlFor="mp-name">
+                  {meetingPopup.fields.name.label}
+                </label>
+                <input
+                  id="mp-name"
+                  name="name"
+                  required
+                  autoComplete="name"
+                  placeholder={meetingPopup.fields.name.placeholder}
+                  className={`${fieldBase} h-11`}
+                />
               </div>
 
-              <button
-                type="submit"
-                disabled={state === "sending"}
-                className="bg-brand-gradient mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
-              >
-                {state === "sending" ? (
-                  <>
-                    <Loader2 className="size-4 animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    {meetingPopup.submit}
-                    <ArrowRight className="size-4" />
-                  </>
-                )}
-              </button>
-            </form>
-          )}
+              <div>
+                <label className={labelBase} htmlFor="mp-email">
+                  {meetingPopup.fields.email.label}
+                </label>
+                <input
+                  id="mp-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder={meetingPopup.fields.email.placeholder}
+                  className={`${fieldBase} h-11`}
+                />
+              </div>
+
+              <div>
+                <label className={labelBase} htmlFor="mp-phone">
+                  {meetingPopup.fields.phone.label}
+                </label>
+                <input
+                  id="mp-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder={meetingPopup.fields.phone.placeholder}
+                  className={`${fieldBase} h-11`}
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className={labelBase} htmlFor="mp-message">
+                  {meetingPopup.fields.message.label}
+                </label>
+                <textarea
+                  id="mp-message"
+                  name="message"
+                  rows={3}
+                  placeholder={meetingPopup.fields.message.placeholder}
+                  className={`${fieldBase} resize-none py-2.5`}
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="bg-brand-gradient mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+            >
+              {state === "sending" ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  {meetingPopup.submit}
+                  <ArrowRight className="size-4" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
     </Modal>

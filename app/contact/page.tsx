@@ -6,6 +6,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { ContactForm } from "@/components/sections/ContactForm";
+import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { contactDetails, contactPage } from "@/lib/pages";
 
@@ -23,13 +24,12 @@ export default function ContactPage() {
         title={contactPage.title}
         titleGradient={contactPage.titleGradient}
         body={contactPage.body}
-        image={contactPage.image}
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-        primaryCta={{ label: "Book a meeting", href: "#enquiry" }}
+        primaryCta={{ label: "Book a meeting", href: "#book" }}
       />
 
       {/* Channels */}
-      <section className="bg-white py-12 sm:py-14">
+      <section className="bg-mist-50 py-12 sm:py-14">
         <Container>
           <div className="grid gap-5 sm:grid-cols-3">
             {contactPage.channels.map((c, i) => (
@@ -58,7 +58,7 @@ export default function ContactPage() {
       </section>
 
       {/* Form + offices */}
-      <section id="enquiry" className="scroll-mt-24 bg-mist-50 py-16 sm:py-20">
+      <section id="enquiry" className="scroll-mt-24 bg-ink-950 py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
             <ContactForm />
@@ -68,6 +68,7 @@ export default function ContactPage() {
                 eyebrow={contactPage.officesHeading.eyebrow}
                 title={contactPage.officesHeading.title}
                 gradient={contactPage.officesHeading.titleGradient}
+                dark
               />
 
               <ul className="mt-8 space-y-4">
@@ -102,6 +103,10 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
+
+      {/* Booking. Sending the form is one way in; picking a slot is the other,
+          and this one puts a time in the diary without waiting on a reply. */}
+      <BookingSection />
 
       <UrgentBanner />
     </>

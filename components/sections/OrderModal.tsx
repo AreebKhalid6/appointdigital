@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { Icon, tints } from "@/components/ui/Icon";
-import { orderForm, pricing } from "@/lib/site";
-
-type Plan = (typeof pricing.plans)[number];
+import { orderForm, type Plan } from "@/lib/site";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -29,14 +28,18 @@ export function packageSummary(plan: Plan) {
  * two dialogs read as one family.
  */
 export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () => void }) {
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sending">("idle");
+  const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
     // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 900));
-    setState("sent");
+    await new Promise((r) => setTimeout(r, 700));
+    // Dismiss first: the confirmation is a page now, and a dialog left open
+    // over it would hide the calendar it exists to show.
+    onClose();
+    router.push("/thank-you?from=order");
   }
 
   function close() {
@@ -94,108 +97,93 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
 
             <p className="mt-2 text-[12.5px] text-slate-body">{plan.tagline}</p>
 
-            {state === "sent" ? (
-              <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-emerald-500/25 bg-emerald-50 px-5 py-10 text-center">
-                <CheckCircle2 className="size-9 text-emerald-500" />
-                <p className="text-sm font-bold text-slate-heading">{orderForm.sent.title}</p>
-                <p className="text-[12.5px] text-slate-body">{orderForm.sent.body}</p>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="mt-1 text-[12px] font-bold text-brand-violet hover:underline"
-                >
-                  Back to the site
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="mt-5">
-                {/* Carries the choice into the submitted form data. */}
-                <input type="hidden" name="package" value={plan.name} />
-                <input type="hidden" name="price" value={plan.price} />
+            <form onSubmit={onSubmit} className="mt-5">
+              {/* Carries the choice into the submitted form data. */}
+              <input type="hidden" name="package" value={plan.name} />
+              <input type="hidden" name="price" value={plan.price} />
 
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="sm:col-span-2">
-                    <label className={labelBase} htmlFor="of-name">
-                      {orderForm.fields.name.label}
-                    </label>
-                    <input
-                      id="of-name"
-                      name="name"
-                      required
-                      autoComplete="name"
-                      placeholder={orderForm.fields.name.placeholder}
-                      className={`${fieldBase} h-11`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={labelBase} htmlFor="of-email">
-                      {orderForm.fields.email.label}
-                    </label>
-                    <input
-                      id="of-email"
-                      name="email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      placeholder={orderForm.fields.email.placeholder}
-                      className={`${fieldBase} h-11`}
-                    />
-                  </div>
-
-                  <div>
-                    <label className={labelBase} htmlFor="of-phone">
-                      {orderForm.fields.phone.label}
-                    </label>
-                    <input
-                      id="of-phone"
-                      name="phone"
-                      type="tel"
-                      autoComplete="tel"
-                      placeholder={orderForm.fields.phone.placeholder}
-                      className={`${fieldBase} h-11`}
-                    />
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label className={labelBase} htmlFor="of-details">
-                      {orderForm.fields.details.label}
-                    </label>
-                    {/*
-                      `key` on the plan so switching packages without unmounting
-                      the dialog rebuilds the field with the new default instead
-                      of holding the previous package's text.
-                    */}
-                    <textarea
-                      key={plan.name}
-                      id="of-details"
-                      name="details"
-                      rows={3}
-                      defaultValue={packageSummary(plan)}
-                      className={`${fieldBase} resize-none py-2.5`}
-                    />
-                  </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label className={labelBase} htmlFor="of-name">
+                    {orderForm.fields.name.label}
+                  </label>
+                  <input
+                    id="of-name"
+                    name="name"
+                    required
+                    autoComplete="name"
+                    placeholder={orderForm.fields.name.placeholder}
+                    className={`${fieldBase} h-11`}
+                  />
                 </div>
 
-                <button
-                  type="submit"
-                  disabled={state === "sending"}
-                  className="bg-brand-gradient mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
-                >
-                  {state === "sending" ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      {orderForm.submit}
-                      <ArrowRight className="size-4" />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
+                <div>
+                  <label className={labelBase} htmlFor="of-email">
+                    {orderForm.fields.email.label}
+                  </label>
+                  <input
+                    id="of-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    placeholder={orderForm.fields.email.placeholder}
+                    className={`${fieldBase} h-11`}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelBase} htmlFor="of-phone">
+                    {orderForm.fields.phone.label}
+                  </label>
+                  <input
+                    id="of-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder={orderForm.fields.phone.placeholder}
+                    className={`${fieldBase} h-11`}
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className={labelBase} htmlFor="of-details">
+                    {orderForm.fields.details.label}
+                  </label>
+                  {/*
+                    `key` on the plan so switching packages without unmounting
+                    the dialog rebuilds the field with the new default instead
+                    of holding the previous package's text.
+                  */}
+                  <textarea
+                    key={plan.name}
+                    id="of-details"
+                    name="details"
+                    rows={3}
+                    defaultValue={packageSummary(plan)}
+                    className={`${fieldBase} resize-none py-2.5`}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={state === "sending"}
+                className="bg-brand-gradient mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.8)] transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+              >
+                {state === "sending" ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Sending…
+                  </>
+                ) : (
+                  <>
+                    {orderForm.submit}
+                    <ArrowRight className="size-4" />
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       )}

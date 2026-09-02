@@ -20,19 +20,11 @@ export const nav = [
       { label: "Digital Marketing", href: "/services/marketing", icon: "TrendingUp" },
     ],
   },
-  {
-    label: "Packages",
-    href: "/packages",
-    icon: "Package",
-    children: [
-      { label: "Logo Design Packages", href: "/packages/logo", icon: "Palette" },
-      { label: "Website Packages", href: "/packages/website", icon: "LayoutTemplate" },
-      { label: "eCommerce Packages", href: "/packages/ecommerce", icon: "ShoppingCart" },
-      { label: "Mobile App Packages", href: "/packages/mobile", icon: "TabletSmartphone" },
-      { label: "Software Packages", href: "/packages/software", icon: "Boxes" },
-      { label: "Marketing Packages", href: "/packages/marketing", icon: "Megaphone" },
-    ],
-  },
+  // No `children`: everything the dropdown listed is a section of /pricing
+  // itself, so the panel only ever asked for a second click to reach the page
+  // the label already goes to. Both menus draw a plain link when a nav item
+  // has no children, so removing them is all this takes.
+  { label: "Pricing", href: "/pricing", icon: "Package" },
   { label: "Our Work", href: "/our-work", icon: "FolderOpen" },
   { label: "Reviews", href: "/reviews", icon: "Star" },
   { label: "About Us", href: "/about", icon: "Users" },
@@ -46,8 +38,14 @@ export const hero = {
   // index of the line that gets the gradient treatment
   gradientLine: 1,
   body: "We design, develop and deliver high-performing websites, eCommerce platforms and digital marketing campaigns that help ambitious brands grow faster and convert better.",
-  primaryCta: { label: "Start Your Project", href: "/contact" },
-  secondaryCta: { label: "Explore Our Work", href: "/our-work" },
+  primaryCta: { label: "Talk to our experts", href: "/contact" },
+  /*
+   * No href: this one drops the visitor straight into the quote form in the
+   * third hero column and puts the cursor in the first field. On a phone that
+   * form is three screens below the button, so "get started" would otherwise
+   * ask them to go and find it.
+   */
+  secondaryCta: { label: "Let\u2019s get started", target: "#quote" },
   // `icon` points at the brand SVGs in public/images/icons/ (sources live in
   // image/hero iconns/ as ad-*.svg).
   stats: [
@@ -129,10 +127,6 @@ export const meetingPopup = {
     title: "A real strategist, not a sales script.",
     body: "Thirty minutes on your goals, your timeline and what the work would actually cost.",
     points: ["No obligation", "Same-day reply", "UK, USA & Ireland"],
-  },
-  sent: {
-    title: "Meeting requested.",
-    body: "We will email you a couple of times that work within 1 business hour.",
   },
 };
 
@@ -250,7 +244,7 @@ export const pricing = {
   chat: { label: "Live chat", href: "#chat" },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
-  detailsCta: { label: "View details", href: "/packages/website" },
+  detailsCta: { label: "View details", href: "/pricing" },
   plans: [
     {
       icon: "PenTool",
@@ -466,10 +460,6 @@ export const orderForm = {
     body: "Send your details and we\u2019ll confirm the package, the timeline and what happens next.",
     points: ["No obligation", "Same-day reply", "100% money back guarantee"],
   },
-  sent: {
-    title: "Order received.",
-    body: "We will confirm your package and next steps within 1 business hour.",
-  },
 };
 
 export const testimonials = {
@@ -500,50 +490,17 @@ export const testimonials = {
   ],
 };
 
+/**
+ * Home-page blog section headings. The posts themselves live in lib/blog.ts —
+ * the article routes need their bodies, and a second copy of the cards here
+ * would let the home page drift away from the blog it links to.
+ */
 export const blog = {
   eyebrow: "INSIGHTS & NEWS",
   title: "Latest From Our",
   titleGradient: "Blog",
   subtitle: "Ideas, tips and trends from our team.",
   cta: { label: "View All Articles", href: "/blog" },
-  posts: [
-    {
-      day: "06",
-      month: "May",
-      title: "10 Website Design Trends That Will Dominate 2026",
-      tag: "Design",
-      readTime: "5 min read",
-      slug: "website-design-trends-2026",
-      cover: "/images/blog/website-design-trends-2026.jpg",
-    },
-    {
-      day: "09",
-      month: "May",
-      title: "How AI Is Changing The Future Of eCommerce",
-      tag: "Development",
-      readTime: "6 min read",
-      slug: "ai-future-of-ecommerce",
-      cover: "/images/blog/ai-future-of-ecommerce.jpg",
-    },
-    {
-      day: "03",
-      month: "May",
-      title: "Why Businesses Need Custom Software To Scale Faster",
-      tag: "Technology",
-      readTime: "4 min read",
-      slug: "custom-software-to-scale",
-      cover: "/images/blog/custom-software-to-scale.jpg",
-    },
-    {
-      day: "30",
-      month: "May",
-      title: "SEO Strategies That Actually Generate Customers",
-      tag: "Marketing",
-      readTime: "7 min read",
-      slug: "seo-strategies-that-convert",
-      cover: "/images/blog/seo-strategies-that-convert.jpg",
-    },
-  ],
 };
 
 export const ctaBanner = {
@@ -569,14 +526,14 @@ export const footer = {
       ],
     },
     {
-      title: "Packages",
+      title: "Pricing",
       links: [
-        { label: "Logo Design Packages", href: "/packages/logo" },
-        { label: "Website Packages", href: "/packages/website" },
-        { label: "eCommerce Packages", href: "/packages/ecommerce" },
-        { label: "Mobile App Packages", href: "/packages/mobile" },
-        { label: "Software Packages", href: "/packages/software" },
-        { label: "Marketing Packages", href: "/packages/marketing" },
+        { label: "All Packages", href: "/pricing" },
+        { label: "Website Packages", href: "/pricing#promotional-websites" },
+        { label: "eCommerce Packages", href: "/pricing#ecommerce-websites" },
+        { label: "Add-ons", href: "/pricing#add-ons" },
+        { label: "Book a Consultation", href: "/contact#book" },
+        { label: "Request a Quote", href: "/contact" },
       ],
     },
     {
@@ -616,4 +573,206 @@ export const footer = {
   phone: "+44 20 3633 3784",
   email: "info@appointdigital.com",
   copyright: "© 2026 Appoint Digital. All Rights Reserved.",
+};
+
+/**
+ * Ecommerce store packages. Kept beside the website packages rather than
+ * folded into them: /pricing lists the two families as separate sections, and
+ * the home page only ever shows the website side.
+ */
+export const ecommercePricing = {
+  eyebrow: "ECOMMERCE PACKAGES",
+  title: "Online stores built to",
+  titleGradient: "sell",
+  body: "Inventory, payments and order management out of the box — every store ships mobile-first with a CMS your team can actually run.",
+  plans: [
+    {
+      icon: "ShoppingBag",
+      tint: "blue",
+      name: "Budget",
+      tagline: "Hassle free store",
+      price: "$699",
+      was: "$3495",
+      discount: "80% off!",
+      badge: null,
+      popular: false,
+      features: [
+        "Customised store design",
+        "Up to 50 products",
+        "Content management system (CMS)",
+        "Mini shopping cart integration",
+        "Payment module integration",
+        "Easy product search",
+        "Dedicated designer & developer",
+        "Unlimited revisions",
+        "100% satisfaction guarantee",
+        "100% unique design guarantee",
+        "100% money back guarantee",
+      ],
+    },
+    {
+      icon: "Store",
+      tint: "violet",
+      name: "Best Seller",
+      tagline: "Hassle free store",
+      price: "$1099",
+      was: "$5495",
+      discount: "80% off!",
+      badge: "Most chosen",
+      popular: true,
+      features: [
+        "Customised store design",
+        "Up to 250 products",
+        "Content management system (CMS)",
+        "Full shopping cart integration",
+        "Payment module integration",
+        "Easy product search",
+        "Product reviews",
+        "5 promotional banners",
+        "Security protocol",
+        "Dedicated designer & developer",
+        "Unlimited revisions",
+      ],
+    },
+    {
+      icon: "Gem",
+      tint: "purple",
+      name: "The Ultimate",
+      tagline: "Smart store solution",
+      price: "$2999",
+      was: "$14995",
+      discount: "80% off!",
+      badge: null,
+      popular: false,
+      features: [
+        "Customised store design",
+        "Unlimited products & categories",
+        "Unlimited logo design concepts",
+        "Product detail page design",
+        "Unique banner slider",
+        "Featured products showcase",
+        "Full shopping cart integration",
+        "Product rating & reviews",
+        "Mobile responsive",
+        "Payment gateway integration",
+        "Multi-currency support",
+        "Customer log-in area",
+        "Social media plugins",
+        "100% ownership rights",
+      ],
+    },
+  ],
+};
+
+/**
+ * One card shape for both package families, so `PackageGrid` and `OrderModal`
+ * render either without a second copy of the markup. Derived from the data
+ * rather than hand-written, so adding a field to a plan can't leave the type
+ * behind.
+ */
+export type Plan =
+  | (typeof pricing.plans)[number]
+  | (typeof ecommercePricing.plans)[number];
+
+/** Copy for /pricing — the two package families plus what sits around them. */
+export const pricingPage = {
+  eyebrow: "PACKAGES & PRICING",
+  title: "Affordable designs for brands of",
+  titleGradient: "every size.",
+  body: "Promotional websites and ecommerce stores with clear scope, fixed prices and 80% off — no toggles, no small print, no surprises at the end.",
+  terms: [
+    { icon: "Wallet", title: "50% upfront", body: "Balance due on completion, never before." },
+    { icon: "HeartHandshake", title: "Satisfaction guarantee", body: "Love it, or we will make it right." },
+    { icon: "CalendarCheck", title: "On-time delivery", body: "Clear timelines, no guesswork." },
+  ],
+  website: {
+    eyebrow: "PROMOTIONAL WEBSITES",
+    title: "Pick a package that's easy on your",
+    titleGradient: "wallet",
+    body: "Eight website packages, from a single landing page to an unlimited custom build. Every one includes a dedicated account manager and a money back guarantee.",
+  },
+  addOns: {
+    eyebrow: "ADD-ONS",
+    title: "Bolt anything on when you",
+    titleGradient: "need it",
+    body: "Add these to any package above, at any point — before you start or long after launch.",
+    items: [
+      { icon: "Search", tint: "violet", name: "SEO boost", price: "From $499", body: "On-page foundations, titles and structure so people can find you." },
+      { icon: "PenLine", tint: "blue", name: "Copywriting", price: "From $299", body: "Clear page copy and CTAs that match your offer and your voice." },
+      { icon: "Wrench", tint: "emerald", name: "Maintenance", price: "From $99/mo", body: "Updates, backups and a steady hand on the site after launch." },
+      { icon: "Palette", tint: "orange", name: "Logo design", price: "From $399", body: "A mark and the basics that sit cleanly on your new site." },
+    ],
+  },
+};
+
+/**
+ * The booking calendar embedded on /thank-you and the contact page.
+ *
+ * Swap `url` for your own Calendly event link — everything else on the page
+ * reads from here, so the one edit covers every embed on the site.
+ */
+export const calendly = {
+  url: "https://calendly.com/appointdigital/30min",
+  eyebrow: "BOOK A TIME",
+  title: "Skip the wait —",
+  titleGradient: "pick a slot now.",
+  body: "Choose a 30-minute consultation that suits you and it lands in both diaries straight away. No forms, no phone tag.",
+  fallback: "Trouble loading the calendar? Open it in a new tab.",
+};
+
+/** The "Request a call back" dialog opened from the floating rail. */
+export const callbackForm = {
+  eyebrow: "Free call back",
+  title: "Request a call back",
+  subtitle: "Leave a number and a time that suits — a strategist calls you, usually within the hour.",
+  times: ["As soon as possible", "Morning (9am – 12pm)", "Afternoon (12pm – 5pm)", "Evening (5pm – 8pm)"],
+  fields: {
+    name: { label: "Full name", placeholder: "Your full name" },
+    phone: { label: "Phone number", placeholder: "+44 …" },
+    time: { label: "Best time to call" },
+    message: { label: "What is it about?", placeholder: "A new website, a store, a quote — a line is plenty" },
+  },
+  submit: "Call me back",
+  aside: {
+    title: "A real strategist, not a call centre.",
+    body: "Tell us when you are free and we will ring you then — no queue, no script, no hard sell.",
+    points: ["No obligation", "Same-day call back", "UK, USA & Ireland"],
+  },
+};
+
+/** Copy for /thank-you, keyed by the `from` the submitting form passes. */
+export const thankYou = {
+  eyebrow: "THANK YOU",
+  fallback: {
+    title: "Thanks — your request is in.",
+    body: "A strategist will read it and get back to you within 1 business hour.",
+  },
+  variants: {
+    quote: {
+      title: "Thanks — your quote request is in.",
+      body: "We are pricing it up now and will come back to you within 1 business hour.",
+    },
+    contact: {
+      title: "Thanks — your message is in.",
+      body: "A strategist, not a call centre, will reply within 1 business hour.",
+    },
+    order: {
+      title: "Order received. Nice choice.",
+      body: "We will confirm your package, the timeline and what happens next within 1 business hour.",
+    },
+    meeting: {
+      title: "Meeting requested.",
+      body: "We will email you a couple of times that work — or save yourself the wait and pick one below.",
+    },
+    callback: {
+      title: "Call back booked.",
+      body: "We will ring the number you gave us at the time you asked for.",
+    },
+  },
+  next: [
+    { icon: "MailCheck", title: "Check your inbox", body: "A confirmation is on its way. If it is not there in ten minutes, check spam." },
+    { icon: "UserRoundCheck", title: "We read it properly", body: "A strategist reviews your brief — no auto-responder, no ticket queue." },
+    { icon: "PhoneCall", title: "We come back to you", body: "Within 1 business hour, with questions, a price or a time to talk." },
+  ],
+  cta: { label: "Back to the home page", href: "/" },
 };

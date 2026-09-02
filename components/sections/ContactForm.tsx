@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { contactPage } from "@/lib/pages";
 
 const fieldBase =
@@ -15,24 +16,17 @@ const selectArrow =
   "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"8\" fill=\"none\"><path d=\"M1 1l5 5 5-5\" stroke=\"%235b5b76\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10";
 
 export function ContactForm() {
-  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const [state, setState] = useState<"idle" | "sending">("idle");
+  const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
     // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 900));
-    setState("sent");
-  }
-
-  if (state === "sent") {
-    return (
-      <div className="card-light flex flex-col items-center gap-3 rounded-3xl px-6 py-16 text-center">
-        <CheckCircle2 className="size-10 text-emerald-500" />
-        <p className="text-[17px] font-bold text-slate-heading">{contactPage.form.sent.title}</p>
-        <p className="max-w-sm text-[13px] text-slate-body">{contactPage.form.sent.body}</p>
-      </div>
-    );
+    await new Promise((r) => setTimeout(r, 700));
+    // The confirmation lives on /thank-you, where the booking calendar is —
+    // so the reply is a slot they can take rather than a wait.
+    router.push("/thank-you?from=contact");
   }
 
   return (

@@ -1,27 +1,18 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { workPage } from "@/lib/pages";
-import { cn } from "@/lib/utils";
 
 /**
- * The industry showcase grid. Filters are derived from the items themselves, so
- * adding a design to `workPage.gallery` adds its industry to the rail — the two
- * cannot drift apart.
+ * The industry showcase grid — every design, in one run.
+ *
+ * There is no filter rail: nineteen industries made a row of toggles longer
+ * than the work it was filtering, and with eighteen designs total the grid is
+ * quicker to scan than it is to narrow. Each card carries its industry as a
+ * badge instead, which is the only thing the filter was really telling anyone.
  */
 export function WorkGallery() {
-  const filters = useMemo(
-    () => ["All", ...Array.from(new Set(workPage.gallery.map((g) => g.industry)))],
-    [],
-  );
-  const [active, setActive] = useState("All");
-
-  const shown = active === "All" ? workPage.gallery : workPage.gallery.filter((g) => g.industry === active);
-
   return (
     <section className="bg-mist-50 py-16 sm:py-20">
       <Container>
@@ -34,34 +25,8 @@ export function WorkGallery() {
           className="mx-auto max-w-2xl"
         />
 
-        {/* Horizontal rail rather than a wrapping block: 19 industries would be
-            four stacked rows of chips on a phone otherwise. */}
-        <div
-          role="tablist"
-          aria-label="Filter work by industry"
-          className="no-scrollbar mt-9 flex gap-2 overflow-x-auto pb-1"
-        >
-          {filters.map((f) => (
-            <button
-              key={f}
-              role="tab"
-              type="button"
-              aria-selected={active === f}
-              onClick={() => setActive(f)}
-              className={cn(
-                "shrink-0 rounded-full border px-4 py-2 text-[12.5px] font-semibold transition-colors",
-                active === f
-                  ? "bg-brand-gradient border-transparent text-white"
-                  : "border-mist-200 bg-white text-slate-body hover:border-brand-violet/40 hover:text-slate-heading",
-              )}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((g, i) => (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {workPage.gallery.map((g, i) => (
             <Reveal key={g.name} delay={Math.min(i, 5) * 0.06}>
               <article className="group overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(16,16,48,0.04),0_8px_24px_-12px_rgba(16,16,48,0.1)]">
                 <div className="relative aspect-[4/3] overflow-hidden">

@@ -7,17 +7,27 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { OrderModal } from "./OrderModal";
-import { pricing } from "@/lib/site";
+import { pricing, type Plan } from "@/lib/site";
 import { cn } from "@/lib/utils";
-
-type Plan = (typeof pricing.plans)[number];
 
 /**
  * The package cards plus the order dialog they open. Shared by the home page
- * (which shows three) and /packages (which shows all of them), so a change to
- * the card lands in both.
+ * (which shows three), /pricing (which shows both families in full) and every
+ * service page, so a change to the card lands everywhere at once.
+ *
+ * `detailsHref` is `null` on /pricing itself: "View details" there would point
+ * at the page the card is already on, so the card drops it and gives the whole
+ * row to "Order now".
  */
-export function PackageGrid({ plans, columns = 3 }: { plans: readonly Plan[]; columns?: 3 | 4 }) {
+export function PackageGrid({
+  plans,
+  columns = 3,
+  detailsHref = pricing.detailsCta.href,
+}: {
+  plans: readonly Plan[];
+  columns?: 3 | 4;
+  detailsHref?: string | null;
+}) {
   // The plan itself, not an index — the modal reads its copy straight off this
   // object, so the summary can only ever describe the card that was clicked.
   const [ordering, setOrdering] = useState<Plan | null>(null);
@@ -91,14 +101,11 @@ export function PackageGrid({ plans, columns = 3 }: { plans: readonly Plan[]; co
                 >
                   {pricing.orderCta}
                 </Button>
-                <Button
-                  href={pricing.detailsCta.href}
-                  size="sm"
-                  variant="outline"
-                  className="flex-1"
-                >
-                  {pricing.detailsCta.label}
-                </Button>
+                {detailsHref && (
+                  <Button href={detailsHref} size="sm" variant="outline" className="flex-1">
+                    {pricing.detailsCta.label}
+                  </Button>
+                )}
               </div>
 
               <p className="mt-3 text-center text-[11px] text-slate-body/70 lg:text-left">

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Reviews",
   description:
-    "Verified reviews from UK businesses across London, Manchester, Birmingham, Leeds, Bristol and beyond who built with Appoint Digital.",
+    "Verified reviews from US businesses across Austin, Denver, Seattle, Chicago, Atlanta, Boston and beyond who built with Appoint Digital.",
 };
 
 /** Five stars with the first `filled` of them lit. */
@@ -39,13 +39,12 @@ export default function ReviewsPage() {
         title={reviewsPage.title}
         titleGradient={reviewsPage.titleGradient}
         body={reviewsPage.body}
-        image={reviewsPage.image}
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Reviews" }]}
         primaryCta={{ label: "Start your project", href: "/contact" }}
       />
 
       {/* Rating summary */}
-      <section className="bg-white py-12 sm:py-16">
+      <section className="bg-mist-50 py-12 sm:py-16">
         <Container>
           <div className="card-light grid gap-8 rounded-3xl p-7 sm:p-9 lg:grid-cols-[auto_1fr] lg:gap-14">
             <div className="text-center lg:text-left">
@@ -86,7 +85,7 @@ export default function ReviewsPage() {
       </section>
 
       {/* Reviews */}
-      <section className="bg-mist-50 py-16 sm:py-20">
+      <section className="bg-ink-950 py-16 sm:py-20">
         <Container>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reviewsPage.items.map((r, i) => (
@@ -129,7 +128,7 @@ export default function ReviewsPage() {
         </Container>
       </section>
 
-      <UrgentBanner />
+      <UrgentBanner padTop="pt-16" />
     </>
   );
 }

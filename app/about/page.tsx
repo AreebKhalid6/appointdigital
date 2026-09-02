@@ -24,13 +24,12 @@ export default function AboutPage() {
         title={aboutPage.title}
         titleGradient={aboutPage.titleGradient}
         body={aboutPage.body}
-        image={aboutPage.image}
         breadcrumb={[{ label: "Home", href: "/" }, { label: "About Us" }]}
         primaryCta={{ label: "Talk to our experts", href: "/contact" }}
       />
 
       {/* Stats */}
-      <section className="bg-white py-12 sm:py-14">
+      <section className="bg-mist-50 py-12 sm:py-14">
         <Container>
           <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
             {aboutPage.stats.map((s, i) => (
@@ -103,7 +102,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-mist-50 py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow={aboutPage.valuesHeading.eyebrow}
