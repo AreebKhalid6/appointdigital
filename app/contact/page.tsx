@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
-import { Icon, tints } from "@/components/ui/Icon";
+import { Icon, accents } from "@/components/ui/Icon";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
@@ -28,27 +28,40 @@ export default function ContactPage() {
         primaryCta={{ label: "Book a meeting", href: "#book" }}
       />
 
-      {/* Channels */}
-      <section className="bg-mist-50 py-12 sm:py-14">
-        <Container>
-          <div className="grid gap-5 sm:grid-cols-3">
+      {/*
+        Channels. A light band here put a white strip between the dark hero and
+        the dark form section below — a stripe too short to read as a section of
+        its own, and it broke the run of ink the page opens with. It now carries
+        the hero's background down to the form.
+      */}
+      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-10 text-white sm:py-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 h-40 w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[110px]"
+          style={{
+            background: "radial-gradient(circle, rgba(124,58,237,0.5), transparent 70%)",
+          }}
+        />
+
+        <Container className="relative">
+          <div className="grid gap-4 sm:grid-cols-3">
             {contactPage.channels.map((c, i) => (
               <Reveal key={c.label} delay={i * 0.06}>
                 <a
                   href={c.href}
-                  className="card-light flex h-full items-start gap-4 rounded-2xl p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_-28px_rgba(16,16,48,0.35)]"
+                  className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]"
                 >
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${tints[c.tint]}`}>
+                  <span
+                    className={`grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white transition-transform duration-300 group-hover:scale-110 ${accents[c.tint].grad}`}
+                  >
                     <Icon name={c.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11.5px] font-bold uppercase tracking-wide text-slate-body/70">
+                    <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/40">
                       {c.label}
                     </p>
-                    <p className="mt-1 truncate text-[14.5px] font-bold text-slate-heading">
-                      {c.value}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] text-slate-body">{c.note}</p>
+                    <p className="mt-1.5 truncate text-[14.5px] font-bold">{c.value}</p>
+                    <p className="mt-0.5 text-[11.5px] text-white/45">{c.note}</p>
                   </div>
                 </a>
               </Reveal>
@@ -58,7 +71,7 @@ export default function ContactPage() {
       </section>
 
       {/* Form + offices */}
-      <section id="enquiry" className="scroll-mt-24 bg-ink-950 py-16 sm:py-20">
+      <section id="enquiry" className="scroll-mt-24 border-t border-white/[0.07] bg-ink-950 py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
             <ContactForm />

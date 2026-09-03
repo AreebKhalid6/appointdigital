@@ -18,7 +18,10 @@ export const contactDetails = {
   // The floating rail and the mobile call button read these, so the number
   // only has to be corrected in one place.
   whatsappHref: "https://wa.me/442036333784",
-  liveChatHref: "#chat",
+  // There is no chat widget on the site, so this used to be a dead "#chat"
+  // anchor that swallowed the click. WhatsApp is the live chat channel that
+  // actually exists.
+  liveChatHref: "https://wa.me/442036333784",
   offices: [
     {
       city: "Croydon, England",
@@ -469,7 +472,7 @@ export const contactPage = {
       tint: "emerald",
       label: "Live chat",
       value: "Chat with the team",
-      href: "#chat",
+      href: contactDetails.whatsappHref,
       note: "Online now",
     },
   ],
@@ -916,7 +919,7 @@ export const servicesShowcase = {
 
 export const packageTerms = {
   rushNote: "*Rush delivery = $500",
-  chat: { label: "Live chat", href: "#chat" },
+  chat: { label: "Live chat", href: contactDetails.whatsappHref },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
   footnote: "Need a custom quote?",

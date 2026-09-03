@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
+import { NewsletterForm } from "./NewsletterForm";
 import { footer } from "@/lib/site";
 
 export function Footer() {
@@ -53,25 +54,7 @@ export function Footer() {
               {footer.newsletter.title}
             </h3>
             <p className="mb-5 text-[13px] leading-relaxed">{footer.newsletter.body}</p>
-            <form className="flex items-center rounded-full bg-white p-1.5 pl-5">
-              <label htmlFor="footer-email" className="sr-only">
-                Email address
-              </label>
-              <input
-                id="footer-email"
-                type="email"
-                required
-                placeholder={footer.newsletter.placeholder}
-                className="min-w-0 flex-1 bg-transparent text-[13px] text-slate-heading outline-none placeholder:text-slate-body/60"
-              />
-              <button
-                type="submit"
-                aria-label="Subscribe"
-                className="bg-brand-gradient grid size-9 shrink-0 place-items-center rounded-full text-white transition-transform hover:scale-105"
-              >
-                <ArrowRight className="size-4" />
-              </button>
-            </form>
+            <NewsletterForm />
           </div>
         </div>
 

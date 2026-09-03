@@ -29,17 +29,38 @@ export default function OurWorkPage() {
         primaryCta={{ label: "Start a project", href: "/contact" }}
       />
 
-      {/* Stats */}
-      <section className="bg-mist-50 py-12 sm:py-14">
-        <Container>
-          <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+      {/*
+        Stats. This used to be a light band, which put a white sliver between
+        the dark hero and the dark live-builds section — a stripe too short to
+        read as its own section. It now carries the hero's ink straight down
+        into the work, separated only by a hairline and the counters themselves.
+      */}
+      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-10 text-white sm:py-12">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-0 h-40 w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[110px]"
+          style={{
+            background: "radial-gradient(circle, rgba(124,58,237,0.5), transparent 70%)",
+          }}
+        />
+
+        <Container className="relative">
+          {/* Dividers hang off each cell's left edge and are suppressed at the
+              start of every row, so they never dangle at the grid's edge. */}
+          <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
             {workPage.stats.map((s, i) => (
               <Reveal key={s.label} delay={i * 0.06}>
-                <div className="text-center">
-                  <dt className="text-[28px] font-extrabold leading-none">
+                <div
+                  className={`border-white/10 px-4 text-center ${
+                    i % 2 === 0 ? "border-l-0" : "border-l"
+                  } ${i % 4 === 0 ? "lg:border-l-0" : "lg:border-l"}`}
+                >
+                  <dt className="text-[34px] font-extrabold leading-none tracking-[-0.02em] sm:text-[40px]">
                     <span className="text-gradient">{s.value}</span>
                   </dt>
-                  <dd className="mt-1.5 text-[12px] text-slate-body">{s.label}</dd>
+                  <dd className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
+                    {s.label}
+                  </dd>
                 </div>
               </Reveal>
             ))}
@@ -48,7 +69,7 @@ export default function OurWorkPage() {
       </section>
 
       {/* Live builds */}
-      <section className="bg-ink-950 py-16 text-white sm:py-20">
+      <section className="border-t border-white/[0.07] bg-ink-950 py-16 text-white sm:py-20">
         <Container>
           <SectionHeading
             eyebrow={workPage.liveHeading.eyebrow}
