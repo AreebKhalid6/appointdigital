@@ -62,7 +62,6 @@ export function Header() {
   // The accordion state is shared with the desktop hover menu, so a group left
   // open in one shouldn't be sitting open the next time the other is used.
   const officeOpen = useOfficeOpen();
-  const onLightBar = !mobileOpen && scrolled;
 
   const closeMenu = () => {
     setMobileOpen(false);
@@ -100,12 +99,12 @@ export function Header() {
       <div className="px-3 pt-3 sm:px-5 sm:pt-4">
         <div
           className={cn(
-            "relative z-20 mx-auto max-w-[1400px] rounded-[28px] border transition-colors duration-300",
+            "relative z-20 mx-auto max-w-[1400px] rounded-[28px] border border-white/10 transition-colors duration-300",
             mobileOpen
-              ? "border-white/10 bg-ink-950"
+              ? "bg-ink-950"
               : scrolled
-                ? "border-mist-200 bg-white/92 shadow-[0_18px_50px_-28px_rgba(16,16,48,0.5)] backdrop-blur-xl"
-                : "border-white/10 bg-white/[0.06] backdrop-blur-md",
+                ? "bg-ink-950/80 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+                : "bg-white/[0.06] backdrop-blur-md",
           )}
         >
           <div className="px-5 sm:px-7">
@@ -116,13 +115,9 @@ export function Header() {
             they belong to, not floating in the middle of the bar.
           */}
           <div className="flex h-[88px] items-center gap-10">
-            <HeaderLogo dark={!mobileOpen && scrolled} />
+            <Logo />
 
-            <DesktopNav
-              openGroup={openGroup}
-              setOpenGroup={setOpenGroup}
-              onLight={!mobileOpen && scrolled}
-            />
+            <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
               {/*
@@ -134,10 +129,7 @@ export function Header() {
               <a
                 href={contactDetails.phoneHref}
                 className={cn(
-                  "hidden items-center gap-2.5 text-[13px] font-semibold transition-colors xl:inline-flex",
-                  onLightBar
-                    ? "text-slate-heading hover:text-brand-violet"
-                    : "text-white/85 hover:text-white",
+                  "hidden items-center gap-2.5 text-[13px] font-semibold text-white/85 transition-colors hover:text-white xl:inline-flex",
                 )}
               >
                 <span aria-hidden className="relative grid size-2 place-items-center">
@@ -148,7 +140,7 @@ export function Header() {
                     className={cn(
                       "relative size-2 rounded-full",
                       officeOpen === null
-                        ? "bg-slate-body/40"
+                        ? "bg-white/30"
                         : officeOpen
                           ? "bg-emerald-400"
                           : "bg-amber-400",
@@ -173,7 +165,6 @@ export function Header() {
               <MenuToggle
                 open={mobileOpen}
                 onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
-                onLight={!mobileOpen && scrolled}
               />
             </div>
           </div>
@@ -237,35 +228,6 @@ function useOfficeOpen() {
 }
 
 /**
- * The lockup, in both tones.
- *
- * The supplied logo cannot go on a light bar: its "APPOINT DIGITAL" wordmark is
- * white and vanishes. On light it uses the extracted mark and sets the words in
- * type — the same lockup the footer already draws for the same reason.
- */
-function HeaderLogo({ dark }: { dark: boolean }) {
-  if (!dark) return <Logo />;
-
-  return (
-    <Link href="/" aria-label="Appoint Digital — home" className="flex items-center gap-2.5">
-      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-ink-950">
-        <Image
-          src="/images/logo-mark.png"
-          alt=""
-          aria-hidden
-          width={552}
-          height={336}
-          className="h-[15px] w-auto object-contain"
-        />
-      </span>
-      <span className="text-[16px] font-extrabold tracking-[-0.01em] text-slate-heading">
-        Appoint Digital
-      </span>
-    </Link>
-  );
-}
-
-/**
  * Which nav item the current URL belongs to.
  *
  * Both navs used to hardcode this to "Home", so Home sat underlined on every
@@ -291,12 +253,9 @@ function useIsCurrent() {
 function DesktopNav({
   openGroup,
   setOpenGroup,
-  onLight = false,
 }: {
   openGroup: string | null;
   setOpenGroup: (v: string | null) => void;
-  /** The bar has gone light, so the track and its labels invert. */
-  onLight?: boolean;
 }) {
   const [hovered, setHovered] = useState<string | null>(null);
   const isCurrent = useIsCurrent();
@@ -349,13 +308,7 @@ function DesktopNav({
               href={item.href}
               className={cn(
                 "relative flex h-full items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors",
-                onLight
-                  ? active || hovered === item.label
-                    ? "text-slate-heading"
-                    : "text-slate-body"
-                  : active || hovered === item.label
-                    ? "text-white"
-                    : "text-white/70",
+                active || hovered === item.label ? "text-white" : "text-white/70",
               )}
             >
               {item.label}
@@ -441,16 +394,8 @@ function DesktopNav({
  * Two rules that cross into an X. Drawn rather than swapped between two icons
  * so the shape moves continuously and the control reads as one object.
  */
-function MenuToggle({
-  open,
-  onClick,
-  onLight = false,
-}: {
-  open: boolean;
-  onClick: () => void;
-  onLight?: boolean;
-}) {
-  const bar = cn("absolute h-[1.5px] rounded-full", onLight ? "bg-slate-heading" : "bg-white");
+function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
+  const bar = "absolute h-[1.5px] rounded-full bg-white";
   return (
     <button
       type="button"
@@ -458,12 +403,7 @@ function MenuToggle({
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className={cn(
-        "relative grid size-11 place-items-center rounded-full border backdrop-blur transition-colors lg:hidden",
-        onLight
-          ? "border-mist-200 bg-white hover:border-brand-violet"
-          : "border-white/15 bg-white/5 hover:border-white/35",
-      )}
+      className="relative grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition-colors hover:border-white/35 lg:hidden"
     >
       <motion.span
         className={bar}
