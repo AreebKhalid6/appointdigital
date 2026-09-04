@@ -6,6 +6,8 @@
  * `icon` names throughout resolve through components/ui/Icon.tsx.
  */
 
+import { ecommercePricing, pricing } from "./site";
+
 // ---------------------------------------------------------------------------
 // Shared
 // ---------------------------------------------------------------------------
@@ -3008,7 +3010,11 @@ export const servicePricing: readonly ServicePricing[] = [
       "Promotional websites and online stores, from a single landing page to a full catalogue. Fixed scope, fixed price, no surprises at the end.",
     packagesLabel: "PROMOTIONAL WEBSITE",
     alsoShow: ["ecommerce"],
-    packages: webDesignPage.packages,
+    // The eight promotional packages and the three stores, exactly as /pricing
+    // sells them — this page answers the same question, so it had better quote
+    // the same numbers. Only the plans come across; the surrounding copy and
+    // the CTAs stay this page's own.
+    packages: { ...webDesignPage.packages, plans: pricing.plans },
     faqs: webDesignPage.faqs,
   },
   {

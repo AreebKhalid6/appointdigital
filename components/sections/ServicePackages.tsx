@@ -93,7 +93,13 @@ export function ServicePackages({
         <div
           className={cn(
             "mt-14 grid gap-6 lg:items-start",
-            packages.plans.length === 4 ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3",
+            // The count picks the shape: four go two-up before they go four-up,
+            // eight go straight to three then four, and three stay three.
+            packages.plans.length === 4
+              ? "lg:grid-cols-2 xl:grid-cols-4"
+              : packages.plans.length > 6
+                ? "lg:grid-cols-3 xl:grid-cols-4"
+                : "lg:grid-cols-3",
           )}
         >
           {packages.plans.map((p, i) => (
