@@ -154,6 +154,7 @@ export const services = {
       tint: "violet",
       title: "Brand Identity & Logo Design",
       href: "/services/branding",
+      image: "/images/brand-hero.png",
       points: ["Logo Design", "Brand Guidelines", "Visual Identity", "Marketing Assets"],
     },
     {
@@ -161,6 +162,7 @@ export const services = {
       tint: "blue",
       title: "Website Design & Development",
       href: "/services/website-design",
+      image: "/images/web-hero.png",
       points: ["Corporate Websites", "Landing Pages", "WordPress", "Custom Development"],
     },
     {
@@ -168,6 +170,7 @@ export const services = {
       tint: "emerald",
       title: "eCommerce Development",
       href: "/services/ecommerce",
+      image: "/images/ecom-hero.png",
       points: ["Shopify Stores", "WooCommerce", "Custom eCommerce", "Payment Integration"],
     },
     {
@@ -175,6 +178,7 @@ export const services = {
       tint: "rose",
       title: "Mobile Application Development",
       href: "/services/mobile-apps",
+      image: "/images/mobile-hero.png",
       points: ["iOS Applications", "Android Applications", "UI/UX Design", "App Maintenance"],
     },
     {
@@ -182,6 +186,7 @@ export const services = {
       tint: "purple",
       title: "Custom Software Development",
       href: "/services/software",
+      image: "/images/software-hero.png",
       points: ["SaaS Platforms", "CRM Systems", "Automation", "Business Solutions"],
     },
     {
@@ -189,6 +194,7 @@ export const services = {
       tint: "pink",
       title: "Digital Marketing Growth",
       href: "/services/marketing",
+      image: "/images/marketing-hero.png",
       points: ["SEO Optimization", "PPC Advertising", "Social Media", "Lead Generation"],
     },
   ],

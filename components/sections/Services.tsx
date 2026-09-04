@@ -1,116 +1,179 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { Icon } from "@/components/ui/Icon";
 import { services } from "@/lib/site";
 
-/** Icon colour per service. The tiles are neutral; only the glyph carries the
- *  hue, which keeps six services distinguishable without six pastel blocks. */
-const glyph: Record<string, string> = {
-  violet: "text-violet-600",
-  blue: "text-blue-600",
-  emerald: "text-emerald-600",
-  rose: "text-rose-500",
-  purple: "text-purple-600",
-  pink: "text-pink-500",
-};
-
 /**
- * What we do.
+ * What we do — a showcase rather than a grid of cards.
  *
- * This was six equal columns across the full width. At that size each card was
- * about 180px wide, so every title broke mid-phrase ("Website Design & /
- * Development"), the four-item checklists ran to different heights and left the
- * "Learn more" links on a ragged line, and the whole thing read as one squat
- * band of near-identical boxes.
+ * Two earlier passes failed the same way: a row of small boxes, each led by a
+ * stock line icon, all six competing for the same attention. There is real
+ * artwork for every service sitting in public/images, so the section now uses
+ * it. Picking a service on the left brings its render up on the right.
  *
- * It is now an asymmetric split: the heading holds the left column and sticks
- * while the services scroll past it on the right, one to a row. A row can be as
- * wide as its title needs, the capability tags sit inline instead of stacking
- * into a column of ticks, and the eye gets a single strong left edge to run
- * down rather than six competing ones.
+ * The list is a tablist, not six links: on a phone there is no hover, so a row
+ * has to be tappable to *select* without also navigating away. The link out
+ * lives in the panel, where it can name the service it goes to.
+ *
+ * Only the active image is mounted. These renders are 1.8MB PNGs — Next
+ * optimises them hard, but mounting all six so they could cross-fade would
+ * still fetch six of them on load to show one.
  */
 export function Services() {
+  const [active, setActive] = useState(0);
+  const current = services.items[active];
+
   return (
     <section id="services" className="bg-mist-50 py-16 sm:py-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          {/* Heading */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading
-              eyebrow={services.eyebrow}
-              title={services.title}
-              gradient={services.titleGradient}
-              body={services.body}
-            />
+        <div className="lg:max-w-2xl">
+          <SectionHeading
+            eyebrow={services.eyebrow}
+            title={services.title}
+            gradient={services.titleGradient}
+            body={services.body}
+          />
+        </div>
+
+        {/*
+          DOM order is tabs, panel, then the CTA. On a phone that puts the
+          artwork directly under the row you just tapped instead of below a
+          button 500px further down; on desktop the CTA is placed back into the
+          left column under the list.
+        */}
+        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-x-14 lg:gap-y-8">
+          {/* Selector */}
+          <div className="lg:col-start-1 lg:row-start-1">
+            <div role="tablist" aria-label="Our services" className="flex flex-col">
+              {services.items.map((s, i) => {
+                const on = i === active;
+                return (
+                  <button
+                    key={s.title}
+                    type="button"
+                    role="tab"
+                    id={`svc-tab-${i}`}
+                    aria-selected={on}
+                    aria-controls="svc-panel"
+                    onClick={() => setActive(i)}
+                    onMouseEnter={() => setActive(i)}
+                    onFocus={() => setActive(i)}
+                    className="group relative flex w-full items-center gap-4 border-b border-mist-200 py-4 text-left transition-colors first:border-t sm:gap-5 sm:py-5"
+                  >
+                    {/*
+                      The numbers are real: this is the order the services are
+                      listed in everywhere else on the site.
+                    */}
+                    <span
+                      className={`shrink-0 text-[13px] font-bold tabular-nums transition-colors ${
+                        on ? "text-brand-violet" : "text-slate-body/40"
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    <span
+                      className={`flex-1 text-[16px] font-bold leading-snug transition-colors sm:text-[18px] ${
+                        on ? "text-slate-heading" : "text-slate-body group-hover:text-slate-heading"
+                      }`}
+                    >
+                      {s.title}
+                    </span>
+
+                    <ArrowRight
+                      aria-hidden
+                      className={`size-4 shrink-0 transition-all duration-300 ${
+                        on
+                          ? "translate-x-0 text-brand-violet opacity-100"
+                          : "-translate-x-2 text-slate-body opacity-0"
+                      }`}
+                    />
+
+                    {/* Underline that tracks the selection. */}
+                    <span
+                      aria-hidden
+                      className={`absolute inset-x-0 bottom-[-1px] h-px origin-left bg-brand-violet transition-transform duration-500 ${
+                        on ? "scale-x-100" : "scale-x-0"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+          </div>
+
+          {/* Panel */}
+          <div
+            role="tabpanel"
+            id="svc-panel"
+            aria-labelledby={`svc-tab-${active}`}
+            className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-28"
+          >
+            <Reveal>
+              <div className="overflow-hidden rounded-3xl border border-mist-200 bg-ink-950 shadow-[0_30px_80px_-40px_rgba(16,16,48,0.55)]">
+                <div className="relative aspect-[4/3] sm:aspect-[16/11]">
+                  {/*
+                    Keyed on the image so React swaps the element rather than
+                    the src — that restarts the fade, and a half-loaded new
+                    render never shows through the old one.
+                  */}
+                  <Image
+                    key={current.image}
+                    src={current.image}
+                    alt={`${current.title} — Appoint Digital`}
+                    fill
+                    sizes="(min-width: 1024px) 52vw, 100vw"
+                    className="animate-[fade-in_400ms_ease-out] object-cover"
+                    priority={active === 0}
+                  />
+                </div>
+
+                <div className="border-t border-white/10 p-6 sm:p-7">
+                  <h3 className="text-[17px] font-bold text-white sm:text-[19px]">
+                    {current.title}
+                  </h3>
+
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {current.points.map((p) => (
+                      <li
+                        key={p}
+                        className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[12px] font-medium text-white/70"
+                      >
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href={current.href}
+                    className="group/link mt-6 inline-flex items-center gap-2 text-[13px] font-bold text-white transition-colors hover:text-brand-magenta"
+                  >
+                    Explore {current.title}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-start-1 lg:row-start-2">
             <Button
               href={services.cta.href}
               variant="outline"
               arrow
-              className="mt-8 w-full sm:w-auto"
+              className="w-full sm:w-auto"
             >
               {services.cta.label}
             </Button>
           </div>
-
-          {/* Services */}
-          <ul className="flex flex-col">
-            {services.items.map((s, i) => (
-              <Reveal key={s.title} delay={Math.min(i, 5) * 0.05}>
-                <li>
-                  <Link
-                    href={s.href}
-                    className="group relative flex flex-col items-center gap-4 border-t border-mist-200 py-7 text-center transition-colors duration-300 lg:flex-row lg:items-start lg:gap-6 lg:px-4 lg:text-left lg:hover:bg-white"
-                  >
-                    {/*
-                      A hairline that grows from the left on hover, rather than a
-                      background swap alone — it marks which row you are on
-                      without the row moving.
-                    */}
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-0 top-[-1px] hidden h-px origin-left scale-x-0 bg-brand-violet transition-transform duration-500 group-hover:scale-x-100 lg:block"
-                    />
-
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-mist-200 bg-white transition-colors duration-300 group-hover:border-brand-violet/30">
-                      <Icon
-                        name={s.icon}
-                        className={`size-[22px] ${glyph[s.tint] ?? "text-brand-violet"}`}
-                        strokeWidth={1.9}
-                      />
-                    </span>
-
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-[17px] font-bold leading-snug text-slate-heading">
-                        {s.title}
-                      </h3>
-
-                      {/* Tags rather than a tick list: four capabilities sit on
-                          one line here instead of four, and they stop reading
-                          as promises the way ticks do. */}
-                      <ul className="mt-3 flex flex-wrap justify-center gap-1.5 lg:justify-start">
-                        {s.points.map((p) => (
-                          <li
-                            key={p}
-                            className="rounded-full border border-mist-200 bg-white px-2.5 py-1 text-[12px] font-medium text-slate-body transition-colors duration-300 group-hover:border-mist-300"
-                          >
-                            {p}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <span className="mt-1 hidden size-9 shrink-0 place-items-center rounded-full border border-mist-200 text-slate-body transition-all duration-300 group-hover:border-transparent group-hover:bg-brand-violet group-hover:text-white lg:grid">
-                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
         </div>
       </Container>
     </section>
