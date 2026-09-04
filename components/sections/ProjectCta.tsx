@@ -48,17 +48,17 @@ export function ProjectCta({
 }) {
 
   return (
-    <CtaShell>
+    <CtaShell tone="ink">
       <div className="flex flex-col items-center gap-10 text-center lg:flex-row lg:items-center lg:justify-center lg:gap-14 lg:text-left">
             <div className="lg:max-w-[46rem]">
               <h2 className="text-[26px] font-extrabold leading-tight text-white sm:text-[34px] lg:text-[38px]">
-                {cta.lead} <span className="text-white/70">{cta.accent}</span> {cta.trail}
+                {cta.lead} <span className="text-gradient-magenta">{cta.accent}</span> {cta.trail}
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/75 lg:mx-0">
+              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/60 lg:mx-0">
                 {cta.body}
               </p>
               <div className="mt-8 flex justify-center lg:justify-start">
-                <Button href={cta.button.href} size="lg" variant="light" arrow>
+                <Button href={cta.button.href} size="lg" arrow>
                   {cta.button.label}
                 </Button>
               </div>

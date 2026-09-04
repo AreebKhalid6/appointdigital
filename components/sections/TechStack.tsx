@@ -64,10 +64,23 @@ export function TechStack({
               <Reveal
                 delay={i * 0.05}
                 /* The pill borrows the framework's own colour on hover. */
-                className="flex h-full min-w-[9.5rem] items-center justify-center gap-3 rounded-2xl border sm:min-w-[10.5rem] border-[color-mix(in_oklab,var(--tint)_26%,transparent)] bg-[#08081a] px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--tint)_75%,transparent)] hover:shadow-[0_0_26px_-8px_var(--tint)]"
+                className={cn(
+                  "flex h-full min-w-[9.5rem] items-center justify-center gap-3 rounded-2xl border px-4 py-3.5 transition-all duration-300 hover:-translate-y-1 sm:min-w-[10.5rem]",
+                  "border-[color-mix(in_oklab,var(--tint)_26%,transparent)] hover:border-[color-mix(in_oklab,var(--tint)_75%,transparent)]",
+                  light
+                    ? // A glow around a pill only reads on ink; on the light band
+                      // the pill takes a shadow and a wash of its own colour.
+                      "bg-white hover:bg-[color-mix(in_oklab,var(--tint)_6%,white)] hover:shadow-[0_14px_34px_-18px_var(--tint)]"
+                    : "bg-[#08081a] hover:shadow-[0_0_26px_-8px_var(--tint)]",
+                )}
               >
                 <TechLogo name={t.logo} className="block size-6 shrink-0" />
-                <span className="whitespace-nowrap text-[14px] font-semibold text-white/85">
+                <span
+                  className={cn(
+                    "whitespace-nowrap text-[14px] font-semibold",
+                    light ? "text-slate-heading" : "text-white/85",
+                  )}
+                >
                   {t.label}
                 </span>
               </Reveal>

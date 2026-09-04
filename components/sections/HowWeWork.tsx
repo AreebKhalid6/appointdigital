@@ -83,7 +83,8 @@ export function HowWeWork({
             aria-hidden
             className={cn(
               "pointer-events-none absolute hidden border-t border-dashed lg:left-[var(--edge)] lg:right-[var(--edge)] lg:block",
-              outline ? "top-[3.25rem] border-brand-violet/45" : "top-[6.5rem] border-white/20",
+              outline ? "top-[3.25rem]" : "top-[6.5rem]",
+              light ? "border-mist-300" : outline ? "border-brand-violet/45" : "border-white/20",
             )}
           />
 
@@ -93,37 +94,73 @@ export function HowWeWork({
               <li key={s.n} className="relative z-10">
                 <Reveal delay={i * 0.08} className="flex flex-col items-center text-center">
                   {!outline && (
-                    <span className="grid size-9 place-items-center rounded-full border border-white/20 bg-ink-950 text-[12px] font-bold text-white/70">
+                    <span
+                      className={cn(
+                        "grid size-9 place-items-center rounded-full border text-[12px] font-bold",
+                        light
+                          ? "border-mist-200 bg-white text-slate-body"
+                          : "border-white/20 bg-ink-950 text-white/70",
+                      )}
+                    >
                       {s.n}
                     </span>
                   )}
 
                   <span className={cn("relative block", !outline && "mt-4")}>
-                    <span
-                      aria-hidden
-                      className="absolute -inset-2 rounded-full blur-[30px]"
-                      style={{ background: a.glow }}
-                    />
+                    {/* The bloom only works behind a disc on ink. On the light
+                        band it is a smudge, so the disc carries a soft ring of
+                        its own accent instead. */}
+                    {!light && (
+                      <span
+                        aria-hidden
+                        className="absolute -inset-2 rounded-full blur-[30px]"
+                        style={{ background: a.glow }}
+                      />
+                    )}
                     <span
                       className={cn(
-                        "relative grid size-[6.5rem] place-items-center rounded-full",
-                        outline
-                          ? "border-2 border-brand-violet bg-ink-950 shadow-[0_0_30px_-4px_rgba(124,58,237,0.95)]"
-                          : `bg-gradient-to-br ${a.grad}`,
+                        "relative grid size-[6.5rem] place-items-center rounded-full transition-transform duration-300",
+                        light
+                          ? "border border-mist-200 bg-white shadow-[0_10px_40px_-18px_rgba(16,16,48,0.35)]"
+                          : outline
+                            ? "border-2 border-brand-violet bg-ink-950 shadow-[0_0_30px_-4px_rgba(124,58,237,0.95)]"
+                            : `bg-gradient-to-br ${a.grad}`,
                       )}
                     >
-                      <Icon name={s.icon} className="size-10 text-white" strokeWidth={1.5} />
+                      <Icon
+                        name={s.icon}
+                        className={cn("size-10", light ? a.text : "text-white")}
+                        strokeWidth={1.5}
+                      />
                     </span>
                   </span>
 
                   {outline && (
-                    <span className="mt-4 text-[14px] font-bold text-[#c084fc]">{s.n}</span>
+                    <span
+                      className={cn(
+                        "mt-4 text-[14px] font-bold",
+                        light ? "text-brand-violet" : "text-[#c084fc]",
+                      )}
+                    >
+                      {s.n}
+                    </span>
                   )}
 
-                  <h3 className={cn("text-[20px] font-bold text-white", outline ? "mt-1.5" : "mt-5")}>
+                  <h3
+                    className={cn(
+                      "text-[20px] font-bold",
+                      light ? "text-slate-heading" : "text-white",
+                      outline ? "mt-1.5" : "mt-5",
+                    )}
+                  >
                     {s.title}
                   </h3>
-                  <p className="mx-auto mt-2 max-w-[15rem] text-[13px] leading-relaxed text-white/50">
+                  <p
+                    className={cn(
+                      "mx-auto mt-2 max-w-[15rem] text-[13px] leading-relaxed",
+                      light ? "text-slate-body" : "text-white/50",
+                    )}
+                  >
                     {s.body}
                   </p>
                 </Reveal>

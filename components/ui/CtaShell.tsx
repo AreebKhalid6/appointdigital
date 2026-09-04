@@ -17,24 +17,47 @@ export function CtaShell({
   children,
   className,
   padTop = "pt-14 sm:pt-16",
+  tone = "gradient",
 }: {
   children: React.ReactNode;
   className?: string;
   /** Tightened where the band above is already light and would double up. */
   padTop?: string;
+  /**
+   * `ink` for the cards carrying the mascot render. That PNG is opaque with a
+   * near-black ground and is screened onto the card, which only works when the
+   * card is dark — on the gradient it washes out and the render's own square
+   * starts to show. The band around it stays light either way, so the two
+   * still read as the same component.
+   */
+  tone?: "gradient" | "ink";
 }) {
+  const ink = tone === "ink";
   return (
     <section className={cn("bg-mist-50 pb-16 sm:pb-24", padTop, className)}>
       <Container>
-        <div className="bg-brand-gradient relative overflow-hidden rounded-[28px] px-6 py-10 sm:px-12 sm:py-14">
+        <div
+          className={cn(
+            "relative overflow-hidden rounded-[28px] px-6 py-10 sm:px-12 sm:py-14",
+            ink
+              ? "border border-white/[0.08] bg-gradient-to-br from-[#1a1348] via-[#140f38] to-[#0d0a24]"
+              : "bg-brand-gradient",
+          )}
+        >
           {/* Clipped to the card so it cannot bleed past the corners. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-white/15 blur-3xl"
+            className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full blur-3xl"
+            style={{
+              background: ink ? "rgba(168,85,247,0.35)" : "rgba(255,255,255,0.15)",
+            }}
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute -bottom-28 -right-20 size-80 rounded-full bg-white/10 blur-3xl"
+            className="pointer-events-none absolute -bottom-28 -right-20 size-80 rounded-full blur-3xl"
+            style={{
+              background: ink ? "rgba(33,150,243,0.28)" : "rgba(255,255,255,0.10)",
+            }}
           />
 
           <div className="relative">{children}</div>
