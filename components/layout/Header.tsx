@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -236,16 +236,19 @@ function UtilityStrip({ collapsed }: { collapsed: boolean }) {
             </a>
           </div>
 
-          {/* The brand pill, as in the reference. */}
-          <div className="bg-brand-gradient flex items-center gap-5 rounded-full px-5 py-1.5 text-[12px] font-semibold text-white">
-            {[
-              { label: "About", href: "/about" },
-              { label: "Support", href: "/help" },
-              { label: "FAQs", href: "/faqs" },
-            ].map((l) => (
-              <Link key={l.href} href={l.href} className="transition-opacity hover:opacity-75">
-                {l.label}
-              </Link>
+          {/*
+            The brand pill from the reference, but carrying the offices rather
+            than links. Its links there were About, Support and FAQs — all three
+            of which sit in the nav one row below, so the header was offering
+            the same destinations twice, a centimetre apart.
+          */}
+          <div className="bg-brand-gradient flex items-center gap-3 rounded-full px-5 py-1.5 text-[12px] font-semibold text-white">
+            <Globe className="size-3.5 shrink-0 opacity-80" />
+            {footer.regions.map((r, i) => (
+              <span key={r} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden className="text-white/40">·</span>}
+                {r}
+              </span>
             ))}
           </div>
         </div>
@@ -402,7 +405,7 @@ function DesktopNav({
             <Link
               href={item.href}
               className={cn(
-                "relative flex h-full items-center gap-1.5 px-3 text-[11.5px] font-bold uppercase tracking-[0.11em] transition-colors",
+                "relative flex h-full items-center gap-1.5 px-3.5 text-[14px] font-medium transition-colors",
                 onLight
                   ? active || hovered === item.label
                     ? "text-slate-heading"
