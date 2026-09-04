@@ -307,3 +307,32 @@
     transform: scale(1);
   }
 }
+
+/*
+ * The services grid's hairlines.
+ *
+ * Written here rather than as nth-child variants in the markup for two
+ * reasons: each cell is wrapped by <Reveal>, so an nth-child selector on the
+ * card would match the wrapper's only child rather than its position in the
+ * grid; and the rules that add a right border and the ones that remove it from
+ * the last column land in the same media query, where Tailwind gives no
+ * guarantee about which is emitted last.
+ */
+.svc-grid > * {
+  border-bottom: 1px solid var(--color-mist-200);
+}
+
+@media (min-width: 640px) {
+  .svc-grid > *:nth-child(2n + 1) {
+    border-right: 1px solid var(--color-mist-200);
+  }
+}
+
+@media (min-width: 1024px) {
+  .svc-grid > *:nth-child(2n + 1) {
+    border-right: none;
+  }
+  .svc-grid > *:not(:nth-child(3n)) {
+    border-right: 1px solid var(--color-mist-200);
+  }
+}

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -10,13 +9,13 @@ import { services } from "@/lib/site";
 /**
  * What we do.
  *
- * Cards, but the artwork leads them. Earlier passes put a stock line icon at
- * the top of six near-identical boxes; there is a full render for every
- * service sitting in public/images and it does the job an icon was failing to
- * do. The image is the top two-thirds of the card and the copy sits under it,
- * so the grid reads as six pieces of work rather than six list items.
+ * Typography carries these cards. Earlier passes leaned on a stock line icon
+ * and then on the service renders; the icons were generic and the renders were
+ * a megabyte each doing a job the layout should be doing itself. There is no
+ * graphic here at all — the index is the graphic.
  *
- * Server component: nothing here needs state, and the whole card is one link.
+ * The numbers are not decoration: this is the order the services run in on the
+ * services page, in the nav dropdown and in the footer.
  */
 export function Services() {
   return (
@@ -35,55 +34,61 @@ export function Services() {
           </Button>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/*
+          One hairline grid rather than six bordered cards. The gaps are the
+          negative margins on the cells, so the rules meet at the corners and
+          the block reads as a single table of services — six separate boxes
+          floating on the same ground is what made the old version busy.
+        */}
+        <div className="svc-grid mt-14 grid border-t border-mist-200 sm:grid-cols-2 lg:grid-cols-3">
           {services.items.map((s, i) => (
-            <Reveal key={s.title} delay={Math.min(i, 5) * 0.06}>
+            <Reveal key={s.title} delay={Math.min(i, 5) * 0.05} className="h-full">
               <Link
                 href={s.href}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-mist-200 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-violet/30 hover:shadow-[0_28px_60px_-32px_rgba(16,16,48,0.45)]"
+                className="group relative flex h-full flex-col px-0 py-8 transition-colors duration-300 sm:px-7 lg:px-8 lg:py-10"
               >
-                {/* Artwork. The renders are dark, so the panel keeps its own ink
-                    ground and the card's white starts below it. */}
-                <div className="relative aspect-[16/11] overflow-hidden bg-ink-950">
-                  <Image
-                    src={s.image}
-                    alt={`${s.title} — Appoint Digital`}
-                    fill
-                    sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                  />
+                {/* Wash that fades up behind the card on hover. Kept off the
+                    border so the grid lines never shift. */}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white to-white/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
 
-                  {/* Index, top-left. The order is the one the services run in
-                      everywhere else on the site. */}
-                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-ink-950/60 px-2.5 py-1 text-[11px] font-bold tabular-nums text-white/80 backdrop-blur-sm">
+                <div className="relative flex items-start justify-between gap-4">
+                  <span className="text-[46px] font-extrabold leading-none tracking-[-0.04em] tabular-nums text-mist-300 transition-colors duration-300 group-hover:text-brand-violet sm:text-[54px]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
 
-                  <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/15 bg-ink-950/60 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-white group-hover:text-ink-950">
+                  <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-mist-200 text-slate-body transition-all duration-300 group-hover:border-transparent group-hover:bg-brand-violet group-hover:text-white">
                     <ArrowUpRight className="size-4" />
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-[17px] font-bold leading-snug text-slate-heading">
-                    {s.title}
-                  </h3>
+                <h3 className="relative mt-7 text-[19px] font-bold leading-snug tracking-[-0.01em] text-slate-heading sm:text-[20px]">
+                  {s.title}
+                </h3>
 
-                  {/* Tags rather than a tick list — four capabilities on two
-                      lines instead of four, and they read as scope rather than
-                      as promises. `mt-auto` pins them to the base so cards with
-                      a one-line title still line up with cards with two. */}
-                  <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
-                    {s.points.map((p) => (
-                      <li
-                        key={p}
-                        className="rounded-full bg-mist-100 px-2.5 py-1 text-[12px] font-medium text-slate-body transition-colors duration-300 group-hover:bg-violet-50 group-hover:text-brand-violet"
-                      >
-                        {p}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {/*
+                  The capabilities read down rather than as pills. A row of
+                  chips under a big number is two visual systems in one card;
+                  a plain list lets the number and the title do the work.
+                  `mt-auto` keeps the lists on a common baseline whatever the
+                  title wraps to.
+                */}
+                <ul className="relative mt-auto flex flex-col gap-2 pt-7">
+                  {s.points.map((p) => (
+                    <li
+                      key={p}
+                      className="flex items-center gap-2.5 text-[13px] text-slate-body"
+                    >
+                      <span
+                        aria-hidden
+                        className="size-1 shrink-0 rounded-full bg-mist-300 transition-colors duration-300 group-hover:bg-brand-violet"
+                      />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
               </Link>
             </Reveal>
           ))}
