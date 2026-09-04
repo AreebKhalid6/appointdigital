@@ -3,13 +3,24 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { work } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+/**
+ * Our work.
+ *
+ * Six projects across the full width gave each one about 180px, so the
+ * screenshots — the entire point of a portfolio — were thumbnails with a
+ * caption under them. Three across now, and the caption sits on the image
+ * rather than beneath it, so the card is the work.
+ *
+ * The filter rail stays: it does a real job, and with nineteen industries on
+ * /our-work this is the short version of the same control.
+ */
 export function Work() {
   const [active, setActive] = useState("All");
   const visible =
@@ -23,12 +34,13 @@ export function Work() {
       />
 
       <Container className="relative">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="lg:max-w-md">
-            <p className="mb-3 text-xs font-bold tracking-[0.18em] text-brand-magenta">
+        <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+          <div className="lg:max-w-xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[12px] font-bold text-brand-magenta">
+              <span aria-hidden className="size-1.5 rounded-full bg-brand-magenta" />
               {work.eyebrow}
             </p>
-            <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[34px]">
+            <h2 className="mt-5 text-[34px] font-extrabold leading-[1.08] tracking-[-0.025em] sm:text-[46px]">
               {work.title}
             </h2>
           </div>
@@ -40,10 +52,11 @@ export function Work() {
                 key={f}
                 type="button"
                 onClick={() => setActive(f)}
+                aria-pressed={active === f}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-all",
+                  "shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold transition-colors duration-300",
                   active === f
-                    ? "bg-brand-gradient text-white"
+                    ? "bg-brand-violet text-white"
                     : "border border-white/15 text-white/60 hover:border-white/35 hover:text-white",
                 )}
               >
@@ -53,42 +66,52 @@ export function Work() {
           </div>
         </div>
 
-        <motion.div layout className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        <motion.div layout className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {visible.map((p) => (
               <motion.article
                 key={p.title}
                 layout
-                initial={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="group"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-ink-900 ring-1 ring-white/10">
+                <Link
+                  href="/our-work"
+                  className="relative block aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 bg-ink-900 transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-violet/50"
+                >
                   <Image
                     src={p.image}
                     alt={`${p.title} — ${p.category}`}
                     fill
-                    sizes="(min-width: 1280px) 16vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+                    sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
-                  {/* Category chip rides in on hover, over a scrim so it stays legible */}
-                  <div className="absolute inset-0 flex items-end bg-gradient-to-t from-ink-950/70 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    <span className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-medium backdrop-blur">
-                      {p.filter}
-                    </span>
-                  </div>
-                </div>
 
-                <h3 className="mt-4 text-[14px] font-bold text-white">{p.title}</h3>
-                <p className="text-[12px] text-white/45">{p.category}</p>
-                <Link
-                  href="/our-work"
-                  className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-magenta transition-colors hover:text-white"
-                >
-                  View Case Study
-                  <ArrowRight className="size-3.5" strokeWidth={2.5} />
+                  {/*
+                    A permanent scrim, not a hover reveal. The caption is the
+                    only thing naming the project — hiding it until hover means
+                    a phone, where there is no hover, never sees it at all.
+                  */}
+                  <div
+                    aria-hidden
+                    className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-ink-950 via-ink-950/70 to-transparent"
+                  />
+
+                  <span className="absolute left-4 top-4 rounded-full border border-white/15 bg-ink-950/60 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">
+                    {p.filter}
+                  </span>
+
+                  <span className="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-white/15 bg-ink-950/60 text-white backdrop-blur-sm transition-colors duration-300 group-hover:border-transparent group-hover:bg-white group-hover:text-ink-950">
+                    <ArrowUpRight className="size-4" />
+                  </span>
+
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="text-[18px] font-bold leading-snug">{p.title}</h3>
+                    <p className="mt-1 text-[12.5px] text-white/60">{p.category}</p>
+                  </div>
                 </Link>
               </motion.article>
             ))}
