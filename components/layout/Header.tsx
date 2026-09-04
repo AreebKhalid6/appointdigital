@@ -75,6 +75,9 @@ export function Header() {
 
   // The accordion state is shared with the desktop hover menu, so a group left
   // open in one shouldn't be sitting open the next time the other is used.
+  const officeOpen = useOfficeOpen();
+  const onLightBar = !mobileOpen && scrolled;
+
   const closeMenu = () => {
     setMobileOpen(false);
     setOpenGroup(null);
@@ -119,10 +122,14 @@ export function Header() {
               : "border-b border-white/10 bg-white/[0.06] backdrop-blur-md",
         )}
       >
-        <UtilityStrip collapsed={scrolled || mobileOpen} />
-
         <Container>
-          <div className="flex h-[72px] items-center justify-between gap-4">
+          {/*
+            Logo and nav sit together on the left, actions on the right. A nav
+            centred between the two is the older template arrangement — reading
+            starts at the left edge, so the sections belong next to the mark
+            they belong to, not floating in the middle of the bar.
+          */}
+          <div className="flex h-[76px] items-center gap-10">
             <HeaderLogo dark={!mobileOpen && scrolled} />
 
             <DesktopNav
@@ -131,7 +138,40 @@ export function Header() {
               onLight={!mobileOpen && scrolled}
             />
 
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="ml-auto flex items-center gap-2 sm:gap-3">
+              {/*
+                The number, and whether ringing it reaches a person. A header
+                number that never says whether the line is staffed is one people
+                ring at 11pm and give up on. It hides before the nav does, so it
+                is never what causes the crowding.
+              */}
+              <a
+                href={contactDetails.phoneHref}
+                className={cn(
+                  "hidden items-center gap-2.5 text-[13px] font-semibold transition-colors xl:inline-flex",
+                  onLightBar
+                    ? "text-slate-heading hover:text-brand-violet"
+                    : "text-white/85 hover:text-white",
+                )}
+              >
+                <span aria-hidden className="relative grid size-2 place-items-center">
+                  {officeOpen && (
+                    <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
+                  )}
+                  <span
+                    className={cn(
+                      "relative size-2 rounded-full",
+                      officeOpen === null
+                        ? "bg-slate-body/40"
+                        : officeOpen
+                          ? "bg-emerald-400"
+                          : "bg-amber-400",
+                    )}
+                  />
+                </span>
+                {contactDetails.phone}
+              </a>
+
               {/*
                 Below lg the menu carries its own "Start Your Project" CTA, so a
                 second quote button in the bar is the same ask twice. The
@@ -172,88 +212,6 @@ export function Header() {
         onClose={closeMenu}
       />
     </header>
-  );
-}
-
-/**
- * The utility strip, above the nav.
- *
- * Where the contact details live, so the bar underneath can be just the logo,
- * the sections and the ask. It collapses to nothing on scroll — an address is
- * worth having at the top of a page and worth nothing halfway down it.
- */
-function UtilityStrip({ collapsed }: { collapsed: boolean }) {
-  const open = useOfficeOpen();
-  const hq = contactDetails.offices[0];
-
-  return (
-    <div
-      className={cn(
-        "hidden overflow-hidden border-b border-white/10 transition-all duration-500 lg:block",
-        collapsed ? "max-h-0 opacity-0" : "max-h-14 opacity-100",
-      )}
-    >
-      <Container>
-        <div className="flex h-11 items-center justify-between gap-6 text-[12px] text-white/55">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-2">
-              <MapPin className="size-3.5 shrink-0 text-brand-violet" />
-              {hq.lines[hq.lines.length - 1]}
-            </span>
-
-            <a
-              href={`mailto:${contactDetails.email}`}
-              className="flex items-center gap-2 transition-colors hover:text-white"
-            >
-              <Mail className="size-3.5 shrink-0 text-brand-violet" />
-              {contactDetails.email}
-            </a>
-
-            {/*
-              The number, and whether ringing it reaches a person. A header
-              number that never says whether the line is staffed is one people
-              ring at 11pm and give up on.
-            */}
-            <a
-              href={contactDetails.phoneHref}
-              className="flex items-center gap-2 transition-colors hover:text-white"
-            >
-              <span aria-hidden className="relative grid size-2 place-items-center">
-                {open && (
-                  <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
-                )}
-                <span
-                  className={cn(
-                    "relative size-2 rounded-full",
-                    open === null ? "bg-white/30" : open ? "bg-emerald-400" : "bg-amber-400",
-                  )}
-                />
-              </span>
-              {contactDetails.phone}
-              <span className="text-white/35">
-                {open === null ? "" : open ? "· Open now" : "· Leave a message"}
-              </span>
-            </a>
-          </div>
-
-          {/*
-            The brand pill from the reference, but carrying the offices rather
-            than links. Its links there were About, Support and FAQs — all three
-            of which sit in the nav one row below, so the header was offering
-            the same destinations twice, a centimetre apart.
-          */}
-          <div className="bg-brand-gradient flex items-center gap-3 rounded-full px-5 py-1.5 text-[12px] font-semibold text-white">
-            <Globe className="size-3.5 shrink-0 opacity-80" />
-            {footer.regions.map((r, i) => (
-              <span key={r} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden className="text-white/40">·</span>}
-                {r}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </div>
   );
 }
 
@@ -357,10 +315,7 @@ function DesktopNav({
 
   return (
     <nav
-      className={cn(
-        "hidden items-stretch gap-1 border-x px-5 lg:flex",
-        onLight ? "border-mist-200" : "border-white/10",
-      )}
+      className="hidden items-stretch gap-1 lg:flex"
       onMouseLeave={() => {
         setHovered(null);
         setOpenGroup(null);
