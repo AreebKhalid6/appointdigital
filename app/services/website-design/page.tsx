@@ -54,7 +54,7 @@ export default function Page() {
           highlights={webDesignPage.hero.highlights.map((label) => ({ label }))}
           art={WebDesignArt}
         />
-        <WhatWeOffer offer={webDesignPage.offer} variant="outline" />
+        <WhatWeOffer offer={webDesignPage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={webDesignPage.process.heading}
@@ -62,10 +62,9 @@ export default function Page() {
         />
         <WhyChoose content={webDesignPage.whyChoose} art={GlobeCard} />
         <TechStack tech={webDesignPage.tech} />
-        <ServicePackages packages={webDesignPage.packages} />
+        <ServicePackages packages={webDesignPage.packages} light />
         <WebsiteReviews reviews={webDesignPage.reviews} />
         <Faqs
-          dark
           items={webDesignPage.faqs.items}
           title={webDesignPage.faqs.title}
           accent={webDesignPage.faqs.accent}

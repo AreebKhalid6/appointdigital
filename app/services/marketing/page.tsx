@@ -56,7 +56,7 @@ export default function Page() {
           highlights={marketingPage.hero.highlights}
           art={MarketingArt}
         />
-        <WhatWeOffer offer={marketingPage.offer} variant="outline" />
+        <WhatWeOffer offer={marketingPage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={marketingPage.process.heading}
@@ -64,10 +64,9 @@ export default function Page() {
         />
         <WhyChoose content={marketingPage.whyChoose} />
         <TechStack tech={marketingPage.tech} />
-        <ServicePackages packages={marketingPage.packages} />
+        <ServicePackages packages={marketingPage.packages} light />
         <WebsiteReviews reviews={marketingPage.reviews} />
         <Faqs
-          dark
           items={marketingPage.faqs.items}
           title={marketingPage.faqs.title}
           accent={marketingPage.faqs.accent}

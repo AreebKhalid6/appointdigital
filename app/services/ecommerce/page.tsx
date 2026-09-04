@@ -62,7 +62,7 @@ export default function Page() {
           }))}
           art={EcomArt}
         />
-        <WhatWeOffer offer={ecommercePage.offer} variant="outline" />
+        <WhatWeOffer offer={ecommercePage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={ecommercePage.process.heading}
@@ -70,10 +70,9 @@ export default function Page() {
         />
         <WhyChoose content={ecommercePage.whyChoose} art={StoreArt} />
         <TechStack tech={ecommercePage.tech} />
-        <ServicePackages packages={ecommercePage.packages} />
+        <ServicePackages packages={ecommercePage.packages} light />
         <WebsiteReviews reviews={ecommercePage.reviews} />
         <Faqs
-          dark
           items={ecommercePage.faqs.items}
           title={ecommercePage.faqs.title}
           accent={ecommercePage.faqs.accent}

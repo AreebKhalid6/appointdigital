@@ -35,6 +35,7 @@ type Offer = {
 export function WhatWeOffer({
   offer = webDesignPage.offer,
   variant = "tile",
+  light = false,
 }: {
   offer?: Offer;
   /**
@@ -43,19 +44,40 @@ export function WhatWeOffer({
    * carrying platform logos.
    */
   variant?: "tile" | "outline";
+  /**
+   * Puts the band on the light ground. The service pages are ink end to end,
+   * and the sections carrying no artwork are the ones that can take a lighter
+   * surface without losing anything — this is one of them.
+   */
+  light?: boolean;
 }) {
   const outline = variant === "outline";
   return (
-    <section className="relative py-16 sm:py-20">
+    <section className={cn("relative py-16 sm:py-20", light && "bg-mist-50")}>
       <Container className="relative">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
+          <h2
+            className={cn(
+              "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
+              light && "text-slate-heading",
+            )}
+          >
             {offer.title}
-            {offer.accent && <span className="text-[#a855f7]"> {offer.accent}</span>}
+            {offer.accent && (
+              <span className={light ? "text-brand-violet" : "text-[#a855f7]"}>
+                {" "}
+                {offer.accent}
+              </span>
+            )}
             {offer.trail ? ` ${offer.trail}` : ""}
           </h2>
           {offer.body && (
-            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
+            <p
+              className={cn(
+                "mx-auto mt-4 max-w-lg text-[15px] leading-relaxed",
+                light ? "text-slate-body" : "text-white/55",
+              )}
+            >
               {offer.body}
             </p>
           )}
@@ -73,19 +95,32 @@ export function WhatWeOffer({
             const a = accents[c.accent];
             return (
               <Reveal key={c.title} delay={i * 0.05}>
-                <article className="group relative h-full overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#08081a] p-6 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -left-8 -top-12 size-44 rounded-full opacity-70 blur-[45px] transition-opacity duration-500 group-hover:opacity-100"
-                    style={{ background: `radial-gradient(circle, ${a.glow}, transparent 70%)` }}
-                  />
+                <article
+                  className={cn(
+                    "group relative h-full overflow-hidden rounded-[20px] border p-6 text-left transition-all duration-300 hover:-translate-y-1.5",
+                    light
+                      ? "border-mist-200 bg-white shadow-[0_1px_2px_rgba(16,16,48,0.04)] hover:border-brand-violet/30 hover:shadow-[0_20px_50px_-28px_rgba(16,16,48,0.3)]"
+                      : "border-white/[0.08] bg-[#08081a] hover:border-white/20",
+                  )}
+                >
+                  {/* The bloom is a dark-surface device — on white it reads as
+                      a stain rather than light, so the light card goes without. */}
+                  {!light && (
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute -left-8 -top-12 size-44 rounded-full opacity-70 blur-[45px] transition-opacity duration-500 group-hover:opacity-100"
+                      style={{ background: `radial-gradient(circle, ${a.glow}, transparent 70%)` }}
+                    />
+                  )}
 
                   <span
                     className={cn(
                       "relative grid size-12 place-items-center rounded-xl",
-                      outline
-                        ? "border border-white/15 bg-white/[0.04]"
-                        : `bg-gradient-to-br ${a.grad} ${a.shadow}`,
+                      light
+                        ? "border border-mist-200 bg-mist-50"
+                        : outline
+                          ? "border border-white/15 bg-white/[0.04]"
+                          : `bg-gradient-to-br ${a.grad} ${a.shadow}`,
                     )}
                   >
                     {c.logo ? (
@@ -93,16 +128,26 @@ export function WhatWeOffer({
                     ) : (
                       <Icon
                         name={c.icon}
-                        className={cn("size-6", outline ? a.text : "text-white")}
+                        className={cn("size-6", light || outline ? a.text : "text-white")}
                         strokeWidth={1.7}
                       />
                     )}
                   </span>
 
-                  <h3 className="relative mt-5 text-[16px] font-bold leading-snug text-white">
+                  <h3
+                    className={cn(
+                      "relative mt-5 text-[16px] font-bold leading-snug",
+                      light ? "text-slate-heading" : "text-white",
+                    )}
+                  >
                     {c.title}
                   </h3>
-                  <p className="relative mt-3 text-[13px] leading-relaxed text-white/50">
+                  <p
+                    className={cn(
+                      "relative mt-3 text-[13px] leading-relaxed",
+                      light ? "text-slate-body" : "text-white/50",
+                    )}
+                  >
                     {c.body}
                   </p>
                 </article>

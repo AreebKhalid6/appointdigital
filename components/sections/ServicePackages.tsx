@@ -7,6 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PlanCard } from "@/components/ui/PlanCard";
 import { OrderModal } from "./OrderModal";
 import { webDesignPage } from "@/lib/pages";
+import { cn } from "@/lib/utils";
 
 type Plan = (typeof webDesignPage.packages.plans)[number];
 
@@ -38,21 +39,37 @@ type Packages = {
  */
 export function ServicePackages({
   packages = webDesignPage.packages,
+  light = false,
 }: {
   packages?: Packages;
+  /** Puts the band on the light ground — see WhatWeOffer for why. */
+  light?: boolean;
 }) {
   // The plan itself, not an index: the modal reads its copy straight off this
   // object, so the summary can only ever describe the card that was clicked.
   const [ordering, setOrdering] = useState<Plan | null>(null);
 
   return (
-    <section className="relative py-16 sm:py-20">
+    <section className={cn("relative py-16 sm:py-20", light && "bg-mist-50")}>
       <Container className="relative">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
-            {packages.title} <span className="text-[#a855f7]">{packages.accent}</span>
+          <h2
+            className={cn(
+              "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
+              light && "text-slate-heading",
+            )}
+          >
+            {packages.title}{" "}
+            <span className={light ? "text-brand-violet" : "text-[#a855f7]"}>
+              {packages.accent}
+            </span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/55">
+          <p
+            className={cn(
+              "mx-auto mt-4 max-w-xl text-[15px] leading-relaxed",
+              light ? "text-slate-body" : "text-white/55",
+            )}
+          >
             {packages.body}
           </p>
         </div>
@@ -69,7 +86,7 @@ export function ServicePackages({
                   chat: packages.chat,
                   phone: packages.phone,
                 }}
-                dark
+                dark={!light}
                 onOrder={() => setOrdering(p)}
               />
             </Reveal>
@@ -77,8 +94,20 @@ export function ServicePackages({
         </div>
 
         {/* Custom-quote strip */}
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-6 py-6 text-center sm:flex-row">
-          <p className="text-[14px] font-medium text-white/75">{packages.footnote}</p>
+        <div
+          className={cn(
+            "mt-8 flex flex-col items-center justify-center gap-4 rounded-2xl border px-6 py-6 text-center sm:flex-row",
+            light ? "border-mist-200 bg-white" : "border-white/[0.08] bg-white/[0.03]",
+          )}
+        >
+          <p
+            className={cn(
+              "text-[14px] font-medium",
+              light ? "text-slate-body" : "text-white/75",
+            )}
+          >
+            {packages.footnote}
+          </p>
           <Button href={packages.footnoteCta.href} size="sm" arrow className="shrink-0">
             {packages.footnoteCta.label}
           </Button>

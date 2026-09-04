@@ -52,7 +52,7 @@ export default function Page() {
           highlights={softwarePage.hero.highlights.map((label) => ({ label }))}
           art={SoftwareArt}
         />
-        <WhatWeOffer offer={softwarePage.offer} variant="outline" />
+        <WhatWeOffer offer={softwarePage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={softwarePage.process.heading}
@@ -60,10 +60,9 @@ export default function Page() {
         />
         <WhyChoose content={softwarePage.whyChoose} />
         <TechStack tech={softwarePage.tech} />
-        <ServicePackages packages={softwarePage.packages} />
+        <ServicePackages packages={softwarePage.packages} light />
         <WebsiteReviews reviews={softwarePage.reviews} />
         <Faqs
-          dark
           items={softwarePage.faqs.items}
           title={softwarePage.faqs.title}
           accent={softwarePage.faqs.accent}

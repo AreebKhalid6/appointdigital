@@ -42,10 +42,24 @@ export function Faqs({
       <Container>
         {accent ? (
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[40px]">
-              {title} <span className="text-[#a855f7]">{accent}</span>
+            {/* The accent heading used to hardcode white, which was fine while
+                this branch only ever ran on ink. It runs on the light service
+                bands now, where white on white is invisible. */}
+            <h2
+              className={cn(
+                "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
+                dark ? "text-white" : "text-slate-heading",
+              )}
+            >
+              {title}{" "}
+              <span className={dark ? "text-[#a855f7]" : "text-brand-violet"}>{accent}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
+            <p
+              className={cn(
+                "mx-auto mt-4 max-w-lg text-[15px] leading-relaxed",
+                dark ? "text-white/55" : "text-slate-body",
+              )}
+            >
               {body}
             </p>
           </div>

@@ -70,7 +70,7 @@ export default function Page() {
           highlights={mobileAppsPage.hero.highlights.map((label) => ({ label }))}
           art={MobileArt}
         />
-        <WhatWeOffer offer={mobileAppsPage.offer} variant="outline" />
+        <WhatWeOffer offer={mobileAppsPage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={mobileAppsPage.process.heading}
@@ -78,10 +78,9 @@ export default function Page() {
         />
         <WhyChoose content={mobileAppsPage.whyChoose} />
         <TechStack tech={mobileAppsPage.tech} />
-        <ServicePackages packages={mobileAppsPage.packages} />
+        <ServicePackages packages={mobileAppsPage.packages} light />
         <WebsiteReviews reviews={mobileAppsPage.reviews} />
         <Faqs
-          dark
           items={mobileAppsPage.faqs.items}
           title={mobileAppsPage.faqs.title}
           accent={mobileAppsPage.faqs.accent}

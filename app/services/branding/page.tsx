@@ -69,7 +69,7 @@ export default function Page() {
           highlights={brandingPage.hero.highlights.map((label) => ({ label }))}
           art={BrandArt}
         />
-        <WhatWeOffer offer={brandingPage.offer} variant="outline" />
+        <WhatWeOffer offer={brandingPage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
           heading={brandingPage.process.heading}
@@ -77,10 +77,9 @@ export default function Page() {
         />
         <WhyChoose content={brandingPage.whyChoose} art={StationeryArt} />
         <TechStack tech={brandingPage.tech} />
-        <ServicePackages packages={brandingPage.packages} />
+        <ServicePackages packages={brandingPage.packages} light />
         <WebsiteReviews reviews={brandingPage.reviews} />
         <Faqs
-          dark
           items={brandingPage.faqs.items}
           title={brandingPage.faqs.title}
           accent={brandingPage.faqs.accent}
