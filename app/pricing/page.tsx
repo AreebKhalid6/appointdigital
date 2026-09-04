@@ -5,10 +5,10 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { Button } from "@/components/ui/Button";
-import { PackageGrid } from "@/components/sections/PackageGrid";
+import { PackageTabs } from "@/components/sections/PackageTabs";
 import { Faqs } from "@/components/sections/Faqs";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
-import { ecommercePricing, pricing, pricingPage } from "@/lib/site";
+import { pricing, pricingPage } from "@/lib/site";
 import { Money } from "@/components/ui/Money";
 
 export const metadata: Metadata = {
@@ -77,42 +77,8 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      {/* 1 — Promotional websites */}
-      <section id="promotional-websites" className="scroll-mt-24 bg-mist-50 py-16 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow={pricingPage.website.eyebrow}
-            title={pricingPage.website.title}
-            gradient={pricingPage.website.titleGradient}
-            body={pricingPage.website.body}
-            center
-            className="mx-auto max-w-2xl"
-          />
-
-          <div className="mt-12">
-            <PackageGrid plans={pricing.plans} columns={4} detailsHref={null} />
-          </div>
-        </Container>
-      </section>
-
-      {/* 2 — Ecommerce stores */}
-      <section id="ecommerce-websites" className="scroll-mt-24 bg-ink-950 py-16 sm:py-20">
-        <Container>
-          <SectionHeading
-            eyebrow={ecommercePricing.eyebrow}
-            title={ecommercePricing.title}
-            gradient={ecommercePricing.titleGradient}
-            body={ecommercePricing.body}
-            dark
-            center
-            className="mx-auto max-w-2xl"
-          />
-
-          <div className="mt-12">
-            <PackageGrid plans={ecommercePricing.plans} detailsHref={null} />
-          </div>
-        </Container>
-      </section>
+      {/* The two families, behind one switch — see PackageTabs. */}
+      <PackageTabs />
 
       {/* Add-ons */}
       <section id="add-ons" className="scroll-mt-24 bg-mist-50 py-16 sm:py-20">
@@ -152,12 +118,20 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <Faqs
-        items={faqs}
-        title="Pricing"
-        titleGradient="questions"
-        body="The things people ask before ordering."
-      />
+      {/*
+        Faqs in its dark form paints no ground of its own — it is built to sit
+        on the service pages, which are ink from top to bottom. This page is
+        light, so it brings its own.
+      */}
+      <div className="bg-ink-950">
+        <Faqs
+          items={faqs}
+          title="Pricing"
+          titleGradient="questions"
+          body="The things people ask before ordering."
+          dark
+        />
+      </div>
 
       <UrgentBanner />
     </>

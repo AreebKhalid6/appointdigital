@@ -65,14 +65,21 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
       <ServicePackages packages={service.packages} light />
 
-      <Faqs
-        items={service.faqs.items}
-        title={service.faqs.title}
-        accent={service.faqs.accent}
-        body={service.faqs.body}
-        viewAll={service.faqs.viewAll}
-        dark
-      />
+      {/*
+        Faqs in its dark form paints no ground of its own — it is built to sit
+        on the service pages, which are ink from top to bottom. This page is
+        light, so it brings its own.
+      */}
+      <div className="bg-ink-950">
+        <Faqs
+          items={service.faqs.items}
+          title={service.faqs.title}
+          accent={service.faqs.accent}
+          body={service.faqs.body}
+          viewAll={service.faqs.viewAll}
+          dark
+        />
+      </div>
 
       <UrgentBanner padTop="pt-16" />
     </>
