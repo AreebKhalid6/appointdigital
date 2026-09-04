@@ -66,7 +66,10 @@ export function PackageGrid({
                 />
               )}
 
-              <div className="relative flex flex-1 flex-col p-6">
+              {/* pb larger than the other sides: the contact row is the lightest thing
+                  on the card, and 24px under it read as the content having been
+                  cut off rather than finished. */}
+              <div className="relative flex flex-1 flex-col p-6 pb-8">
                 {/* Name + badge */}
                 <div className="flex flex-wrap items-center gap-2">
                   <h3 className="text-[14px] font-semibold text-slate-heading">{p.name}</h3>

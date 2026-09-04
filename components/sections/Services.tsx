@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Icon } from "@/components/ui/Icon";
+import { ServiceCard } from "@/components/ui/ServiceCard";
 import { services } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -181,97 +181,24 @@ export function Services() {
                 ref={track}
                 className={cn("flex w-max gap-5", pinned && "will-change-transform")}
               >
-                {services.items.map((s, i) => {
-                  const on = i === active;
-                  return (
-                    <li
-                      key={s.title}
-                      className="w-[290px] shrink-0 snap-start sm:w-[330px] lg:w-[370px]"
-                    >
-                      <Link
-                        href={s.href}
-                        className={cn(
-                          "group flex h-full flex-col rounded-3xl border p-6 transition-colors duration-500 sm:p-7",
-                          on
-                            ? "border-transparent bg-brand-violet text-white"
-                            : "border-mist-200 bg-white",
-                        )}
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <span
-                            className={cn(
-                              "grid size-12 shrink-0 place-items-center rounded-2xl transition-colors duration-500",
-                              on ? "bg-white/15 text-white" : "bg-violet-50 text-brand-violet",
-                            )}
-                          >
-                            <Icon name={s.icon} className="size-[22px]" strokeWidth={1.9} />
-                          </span>
-                          <span
-                            className={cn(
-                              "text-[12px] font-semibold tabular-nums transition-colors duration-500",
-                              on ? "text-white/60" : "text-slate-body/45",
-                            )}
-                          >
-                            ({String(i + 1).padStart(2, "0")})
-                          </span>
-                        </div>
-
-                        <h3
-                          className={cn(
-                            "mt-6 text-[21px] font-bold leading-snug tracking-[-0.01em] transition-colors duration-500",
-                            on ? "text-white" : "text-slate-heading",
-                          )}
-                        >
-                          {s.title}
-                        </h3>
-
-                        <p
-                          className={cn(
-                            "mt-2.5 text-[13px] leading-relaxed transition-colors duration-500",
-                            on ? "text-white/70" : "text-slate-body",
-                          )}
-                        >
-                          {s.body}
-                        </p>
-
-                        <ul className="mt-6 flex flex-col">
-                          {s.points.map((p) => (
-                            <li
-                              key={p}
-                              className={cn(
-                                "flex items-center gap-2.5 border-b py-2.5 text-[13px] font-medium transition-colors duration-500 last:border-b-0",
-                                on
-                                  ? "border-white/15 text-white/85"
-                                  : "border-mist-200 text-slate-body",
-                              )}
-                            >
-                              <Check
-                                className={cn(
-                                  "size-3.5 shrink-0",
-                                  on ? "text-white" : "text-brand-violet",
-                                )}
-                                strokeWidth={3}
-                              />
-                              {p}
-                            </li>
-                          ))}
-                        </ul>
-
-                        <span
-                          className={cn(
-                            "mt-7 inline-flex w-fit items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-bold transition-colors duration-500",
-                            on
-                              ? "bg-white text-brand-violet"
-                              : "border border-mist-200 text-slate-heading group-hover:border-brand-violet group-hover:text-brand-violet",
-                          )}
-                        >
-                          Learn more
-                          <ArrowUpRight className="size-3.5" />
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {services.items.map((s, i) => (
+                  <li
+                    key={s.title}
+                    className="w-[290px] shrink-0 snap-start sm:w-[330px] lg:w-[370px]"
+                  >
+                    <ServiceCard
+                      service={{
+                        href: s.href,
+                        icon: s.icon,
+                        title: s.title,
+                        body: s.body,
+                        points: s.points,
+                      }}
+                      index={i}
+                      active={i === active}
+                    />
+                  </li>
+                ))}
               </ul>
             </div>
           </Container>
