@@ -36,29 +36,37 @@ export function CtaShell({
   return (
     <section className={cn("bg-mist-50 pb-16 sm:pb-24", padTop, className)}>
       <Container>
+        {/*
+          The card itself does not clip. The home page's mascot is positioned to
+          rise past the card's top edge, and an `overflow-hidden` here beheads
+          it — so the glows get their own clipped layer instead and the card
+          stays open.
+        */}
         <div
           className={cn(
-            "relative overflow-hidden rounded-[28px] px-6 py-10 sm:px-12 sm:py-14",
+            "relative rounded-[28px] px-6 py-10 sm:px-12 sm:py-14",
             ink
               ? "border border-white/[0.08] bg-gradient-to-br from-[#1a1348] via-[#140f38] to-[#0d0a24]"
               : "bg-brand-gradient",
           )}
         >
-          {/* Clipped to the card so it cannot bleed past the corners. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full blur-3xl"
-            style={{
-              background: ink ? "rgba(168,85,247,0.35)" : "rgba(255,255,255,0.15)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-28 -right-20 size-80 rounded-full blur-3xl"
-            style={{
-              background: ink ? "rgba(33,150,243,0.28)" : "rgba(255,255,255,0.10)",
-            }}
-          />
+            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]"
+          >
+            <div
+              className="absolute -left-24 -top-24 size-72 rounded-full blur-3xl"
+              style={{
+                background: ink ? "rgba(168,85,247,0.35)" : "rgba(255,255,255,0.15)",
+              }}
+            />
+            <div
+              className="absolute -bottom-28 -right-20 size-80 rounded-full blur-3xl"
+              style={{
+                background: ink ? "rgba(33,150,243,0.28)" : "rgba(255,255,255,0.10)",
+              }}
+            />
+          </div>
 
           <div className="relative">{children}</div>
         </div>

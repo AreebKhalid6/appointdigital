@@ -42,6 +42,14 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    /*
+     * Every page opens on a dark hero while `body` is near-white, so
+     * rubber-band scrolling past either end used to reveal a band of white
+     * behind the page. Stopping the overscroll stops anything showing through
+     * it — which is more reliable than trying to colour-match a canvas whose
+     * correct colour is dark at the top of the page and light at the bottom.
+     */
+    overscroll-behavior-y: none;
   }
 
   body {

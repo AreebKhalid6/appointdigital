@@ -13,14 +13,49 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
+  /**
+   * The bar steps aside while you are reading and comes straight back the
+   * moment you scroll up — you never have to travel to the top of a long page
+   * to reach the nav. The line along its base reports how far through the page
+   * you are.
+   */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    let last = window.scrollY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+
+      setScrolled(y > 12);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
+
+      // The 8px deadband stops a trackpad's jitter from flickering the bar,
+      // and it never hides while it is near the top or holding a menu open.
+      if (Math.abs(y - last) > 8) {
+        setHidden(y > last && y > 220);
+        last = y;
+      }
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Lock body scroll while the menu is open, and let Escape close it.
@@ -43,54 +78,62 @@ export function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out",
+        hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0",
+      )}
+    >
       {/*
-        A floating island rather than a full-width bar. It narrows and lifts its
-        glass as you scroll, so the chrome recedes once you are reading — and at
-        the top of a page it sits clear of the hero instead of drawing a line
-        across it.
-
-        The 8px inset plus a 64px bar comes to exactly the 72px every hero pads
-        for, so nothing had to move underneath.
-
         backdrop-filter lives on this element and not on <header>, because there
         it would make the header the containing block for the overlay's fixed
         positioning and trap the whole mobile menu inside these 72px.
       */}
-      <div className="relative z-20 px-3 pt-2 sm:px-5">
-        <div
-          className={cn(
-            "mx-auto flex h-[64px] items-center justify-between gap-4 rounded-full border px-3 transition-all duration-500 sm:px-4",
-            mobileOpen
-              ? "max-w-[1400px] border-white/10 bg-ink-950/90 backdrop-blur-xl"
-              : scrolled
-                ? "max-w-[1080px] border-white/10 bg-ink-950/80 shadow-[0_16px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-                : "max-w-[1400px] border-transparent bg-transparent",
-          )}
-        >
-          <Logo />
+      <div
+        className={cn(
+          "relative z-20 transition-colors duration-300",
+          scrolled || mobileOpen
+            ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl"
+            : "border-b border-transparent bg-transparent",
+        )}
+      >
+        <Container>
+          <div className="flex h-[72px] items-center justify-between gap-4">
+            <Logo />
 
-          <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
+            <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
-          <div className="flex items-center gap-3">
-            {/*
-              Below lg the menu carries its own "Start Your Project" CTA, so a
-              second quote button in the bar is the same ask twice. The wrapper
-              owns the breakpoint because Button hard-codes `inline-flex`, and a
-              `hidden` handed to it through className loses to that in the
-              cascade instead of overriding it.
-            */}
-            <div className="hidden lg:block">
-              <Button href="/contact" size="sm" arrow>
-                Get a free quote
-              </Button>
+            <div className="flex items-center gap-3">
+              {/*
+                Below lg the menu carries its own "Start Your Project" CTA, so a
+                second quote button in the bar is the same ask twice. The
+                wrapper owns the breakpoint because Button hard-codes
+                `inline-flex`, and a `hidden` handed to it through className
+                loses to that in the cascade instead of overriding it.
+              */}
+              <div className="hidden lg:block">
+                <Button href="/contact" size="sm" arrow>
+                  Get a free quote
+                </Button>
+              </div>
+              <MenuToggle
+                open={mobileOpen}
+                onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
+              />
             </div>
-            <MenuToggle
-              open={mobileOpen}
-              onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
-            />
           </div>
-        </div>
+        </Container>
+
+        {/*
+          How far through the page you are, on the bar's own bottom edge. It
+          scales rather than animating `width`, so it runs on the compositor and
+          costs nothing on a scroll.
+        */}
+        <span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand-gradient transition-opacity duration-300"
+          style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+        />
       </div>
 
       <MobileMenu
