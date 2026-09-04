@@ -13,7 +13,7 @@ import { ecommercePricing, pricing, pricingPage } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Promotional website packages from $175 and ecommerce stores from $699 — fixed scope, 80% off, a dedicated account manager and a money back guarantee.",
+    "Promotional website packages from £175 and ecommerce stores from £699 — fixed scope, 80% off, a dedicated account manager and a money back guarantee.",
 };
 
 const faqs = [
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "What does rush delivery cover?",
-    a: "Rush delivery is $500 on any package and moves your project to the front of the queue with a dedicated team, typically halving the turnaround quoted on the card.",
+    a: "Rush delivery is £500 on any package and moves your project to the front of the queue with a dedicated team, typically halving the turnaround quoted on the card.",
   },
   {
     q: "Can I upgrade my package later?",

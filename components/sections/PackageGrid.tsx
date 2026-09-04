@@ -80,9 +80,14 @@ export function PackageGrid({
               </ul>
 
               <div className="mt-6 flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1 lg:justify-start">
+                {/* The symbol is read off the price rather than hardcoded, so
+                    the currency lives in one place in the data. It used to be a
+                    literal "$" with the "$" stripped from the string beside it,
+                    which printed the symbol twice the moment prices moved to
+                    sterling. */}
                 <span className="text-[30px] font-extrabold leading-none text-slate-heading">
-                  <span className="text-gradient">$</span>
-                  {p.price.replace("$", "")}
+                  <span className="text-brand-violet">{p.price.slice(0, 1)}</span>
+                  {p.price.slice(1)}
                 </span>
                 <span className="text-[15px] font-semibold text-slate-body/55 line-through">
                   {p.was}
