@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
 import { footer, nav } from "@/lib/site";
+import { contactDetails } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -103,7 +104,21 @@ export function Header() {
 
             <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/*
+                The number, next to the ask. An agency header that only offers a
+                form is asking everyone to wait; some people would rather ring.
+                It hides before the nav does, so it is never what causes the
+                crowding.
+              */}
+              <a
+                href={contactDetails.phoneHref}
+                className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[13px] font-semibold text-white/80 transition-colors hover:border-white/25 hover:text-white xl:inline-flex"
+              >
+                <Phone className="size-3.5 text-brand-magenta" />
+                {contactDetails.phone}
+              </a>
+
               {/*
                 Below lg the menu carries its own "Start Your Project" CTA, so a
                 second quote button in the bar is the same ask twice. The
@@ -150,6 +165,11 @@ export function Header() {
  * The wide nav. Items are pills with a single highlight that slides between
  * them, and a group opens a panel of icon tiles built from the same nav data
  * the mobile menu draws — so a service looks the same wherever it appears.
+ *
+ * The row sits in a track of its own. Eight loose text links floating over a
+ * hero read as unstyled — the moment they have an edge around them the sliding
+ * highlight has something to slide *in*, and the header reads as three
+ * deliberate groups rather than a logo with words after it.
  */
 function DesktopNav({
   openGroup,
@@ -162,7 +182,7 @@ function DesktopNav({
 
   return (
     <nav
-      className="hidden items-center lg:flex"
+      className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-sm lg:flex"
       onMouseLeave={() => {
         setHovered(null);
         setOpenGroup(null);
