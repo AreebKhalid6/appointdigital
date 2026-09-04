@@ -44,6 +44,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const service = getServicePricing(slug);
   if (!service) notFound();
 
+  const blocks = [
+    service,
+    ...(service.alsoShow ?? []).flatMap((s) => getServicePricing(s) ?? []),
+  ];
+  // The bands alternate from light, so the last one is dark on an even count.
+  const faqsOnInk = blocks.length % 2 === 1;
+
   return (
     <>
       <PageHero
@@ -63,23 +70,47 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           the scope, so its page leads with the calculator. */}
       {slug === "ppc" && <PpcCalculator />}
 
-      <ServicePackages packages={service.packages} light />
+      {/*
+        The blocks of packages this page sells, in order. Website design
+        stacks the ecommerce packages under its own: someone asking what a
+        website costs is usually deciding between a brochure site and a shop,
+        and they are named only here, where there are two to tell apart.
+      */}
+      {blocks.map((block, i) => (
+        <ServicePackages
+          key={block.slug}
+          packages={block.packages}
+          eyebrow={blocks.length > 1 ? block.packagesLabel : undefined}
+          light={i % 2 === 0}
+        />
+      ))}
 
       {/*
         Faqs in its dark form paints no ground of its own — it is built to sit
-        on the service pages, which are ink from top to bottom. This page is
-        light, so it brings its own.
+        on the service pages, which are ink from top to bottom. Here it needs
+        the ground when the block above it was light, and needs to be light
+        itself when that block was already dark.
       */}
-      <div className="bg-ink-950">
+      {faqsOnInk ? (
+        <div className="bg-ink-950">
+          <Faqs
+            items={service.faqs.items}
+            title={service.faqs.title}
+            accent={service.faqs.accent}
+            body={service.faqs.body}
+            viewAll={service.faqs.viewAll}
+            dark
+          />
+        </div>
+      ) : (
         <Faqs
           items={service.faqs.items}
           title={service.faqs.title}
           accent={service.faqs.accent}
           body={service.faqs.body}
           viewAll={service.faqs.viewAll}
-          dark
         />
-      </div>
+      )}
 
       <UrgentBanner padTop="pt-16" />
     </>

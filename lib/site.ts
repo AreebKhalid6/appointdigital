@@ -635,7 +635,7 @@ export const footer = {
  * the home page only ever shows the website side.
  */
 export const ecommercePricing = {
-  eyebrow: "ECOMMERCE PACKAGES",
+  eyebrow: "ECOMMERCE WEBSITE",
   title: "Online stores built to",
   titleGradient: "sell",
   body: "Inventory, payments and order management out of the box — every store ships mobile-first with a CMS your team can actually run.",
@@ -740,7 +740,7 @@ export const pricingPage = {
     { icon: "CalendarCheck", title: "On-time delivery", body: "Clear timelines, no guesswork." },
   ],
   website: {
-    eyebrow: "PROMOTIONAL WEBSITES",
+    eyebrow: "PROMOTIONAL WEBSITE",
     title: "Pick a package that's easy on your",
     titleGradient: "wallet",
     body: "Eight website packages, from a single landing page to an unlimited custom build. Every one includes a dedicated account manager and a money back guarantee.",

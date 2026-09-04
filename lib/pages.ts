@@ -2983,6 +2983,18 @@ export type ServicePricing = {
   /** The question the page answers, as its headline. */
   question: string;
   blurb: string;
+  /**
+   * Names this block of packages. Only rendered when the page stacks more than
+   * one, which is the only time a reader needs telling them apart.
+   */
+  packagesLabel?: string;
+  /**
+   * Other services whose packages belong on this page too, shown underneath in
+   * order. Someone asking what a website costs is usually deciding between a
+   * brochure site and a shop, and sending them to another page for the shop
+   * prices is how you lose the ones who wanted the shop.
+   */
+  alsoShow?: readonly string[];
   packages: typeof webDesignPage.packages;
   faqs: typeof webDesignPage.faqs;
 };
@@ -2993,7 +3005,9 @@ export const servicePricing: readonly ServicePricing[] = [
     name: "Website Design",
     question: "How much does a website cost?",
     blurb:
-      "Promotional websites from a single landing page to an unlimited custom build. Fixed scope, fixed price, no surprises at the end.",
+      "Promotional websites and online stores, from a single landing page to a full catalogue. Fixed scope, fixed price, no surprises at the end.",
+    packagesLabel: "PROMOTIONAL WEBSITE",
+    alsoShow: ["ecommerce"],
     packages: webDesignPage.packages,
     faqs: webDesignPage.faqs,
   },
@@ -3001,6 +3015,7 @@ export const servicePricing: readonly ServicePricing[] = [
     slug: "ecommerce",
     name: "eCommerce Development",
     question: "How much does an online store cost?",
+    packagesLabel: "ECOMMERCE WEBSITE",
     blurb:
       "Catalogue, cart, payments and shipping — built to sell, priced before we start.",
     packages: ecommercePage.packages,

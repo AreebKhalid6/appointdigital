@@ -40,10 +40,16 @@ type Packages = {
 export function ServicePackages({
   packages = webDesignPage.packages,
   light = false,
+  eyebrow,
 }: {
   packages?: Packages;
   /** Puts the band on the light ground — see WhatWeOffer for why. */
   light?: boolean;
+  /**
+   * Names the block. Only worth setting when a page stacks more than one, and
+   * the reader needs to know which family of packages they are looking at.
+   */
+  eyebrow?: string;
 }) {
   // The plan itself, not an index: the modal reads its copy straight off this
   // object, so the summary can only ever describe the card that was clicked.
@@ -53,6 +59,16 @@ export function ServicePackages({
     <section className={cn("relative py-16 sm:py-20", light && "bg-mist-50")}>
       <Container className="relative">
         <div className="mx-auto max-w-2xl text-center">
+          {eyebrow && (
+            <p
+              className={cn(
+                "mb-3 text-xs font-bold tracking-[0.18em]",
+                light ? "text-brand-violet" : "text-[#a855f7]",
+              )}
+            >
+              {eyebrow}
+            </p>
+          )}
           <h2
             className={cn(
               "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
