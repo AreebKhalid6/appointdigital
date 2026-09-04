@@ -16,19 +16,12 @@ import { cn } from "@/lib/utils";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [progress, setProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
-  /**
-   * The bar steps aside while you are reading and comes straight back the
-   * moment you scroll up — you never have to travel to the top of a long page
-   * to reach the nav. The line along its base reports how far through the page
-   * you are.
-   */
+  /** Tracks how far through the page you are, for the line along the bar's base. */
   useEffect(() => {
-    let last = window.scrollY;
     let frame = 0;
 
     const update = () => {
@@ -38,13 +31,6 @@ export function Header() {
 
       setScrolled(y > 12);
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
-
-      // The 8px deadband stops a trackpad's jitter from flickering the bar,
-      // and it never hides while it is near the top or holding a menu open.
-      if (Math.abs(y - last) > 8) {
-        setHidden(y > last && y > 220);
-        last = y;
-      }
     };
 
     const onScroll = () => {
@@ -84,12 +70,7 @@ export function Header() {
   };
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out",
-        hidden && !mobileOpen ? "-translate-y-full" : "translate-y-0",
-      )}
-    >
+    <header className="fixed inset-x-0 top-0 z-50">
       {/*
         backdrop-filter lives on this element and not on <header>, because there
         it would make the header the containing block for the overlay's fixed
@@ -110,26 +91,31 @@ export function Header() {
         the one thing on the bar that is there for its own sake — a header that
         is only a container for links has nothing of the brand in it at all.
       */}
-      <span aria-hidden className="bg-brand-gradient absolute inset-x-0 top-0 z-30 h-[3px]" />
-
-      <div
-        className={cn(
-          "relative z-20 transition-colors duration-300",
-          mobileOpen
-            ? "bg-ink-950"
-            : scrolled
-              ? "border-b border-mist-200 bg-white/92 backdrop-blur-xl"
-              : "border-b border-white/10 bg-white/[0.06] backdrop-blur-md",
-        )}
-      >
-        <Container>
+      {/*
+        A rounded bar inset from the edges rather than a full-width slab. It
+        does not clip: the Services panel is positioned inside it, and an
+        `overflow-hidden` here to round the progress line would cut the panel
+        off at the bar's own base.
+      */}
+      <div className="px-3 pt-3 sm:px-5 sm:pt-4">
+        <div
+          className={cn(
+            "relative z-20 mx-auto max-w-[1400px] rounded-[28px] border transition-colors duration-300",
+            mobileOpen
+              ? "border-white/10 bg-ink-950"
+              : scrolled
+                ? "border-mist-200 bg-white/92 shadow-[0_18px_50px_-28px_rgba(16,16,48,0.5)] backdrop-blur-xl"
+                : "border-white/10 bg-white/[0.06] backdrop-blur-md",
+          )}
+        >
+          <div className="px-5 sm:px-7">
           {/*
             Logo and nav sit together on the left, actions on the right. A nav
             centred between the two is the older template arrangement — reading
             starts at the left edge, so the sections belong next to the mark
             they belong to, not floating in the middle of the bar.
           */}
-          <div className="flex h-[76px] items-center gap-10">
+          <div className="flex h-[88px] items-center gap-10">
             <HeaderLogo dark={!mobileOpen && scrolled} />
 
             <DesktopNav
@@ -191,18 +177,20 @@ export function Header() {
               />
             </div>
           </div>
-        </Container>
+          </div>
 
-        {/*
-          How far through the page you are, on the bar's own bottom edge. It
-          scales rather than animating `width`, so it runs on the compositor and
-          costs nothing on a scroll.
-        */}
-        <span
-          aria-hidden
-          className="bg-brand-gradient absolute inset-x-0 bottom-0 h-[2px] origin-left transition-opacity duration-300"
-          style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
-        />
+          {/*
+            How far through the page you are, along the bar's base. It scales
+            rather than animating `width`, so it runs on the compositor and
+            costs nothing on a scroll. Inset from the corners so it never pokes
+            out of the radius.
+          */}
+          <span
+            aria-hidden
+            className="bg-brand-gradient absolute inset-x-8 bottom-0 h-[2px] origin-left rounded-full transition-opacity duration-300"
+            style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+          />
+        </div>
       </div>
 
       <MobileMenu
@@ -554,7 +542,8 @@ function MobileMenu({
             }}
           />
 
-          <div className="no-scrollbar relative flex h-full flex-col overflow-y-auto pb-8 pt-[72px]">
+          {/* Clears the bar, which is 12px of inset plus an 88px rounded bar. */}
+          <div className="no-scrollbar relative flex h-full flex-col overflow-y-auto pb-8 pt-[104px]">
             <Container>
               <motion.p
                 custom={0}
