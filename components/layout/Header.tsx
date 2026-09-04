@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -90,19 +92,35 @@ export function Header() {
         it would make the header the containing block for the overlay's fixed
         positioning and trap the whole mobile menu inside these 72px.
       */}
+      {/*
+        Light, against the dark heroes it sits over — the treatment the
+        reference site the client picked uses, and the one thing that stops a
+        dark bar on a dark hero reading as part of the hero rather than as
+        chrome.
+
+        backdrop-filter lives on this element and not on <header>, because there
+        it would make the header the containing block for the overlay's fixed
+        positioning and trap the whole mobile menu inside these 72px.
+      */}
       <div
         className={cn(
           "relative z-20 transition-colors duration-300",
-          scrolled || mobileOpen
-            ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
+          mobileOpen
+            ? "bg-ink-950"
+            : scrolled
+              ? "border-b border-mist-200 bg-white/92 backdrop-blur-xl"
+              : "border-b border-white/10 bg-white/[0.06] backdrop-blur-md",
         )}
       >
         <Container>
           <div className="flex h-[72px] items-center justify-between gap-4">
-            <Logo />
+            <HeaderLogo dark={!mobileOpen && scrolled} />
 
-            <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
+            <DesktopNav
+              openGroup={openGroup}
+              setOpenGroup={setOpenGroup}
+              onLight={!mobileOpen && scrolled}
+            />
 
             <div className="flex items-center gap-2 sm:gap-3">
               {/*
@@ -113,9 +131,14 @@ export function Header() {
               */}
               <a
                 href={contactDetails.phoneHref}
-                className="hidden items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 text-[13px] font-semibold text-white/80 transition-colors hover:border-white/25 hover:text-white xl:inline-flex"
+                className={cn(
+                  "hidden items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors xl:inline-flex",
+                  !mobileOpen && scrolled
+                    ? "border-mist-200 text-slate-heading hover:border-brand-violet hover:text-brand-violet"
+                    : "border-white/15 text-white/85 hover:border-white/35 hover:text-white",
+                )}
               >
-                <Phone className="size-3.5 text-brand-magenta" />
+                <Phone className="size-3.5 text-brand-violet" />
                 {contactDetails.phone}
               </a>
 
@@ -134,6 +157,7 @@ export function Header() {
               <MenuToggle
                 open={mobileOpen}
                 onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
+                onLight={!mobileOpen && scrolled}
               />
             </div>
           </div>
@@ -146,7 +170,7 @@ export function Header() {
         */}
         <span
           aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand-gradient transition-opacity duration-300"
+          className="bg-brand-gradient absolute inset-x-0 bottom-0 h-[2px] origin-left transition-opacity duration-300"
           style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
         />
       </div>
@@ -162,6 +186,48 @@ export function Header() {
 }
 
 /**
+ * The lockup, in both tones.
+ *
+ * The supplied logo cannot go on a light bar: its "APPOINT DIGITAL" wordmark is
+ * white and vanishes. On light it uses the extracted mark and sets the words in
+ * type — the same lockup the footer already draws for the same reason.
+ */
+function HeaderLogo({ dark }: { dark: boolean }) {
+  if (!dark) return <Logo />;
+
+  return (
+    <Link href="/" aria-label="Appoint Digital — home" className="flex items-center gap-2.5">
+      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-ink-950">
+        <Image
+          src="/images/logo-mark.png"
+          alt=""
+          aria-hidden
+          width={552}
+          height={336}
+          className="h-[15px] w-auto object-contain"
+        />
+      </span>
+      <span className="text-[16px] font-extrabold tracking-[-0.01em] text-slate-heading">
+        Appoint Digital
+      </span>
+    </Link>
+  );
+}
+
+/**
+ * Which nav item the current URL belongs to.
+ *
+ * Both navs used to hardcode this to "Home", so Home sat underlined on every
+ * page of the site. `/` has to match exactly or it would claim every route;
+ * everything else also owns its children, so a service page keeps Services lit.
+ */
+function useIsCurrent() {
+  const pathname = usePathname();
+  return (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/**
  * The wide nav. Items are pills with a single highlight that slides between
  * them, and a group opens a panel of icon tiles built from the same nav data
  * the mobile menu draws — so a service looks the same wherever it appears.
@@ -174,15 +240,22 @@ export function Header() {
 function DesktopNav({
   openGroup,
   setOpenGroup,
+  onLight = false,
 }: {
   openGroup: string | null;
   setOpenGroup: (v: string | null) => void;
+  /** The bar has gone light, so the track and its labels invert. */
+  onLight?: boolean;
 }) {
   const [hovered, setHovered] = useState<string | null>(null);
+  const isCurrent = useIsCurrent();
 
   return (
     <nav
-      className="hidden items-center rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-sm lg:flex"
+      className={cn(
+        "hidden items-center rounded-full border p-1 backdrop-blur-sm lg:flex",
+        onLight ? "border-mist-200 bg-mist-50" : "border-white/10 bg-white/[0.04]",
+      )}
       onMouseLeave={() => {
         setHovered(null);
         setOpenGroup(null);
@@ -190,7 +263,7 @@ function DesktopNav({
     >
       {nav.map((item) => {
         const children = "children" in item ? item.children : undefined;
-        const active = item.label === "Home";
+        const active = isCurrent(item.href);
         const open = openGroup === item.label;
 
         return (
@@ -215,7 +288,10 @@ function DesktopNav({
               <motion.span
                 layoutId="navHover"
                 aria-hidden
-                className="absolute inset-0 rounded-full bg-white/[0.07]"
+                className={cn(
+                  "absolute inset-0 rounded-full",
+                  onLight ? "bg-white shadow-[0_1px_2px_rgba(16,16,48,0.06)]" : "bg-white/[0.07]",
+                )}
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
@@ -224,7 +300,13 @@ function DesktopNav({
               href={item.href}
               className={cn(
                 "relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors",
-                active || hovered === item.label ? "text-white" : "text-white/70",
+                onLight
+                  ? active || hovered === item.label
+                    ? "text-slate-heading"
+                    : "text-slate-body"
+                  : active || hovered === item.label
+                    ? "text-white"
+                    : "text-white/70",
               )}
             >
               {item.label}
@@ -310,8 +392,16 @@ function DesktopNav({
  * Two rules that cross into an X. Drawn rather than swapped between two icons
  * so the shape moves continuously and the control reads as one object.
  */
-function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
-  const bar = "absolute h-[1.5px] rounded-full bg-white";
+function MenuToggle({
+  open,
+  onClick,
+  onLight = false,
+}: {
+  open: boolean;
+  onClick: () => void;
+  onLight?: boolean;
+}) {
+  const bar = cn("absolute h-[1.5px] rounded-full", onLight ? "bg-slate-heading" : "bg-white");
   return (
     <button
       type="button"
@@ -319,7 +409,12 @@ function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className="relative grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition-colors hover:border-white/35 lg:hidden"
+      className={cn(
+        "relative grid size-11 place-items-center rounded-full border backdrop-blur transition-colors lg:hidden",
+        onLight
+          ? "border-mist-200 bg-white hover:border-brand-violet"
+          : "border-white/15 bg-white/5 hover:border-white/35",
+      )}
     >
       <motion.span
         className={bar}
@@ -361,6 +456,7 @@ function MobileMenu({
   setOpenGroup: (v: string | null) => void;
   onClose: () => void;
 }) {
+  const isCurrent = useIsCurrent();
   const reduceMotion = useReducedMotion();
   const reveal = reduceMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
@@ -432,7 +528,7 @@ function MobileMenu({
                           <span
                             className={cn(
                               "grid size-10 shrink-0 place-items-center rounded-2xl border transition-colors",
-                              item.label === "Home"
+                              isCurrent(item.href)
                                 ? "border-transparent bg-brand-gradient text-white"
                                 : "border-white/10 bg-white/[0.04] text-brand-magenta group-hover:border-white/25",
                             )}
