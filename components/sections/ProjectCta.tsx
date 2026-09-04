@@ -48,7 +48,10 @@ export function ProjectCta({
 }) {
 
   return (
-    <section className="pb-16 pt-8 sm:pb-24">
+    /* The band is light and the card inside it is not — the same arrangement
+       UrgentBanner uses to close every other page, so the service pages now
+       end the way the rest of the site does rather than on more ink. */
+    <section className="bg-mist-50 pb-16 pt-14 sm:pb-24 sm:pt-16">
       <Container>
         <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-br from-[#1a1348] via-[#140f38] to-[#0d0a24] px-6 py-10 sm:px-12 sm:py-14">
           <div

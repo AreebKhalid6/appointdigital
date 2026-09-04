@@ -25,9 +25,15 @@ type Offer = {
 };
 
 /**
- * Six narrow cards on one row at desktop. Unlike the services grid these carry
- * no checklist or link — just the mark, the title and a line of copy — so they
- * stay legible at a sixth of the width.
+ * What a service covers.
+ *
+ * Six cards used to run on one row at desktop, which gave each of them about
+ * 180px: every title broke mid-phrase and the copy underneath ran to five very
+ * short lines. Three across now, so a card is wide enough for its own title.
+ *
+ * The index in the corner is the same device the service cards use, which is
+ * what ties the two together — these are the parts of the service whose card
+ * the visitor just clicked.
  *
  * Shared by the website-design, ecommerce, branding and mobile-app pages,
  * which run the same grid under different headings.
@@ -83,21 +89,14 @@ export function WhatWeOffer({
           )}
         </div>
 
-        {/* The widest column count divides the list exactly, so the last row
-            is never left with a gap beside it. */}
-        <div
-          className={cn(
-            "mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3",
-            offer.cards.length % 6 === 0 ? "xl:grid-cols-6" : "lg:grid-cols-5",
-          )}
-        >
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {offer.cards.map((c, i) => {
             const a = accents[c.accent];
             return (
               <Reveal key={c.title} delay={i * 0.05}>
                 <article
                   className={cn(
-                    "group relative h-full overflow-hidden rounded-[20px] border p-6 text-left transition-all duration-300 hover:-translate-y-1.5",
+                    "group relative h-full overflow-hidden rounded-2xl border p-6 text-left sm:p-7 transition-all duration-300 hover:-translate-y-1.5",
                     light
                       ? "border-mist-200 bg-white shadow-[0_1px_2px_rgba(16,16,48,0.04)] hover:border-brand-violet/30 hover:shadow-[0_20px_50px_-28px_rgba(16,16,48,0.3)]"
                       : "border-white/[0.08] bg-[#08081a] hover:border-white/20",
@@ -113,9 +112,10 @@ export function WhatWeOffer({
                     />
                   )}
 
+                  <div className="relative flex items-start justify-between gap-4">
                   <span
                     className={cn(
-                      "relative grid size-12 place-items-center rounded-xl",
+                      "grid size-12 place-items-center rounded-2xl",
                       light
                         ? "border border-mist-200 bg-mist-50"
                         : outline
@@ -134,9 +134,19 @@ export function WhatWeOffer({
                     )}
                   </span>
 
+                  <span
+                    className={cn(
+                      "text-[12px] font-semibold tabular-nums",
+                      light ? "text-slate-body/45" : "text-white/35",
+                    )}
+                  >
+                    ({String(i + 1).padStart(2, "0")})
+                  </span>
+                  </div>
+
                   <h3
                     className={cn(
-                      "relative mt-5 text-[16px] font-bold leading-snug",
+                      "relative mt-6 text-[17px] font-bold leading-snug",
                       light ? "text-slate-heading" : "text-white",
                     )}
                   >
@@ -144,7 +154,7 @@ export function WhatWeOffer({
                   </h3>
                   <p
                     className={cn(
-                      "relative mt-3 text-[13px] leading-relaxed",
+                      "relative mt-2.5 text-[13px] leading-relaxed",
                       light ? "text-slate-body" : "text-white/50",
                     )}
                   >
