@@ -24,7 +24,9 @@ const BESPOKE = [
   "branding",
   "mobile-apps",
   "software",
-  "marketing",
+  "seo",
+  "ppc",
+  "smm",
 ];
 
 /** Prerenders nothing while every slug is bespoke; anything else 404s. */

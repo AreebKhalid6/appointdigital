@@ -9,16 +9,16 @@ import { WebsiteReviews } from "@/components/sections/WebsiteReviews";
 import { Faqs } from "@/components/sections/Faqs";
 import { MarketingArt } from "@/components/sections/heroArt";
 import { StatsCta } from "@/components/sections/StatsCta";
-import { marketingPage } from "@/lib/pages";
+import { ppcPage } from "@/lib/pages";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing",
+  title: "PPC Management",
   description:
-    "Data-driven digital marketing that increases brand visibility, attracts the right audience, and grows your business online.",
+    "Pay-per-click campaigns built to find people already searching for what you sell, and managed against one number — what a customer costs you.",
 };
 
 /**
- * Laid out to image/digital marketing.png. Every service page runs the same nine bands in the
+ * Every service page runs the same nine bands in the
  * same order, so a visitor moving between them is never hunting for a section
  * that was there a moment ago.
  *
@@ -32,7 +32,7 @@ export default function Page() {
       <div
         aria-hidden
         className="pointer-events-none absolute right-0 top-0 h-[700px] w-[860px] translate-x-1/4 rounded-full opacity-45 blur-[140px]"
-        style={{ background: "radial-gradient(circle, rgba(139,92,246,0.55), rgba(34,211,238,0.2) 45%, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, rgba(59,130,246,0.55), rgba(34,211,238,0.2) 45%, transparent 70%)" }}
       />
       <div
         aria-hidden
@@ -46,35 +46,35 @@ export default function Page() {
 
       <div className="relative">
         <ServiceHero
-          crumb="Digital Marketing"
+          crumb="PPC Management"
           title={[
-            { plain: "Digital Marketing" },
-            { plain: "That Drives", accent: "Real Results" },
+            { plain: "Pay-Per-Click" },
+            { plain: "Advertising That", accent: "Pays Its Way" },
           ]}
-          body={marketingPage.hero.body}
+          body={ppcPage.hero.body}
           bodyWidth="27rem"
-          highlights={marketingPage.hero.highlights}
+          highlights={ppcPage.hero.highlights}
           art={MarketingArt}
         />
-        <WhatWeOffer offer={marketingPage.offer} variant="outline" light />
+        <WhatWeOffer offer={ppcPage.offer} variant="outline" light />
         <HowWeWork
           variant="outline"
-          heading={marketingPage.process.heading}
-          steps={marketingPage.process.steps}
+          heading={ppcPage.process.heading}
+          steps={ppcPage.process.steps}
           light
         />
-        <WhyChoose content={marketingPage.whyChoose} />
-        <TechStack tech={marketingPage.tech} light />
-        <ServicePackages packages={marketingPage.packages} light />
-        <WebsiteReviews reviews={marketingPage.reviews} />
+        <WhyChoose content={ppcPage.whyChoose} />
+        <TechStack tech={ppcPage.tech} light />
+        <ServicePackages packages={ppcPage.packages} light />
+        <WebsiteReviews reviews={ppcPage.reviews} />
         <Faqs
-          items={marketingPage.faqs.items}
-          title={marketingPage.faqs.title}
-          accent={marketingPage.faqs.accent}
-          body={marketingPage.faqs.body}
-          viewAll={marketingPage.faqs.viewAll}
+          items={ppcPage.faqs.items}
+          title={ppcPage.faqs.title}
+          accent={ppcPage.faqs.accent}
+          body={ppcPage.faqs.body}
+          viewAll={ppcPage.faqs.viewAll}
         />
-        <StatsCta cta={marketingPage.results} />
+        <StatsCta cta={ppcPage.results} />
       </div>
     </div>
   );

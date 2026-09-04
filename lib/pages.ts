@@ -737,9 +737,9 @@ export const servicePages: ServicePage[] = [
     ],
   },
   {
-    slug: "marketing",
-    name: "Digital Marketing",
-    eyebrow: "DIGITAL MARKETING",
+    slug: "seo",
+    name: "Search Engine Optimisation",
+    eyebrow: "SEO",
     title: "Traffic that converts,",
     titleGradient: "not traffic that flatters.",
     body: "SEO, paid campaigns and content aimed at enquiries and revenue rather than a vanity chart.",
@@ -862,12 +862,28 @@ export const servicesShowcase = {
       points: ["SaaS Platforms", "CRM Systems", "Automation", "Business Solutions"],
     },
     {
-      slug: "marketing",
+      slug: "seo",
       icon: "Megaphone",
       accent: "magenta",
-      name: "Digital Marketing Growth",
+      name: "Search Engine Optimisation",
       body: "Data-driven marketing strategies that grow your brand online.",
       points: ["SEO Optimization", "PPC Advertising", "Social Media Marketing", "Lead Generation"],
+    },
+    {
+      slug: "ppc",
+      icon: "MousePointerClick",
+      accent: "blue",
+      name: "PPC Management",
+      body: "Paid campaigns judged on one number — what a customer costs you.",
+      points: ["Google Ads", "Shopping & Feeds", "Paid Social", "Landing Pages"],
+    },
+    {
+      slug: "smm",
+      icon: "Share2",
+      accent: "magenta",
+      name: "Social Media Marketing",
+      body: "Content, community and paid social run as one team.",
+      points: ["Content Creation", "Community Management", "Paid Social", "Influencers"],
     },
   ],
 
@@ -2240,7 +2256,7 @@ export const softwarePage = {
 // public/images/marketing-hero.png.
 // ---------------------------------------------------------------------------
 
-export const marketingPage = {
+export const seoPage = {
   hero: {
     eyebrow: "OUR SERVICE",
     titleLine1: "Digital Marketing",
@@ -2499,6 +2515,433 @@ export const marketingPage = {
       { logo: "hubspot", label: "HubSpot", tint: "#ff7a59" },
       { logo: "mailchimp", label: "Mailchimp", tint: "#ffe01b" },
       { logo: "figma", label: "Figma", tint: "#a259ff" },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// PPC management
+//
+// Content follows the LYFE Marketing PPC page the client supplied as the
+// reference, rewritten in our own voice. Prices were given as 299 / 499 / 999 /
+// 1499; they are set in sterling here because the rest of the site is.
+// ---------------------------------------------------------------------------
+
+export const ppcPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Pay-Per-Click",
+    titleLead: "Advertising That",
+    titleGradient: "Pays Its Way",
+    body: "Campaigns built to find people already searching for what you sell, and judged on one number — what a customer costs you.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: [
+      { icon: "Target", label: "High-Intent Targeting" },
+      { icon: "MousePointerClick", label: "Search, Shopping & Display" },
+      { icon: "CircleDollarSign", label: "Managed To Cost Per Lead" },
+      { icon: "BarChart3", label: "Transparent Reporting" },
+    ],
+  },
+
+  offer: {
+    title: "What Our",
+    accent: "PPC Management",
+    trail: "Covers",
+    body: "Everything between an idea and a campaign that pays for itself.",
+    cards: [
+      { icon: "Search", accent: "violet", title: "Google Search Ads", body: "The searches your buyers actually run, bid on and written for." },
+      { icon: "ShoppingBag", accent: "blue", title: "Google Shopping", body: "Product feeds built and maintained so your catalogue sells itself." },
+      { icon: "MousePointerClick", accent: "emerald", title: "Remarketing", body: "Bringing back the visitors who left without buying, at a lower cost." },
+      { icon: "Share2", accent: "orange", title: "Paid Social", body: "Meta, TikTok and LinkedIn campaigns aimed at the audience worth paying for." },
+      { icon: "LayoutTemplate", accent: "purple", title: "Landing Pages", body: "Pages built for the ad that sent the visitor, not your homepage." },
+      { icon: "Gauge", accent: "violet", title: "Conversion Tracking", body: "Wired up properly, so every reported lead is one you can find in your inbox." },
+    ],
+  },
+
+  process: {
+    heading: { title: "Our", accent: "PPC", trail: "Process" },
+    steps: [
+      { n: "01", icon: "Search", accent: "violet", title: "Account Audit", body: "We open the account you have and show you exactly where the money is going." },
+      { n: "02", icon: "Target", accent: "blue", title: "Keyword Research", body: "The searches with intent behind them, separated from the ones that only spend." },
+      { n: "03", icon: "PenTool", accent: "emerald", title: "Ad & Page Build", body: "Ads written and landing pages built to match what the searcher asked for." },
+      { n: "04", icon: "Rocket", accent: "orange", title: "Launch & Bid", body: "Campaigns go live with bids managed against your cost-per-lead target." },
+      { n: "05", icon: "BarChart3", accent: "purple", title: "Optimise & Report", body: "Weekly tuning, one monthly report in plain English." },
+    ],
+  },
+
+  results: {
+    title: "Spend Less.",
+    accent: "Sell More.",
+    body: "We manage budgets from a few hundred a month to six figures a year, on the same measure — cost per acquisition.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+    stats: [
+      { icon: "Users", value: "250+", label: "Campaigns Managed" },
+      { icon: "TrendingUp", value: "3.4x", label: "Average Return On Ad Spend" },
+      { icon: "CircleDollarSign", value: "42%", label: "Average Cost Per Lead Cut" },
+      { icon: "Award", value: "10+", label: "Industries Served" },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "Most agencies report on clicks. Clicks are easy to buy — we report on what each customer cost you.",
+    points: [
+      "Your ad accounts opened in your name and owned by you",
+      "Management fee quoted separately from ad spend, never bundled",
+      "A cost-per-lead target agreed before anything goes live",
+      "We will tell you when a channel is not worth your money",
+      "Landing pages included, because the ad is only half the job",
+      "No long tie-ins — we keep the work by earning it",
+    ],
+    stats: [
+      { icon: "Award", value: "250+", label: "Campaigns Managed" },
+      { icon: "Smile", value: "96%", label: "Client Retention" },
+      { icon: "CalendarDays", value: "5+", label: "Years of Experience" },
+      { icon: "CircleDollarSign", value: "3.4x", label: "Average ROAS" },
+    ],
+  },
+
+  packages: {
+    title: "Choose the plan that fits",
+    accent: "your spend",
+    body: "Monthly management, quoted separately from your ad budget. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/pricing" },
+    plans: [
+      {
+        icon: "Rocket",
+        tint: "blue",
+        name: "Starter",
+        tagline: "One channel, done properly",
+        price: "£299",
+        was: "£1495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "1 advertising channel",
+          "Ad spend up to £1,500 per month",
+          "Account audit and rebuild",
+          "Keyword research and negative lists",
+          "Up to 3 ad groups",
+          "Conversion tracking setup",
+          "Monthly performance report",
+          "Dedicated account manager",
+          "No long-term contract",
+        ],
+      },
+      {
+        icon: "Target",
+        tint: "violet",
+        name: "Growth",
+        tagline: "Search and shopping together",
+        price: "£499",
+        was: "£2495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Everything in Starter",
+          "2 advertising channels",
+          "Ad spend up to £5,000 per month",
+          "Google Shopping feed setup",
+          "Remarketing campaigns",
+          "1 landing page built and tested",
+          "Bi-weekly bid optimisation",
+          "Call and form tracking",
+          "Monthly strategy call",
+        ],
+      },
+      {
+        icon: "TrendingUp",
+        tint: "emerald",
+        name: "Scale",
+        tagline: "The whole funnel, managed",
+        price: "£999",
+        was: "£4995",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Everything in Growth",
+          "4 advertising channels",
+          "Ad spend up to £20,000 per month",
+          "Paid social: Meta, TikTok, LinkedIn",
+          "3 landing pages with A/B testing",
+          "Weekly bid and budget optimisation",
+          "Competitor ad monitoring",
+          "Fortnightly strategy call",
+          "Priority support",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "orange",
+        name: "Enterprise",
+        tagline: "Unlimited scope, senior team",
+        price: "£1499",
+        was: "£7495",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Everything in Scale",
+          "Unlimited advertising channels",
+          "Unlimited ad spend",
+          "Unlimited landing pages",
+          "Dedicated senior strategist",
+          "Custom attribution modelling",
+          "Feed management and automation",
+          "Weekly strategy call",
+          "Quarterly business review",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before the first campaign goes live.",
+    viewAll: { label: "View all FAQs", href: "/faqs" },
+    items: [
+      { q: "Is the ad spend included in the price?", a: "No, and we would be wary of any agency that bundles the two. The price is our management fee; your ad budget is paid to Google or Meta directly, from your own account. You always see exactly what the platform charged and what we charged." },
+      { q: "What is the minimum ad spend worth starting on?", a: "Below roughly £500 a month a paid search account rarely gathers enough data to optimise against. We will say so rather than take the fee and report noise back to you." },
+      { q: "Who owns the ad account?", a: "You do. We open it in your name, with your billing, and give ourselves access. If you ever leave, the account, its history and its learning stay with you." },
+      { q: "How quickly will I see results?", a: "Search campaigns usually produce leads in the first fortnight. Getting the cost per lead down to target takes six to twelve weeks, because that is how long it takes to gather enough conversions to bid against." },
+      { q: "Do you build the landing pages too?", a: "From Growth upwards, yes. Sending paid traffic to a homepage is the single most common reason a campaign underperforms — the page has to answer the search the ad promised." },
+      { q: "Can I pause or cancel?", a: "Any time, with a month's notice. There is no minimum term on any plan." },
+    ],
+  },
+
+  reviews: {
+    title: "What Our",
+    accent: "Clients",
+    trail: "Say",
+    stars: true,
+    items: [
+      { quote: "They rebuilt an account another agency had let run for two years. Same budget, roughly half the cost per lead within two months.", name: "Daniel Reeve", role: "Director, Reeve Plumbing" },
+      { quote: "The first agency that told us to switch a channel off. It cost them fee and it saved us money — that is why we are still with them.", name: "Priya Shah", role: "Founder, Shah Interiors" },
+      { quote: "Shopping feed was a mess and we knew it. They fixed it, and Q4 was our best quarter on record by a distance.", name: "Marcus Webb", role: "Ecommerce Manager, Northline" },
+    ],
+  },
+
+  tech: {
+    title: "Platforms",
+    accent: "We Advertise On",
+    body: "The ad platforms and tooling we build, track and report campaigns in.",
+    items: [
+      { logo: "googleads", label: "Google Ads", tint: "#4285f4" },
+      { logo: "meta", label: "Meta Ads", tint: "#0081fb" },
+      { logo: "youtube", label: "YouTube Ads", tint: "#ff0000" },
+      { logo: "analytics", label: "Google Analytics", tint: "#f9ab00" },
+      { logo: "semrush", label: "Semrush", tint: "#ff642d" },
+      { logo: "hubspot", label: "HubSpot", tint: "#ff7a59" },
+      { logo: "shopify", label: "Shopify", tint: "#95bf47" },
+    ],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Social media marketing
+//
+// Content follows the Social Space Bar site the client supplied as the
+// reference — the seven-platform split, the five-stage path and the three
+// growth packages. Prices were given as 199 / 499 / 999, set in sterling here
+// because the rest of the site is.
+// ---------------------------------------------------------------------------
+
+export const smmPage = {
+  hero: {
+    eyebrow: "OUR SERVICE",
+    titleLine1: "Social Presence,",
+    titleLead: "Powerful",
+    titleGradient: "Impact",
+    body: "Content, community and paid social run as one — so the audience you build is one that actually buys.",
+    primaryCta: { label: "Get Free Consultation", href: "/contact" },
+    highlights: [
+      { icon: "Share2", label: "Seven Platforms Covered" },
+      { icon: "Images", label: "Content Made In-House" },
+      { icon: "MessagesSquare", label: "Community Managed Daily" },
+      { icon: "TrendingUp", label: "Growth You Can Measure" },
+    ],
+  },
+
+  offer: {
+    title: "Targeted",
+    accent: "Social Media",
+    trail: "Services",
+    body: "Every platform worth your time, and an honest answer on the ones that are not.",
+    cards: [
+      { icon: "Facebook", accent: "blue", title: "Facebook Marketing", body: "Pages, groups and campaigns aimed at the audience that still buys there." },
+      { icon: "Instagram", accent: "magenta", title: "Instagram Marketing", body: "Grid, stories and reels planned as one feed rather than as separate posts." },
+      { icon: "Clapperboard", accent: "violet", title: "TikTok Marketing", body: "Short-form built for the platform, not resized from something else." },
+      { icon: "Linkedin", accent: "blue", title: "LinkedIn Marketing", body: "Company and founder presence for the B2B buyers who research there first." },
+      { icon: "Youtube", accent: "orange", title: "YouTube Marketing", body: "Channel setup, thumbnails and shorts that carry the long-form." },
+      { icon: "Images", accent: "emerald", title: "Pinterest Marketing", body: "Pin strategy for the categories where Pinterest still drives real traffic." },
+    ],
+  },
+
+  process: {
+    heading: { title: "Your Path To", accent: "Market Dominance" },
+    steps: [
+      { n: "01", icon: "Headset", accent: "violet", title: "Discovery Call", body: "Your goals, your margins, and which platforms are actually worth the effort." },
+      { n: "02", icon: "Target", accent: "blue", title: "Strategy Development", body: "A content plan and posting rhythm built around what your audience responds to." },
+      { n: "03", icon: "Rocket", accent: "emerald", title: "Campaign Launch", body: "Profiles set up or cleaned up, first month of content shot and scheduled." },
+      { n: "04", icon: "Gauge", accent: "orange", title: "Monitoring & Optimisation", body: "Daily community management, weekly read on what is working." },
+      { n: "05", icon: "TrendingUp", accent: "purple", title: "Growth & Scaling", body: "The formats that land get more budget; the ones that do not get dropped." },
+    ],
+  },
+
+  results: {
+    title: "Real Audience.",
+    accent: "Real Revenue.",
+    body: "Followers are easy to buy. We report on reach, engagement and the enquiries that came from it.",
+    button: { label: "Get Free Consultation", href: "/contact" },
+    stats: [
+      { icon: "Users", value: "250+", label: "Accounts Managed" },
+      { icon: "TrendingUp", value: "4.2x", label: "Average Reach Growth" },
+      { icon: "MessagesSquare", value: "24hr", label: "Comment Response Time" },
+      { icon: "Award", value: "10+", label: "Industries Served" },
+    ],
+  },
+
+  whyChoose: {
+    title: "Why Choose",
+    accent: "Appoint Digital?",
+    body: "We would rather run two platforms properly than seven badly — and we will tell you which two.",
+    points: [
+      "Content shot and written in-house, not pulled from a stock library",
+      "Comments and DMs answered daily, not left to pile up",
+      "A posting plan you approve a month ahead, no surprises",
+      "Paid and organic run by the same team, so they pull together",
+      "Reporting on reach and enquiries, not follower counts",
+      "No long tie-ins — we keep the work by earning it",
+    ],
+    stats: [
+      { icon: "Award", value: "250+", label: "Accounts Managed" },
+      { icon: "Smile", value: "96%", label: "Client Retention" },
+      { icon: "CalendarDays", value: "5+", label: "Years of Experience" },
+      { icon: "TrendingUp", value: "4.2x", label: "Average Reach Growth" },
+    ],
+  },
+
+  packages: {
+    title: "Social media",
+    accent: "growth packages",
+    body: "Monthly retainers with a fixed content count. Click a card to open the brief with price and short details filled in.",
+    ...packageTerms,
+    detailsCta: { label: "View details", href: "/pricing" },
+    plans: [
+      {
+        icon: "Sparkles",
+        tint: "blue",
+        name: "Starter",
+        tagline: "Show up, consistently",
+        price: "£199",
+        was: "£995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "2 platforms managed",
+          "12 posts per month",
+          "Profile setup and optimisation",
+          "Monthly content calendar",
+          "Basic community management",
+          "Hashtag and caption research",
+          "Monthly performance report",
+          "Dedicated account manager",
+          "No long-term contract",
+        ],
+      },
+      {
+        icon: "TrendingUp",
+        tint: "violet",
+        name: "Growth",
+        tagline: "Content plus paid reach",
+        price: "£499",
+        was: "£2495",
+        discount: "80% off!",
+        badge: "Most chosen",
+        popular: true,
+        features: [
+          "Everything in Starter",
+          "4 platforms managed",
+          "24 posts per month",
+          "8 reels or short-form videos",
+          "Daily community management",
+          "Paid social management up to £2,000 spend",
+          "Story and engagement strategy",
+          "Competitor monitoring",
+          "Monthly strategy call",
+        ],
+      },
+      {
+        icon: "Crown",
+        tint: "orange",
+        name: "Dominate",
+        tagline: "Every platform, every day",
+        price: "£999",
+        was: "£4995",
+        discount: "80% off!",
+        badge: null,
+        popular: false,
+        features: [
+          "Everything in Growth",
+          "7 platforms managed",
+          "40 posts per month",
+          "16 reels or short-form videos",
+          "In-house photo and video shoot each month",
+          "Paid social management, unlimited spend",
+          "Influencer outreach and coordination",
+          "Dedicated senior strategist",
+          "Fortnightly strategy call",
+        ],
+      },
+    ],
+  },
+
+  faqs: {
+    title: "Frequently asked",
+    accent: "questions",
+    body: "The things clients ask before the first post goes out.",
+    viewAll: { label: "View all FAQs", href: "/faqs" },
+    items: [
+      { q: "Do you create the content or do we?", a: "We do — written, designed and, from Dominate, shot. You approve a month's calendar before anything publishes, so nothing goes out that you have not seen." },
+      { q: "Which platforms should we actually be on?", a: "Usually two or three, not seven. We will tell you on the discovery call which ones your buyers use and which are a waste of your budget, even where that means selling you a smaller package." },
+      { q: "Is ad spend included?", a: "No. The price is our management fee; paid budget is billed by the platform to your own account, so you always see exactly what was spent." },
+      { q: "Who answers comments and messages?", a: "We do, daily, within your tone of voice guidelines. Anything that needs a real answer from you gets flagged rather than guessed at." },
+      { q: "How long before we see growth?", a: "Engagement usually moves within a month. Meaningful follower and enquiry growth takes three to six, and we will say upfront if your targets are unrealistic for the budget." },
+      { q: "Do we own the content?", a: "Yes, outright, including the source files. If you ever leave, everything we made goes with you." },
+    ],
+  },
+
+  reviews: {
+    title: "What Our",
+    accent: "Clients",
+    trail: "Say",
+    stars: true,
+    items: [
+      { quote: "They told us to drop two platforms on the first call. Fewer posts, better ones, and our enquiries went up.", name: "Hannah Croft", role: "Owner, The Larder" },
+      { quote: "The reels they shoot for us look nothing like the stock stuff we used to post. Our reach roughly tripled in a quarter.", name: "Idris Bello", role: "Founder, Bello Fitness" },
+      { quote: "Comments answered same day, every day. That alone changed how people talk about us online.", name: "Erin Doyle", role: "Marketing Lead, Coastline Hotels" },
+    ],
+  },
+
+  tech: {
+    title: "Platforms",
+    accent: "We Manage",
+    body: "Where we publish, advertise and measure — and the tools we do it with.",
+    items: [
+      { logo: "meta", label: "Facebook & Instagram", tint: "#0081fb" },
+      { logo: "youtube", label: "YouTube", tint: "#ff0000" },
+      { logo: "googleads", label: "Google Ads", tint: "#4285f4" },
+      { logo: "analytics", label: "Google Analytics", tint: "#f9ab00" },
+      { logo: "canva", label: "Canva", tint: "#00c4cc" },
+      { logo: "figma", label: "Figma", tint: "#a259ff" },
+      { logo: "hubspot", label: "HubSpot", tint: "#ff7a59" },
     ],
   },
 };

@@ -74,7 +74,12 @@ export function ServicePackages({
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-start">
+        <div
+          className={cn(
+            "mt-14 grid gap-6 lg:items-start",
+            packages.plans.length === 4 ? "lg:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3",
+          )}
+        >
           {packages.plans.map((p, i) => (
             <Reveal key={p.name} delay={Math.min(i, 5) * 0.08} className="h-full">
               <PlanCard
