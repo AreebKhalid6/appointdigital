@@ -45,46 +45,52 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/*
-        The bar sits above the overlay rather than under it, so the toggle stays
-        put and morphs in place instead of the panel needing a close button of
-        its own. backdrop-filter lives here and not on <header>, because there
+        A floating island rather than a full-width bar. It narrows and lifts its
+        glass as you scroll, so the chrome recedes once you are reading — and at
+        the top of a page it sits clear of the hero instead of drawing a line
+        across it.
+
+        The 8px inset plus a 64px bar comes to exactly the 72px every hero pads
+        for, so nothing had to move underneath.
+
+        backdrop-filter lives on this element and not on <header>, because there
         it would make the header the containing block for the overlay's fixed
-        positioning and trap the whole menu inside these 72px.
+        positioning and trap the whole mobile menu inside these 72px.
       */}
-      <div
-        className={cn(
-          "relative z-20 transition-all duration-300",
-          scrolled || mobileOpen
-            ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-xl"
-            : "bg-transparent",
-        )}
-      >
-        <Container>
-          <div className="flex h-[72px] items-center justify-between gap-4">
-            <Logo />
+      <div className="relative z-20 px-3 pt-2 sm:px-5">
+        <div
+          className={cn(
+            "mx-auto flex h-[64px] items-center justify-between gap-4 rounded-full border px-3 transition-all duration-500 sm:px-4",
+            mobileOpen
+              ? "max-w-[1400px] border-white/10 bg-ink-950/90 backdrop-blur-xl"
+              : scrolled
+                ? "max-w-[1080px] border-white/10 bg-ink-950/80 shadow-[0_16px_50px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+                : "max-w-[1400px] border-transparent bg-transparent",
+          )}
+        >
+          <Logo />
 
-            <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
+          <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
-            <div className="flex items-center gap-3">
-              {/*
-                Below lg the menu carries its own "Start Your Project" CTA, so a
-                second quote button in the bar is the same ask twice. The
-                wrapper owns the breakpoint because Button hard-codes
-                `inline-flex`, and a `hidden` handed to it through className
-                loses to that in the cascade instead of overriding it.
-              */}
-              <div className="hidden lg:block">
-                <Button href="/contact" size="sm" arrow>
-                  Get a free quote
-                </Button>
-              </div>
-              <MenuToggle
-                open={mobileOpen}
-                onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
-              />
+          <div className="flex items-center gap-3">
+            {/*
+              Below lg the menu carries its own "Start Your Project" CTA, so a
+              second quote button in the bar is the same ask twice. The wrapper
+              owns the breakpoint because Button hard-codes `inline-flex`, and a
+              `hidden` handed to it through className loses to that in the
+              cascade instead of overriding it.
+            */}
+            <div className="hidden lg:block">
+              <Button href="/contact" size="sm" arrow>
+                Get a free quote
+              </Button>
             </div>
+            <MenuToggle
+              open={mobileOpen}
+              onClick={() => (mobileOpen ? closeMenu() : setMobileOpen(true))}
+            />
           </div>
-        </Container>
+        </div>
       </div>
 
       <MobileMenu
