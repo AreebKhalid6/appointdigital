@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gradient" | "dark" | "outline" | "outline-dark" | "ghost";
+type Variant = "gradient" | "dark" | "soft" | "outline" | "outline-dark" | "ghost";
 
 // `cn` concatenates rather than merging, so a display utility passed through
 // `className` sits alongside this `inline-flex` and the cascade — not argument
@@ -21,6 +21,10 @@ const variants: Record<Variant, string> = {
   gradient:
     "bg-brand-gradient text-white shadow-[0_8px_24px_-8px_rgba(124,58,237,0.7)] hover:shadow-[0_12px_32px_-8px_rgba(124,58,237,0.9)] hover:-translate-y-0.5",
   dark: "bg-ink-900 text-white hover:bg-ink-800 hover:-translate-y-0.5",
+  // A filled but quiet button, for the plan cards that are not the featured
+  // one: it still reads as the card's primary action without six of them
+  // competing with the one plan we actually want chosen.
+  soft: "bg-violet-50 text-brand-violet hover:bg-violet-100",
   outline:
     "border border-mist-300 bg-white text-slate-heading hover:border-brand-violet hover:text-brand-violet",
   "outline-dark":
