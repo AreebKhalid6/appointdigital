@@ -19,6 +19,7 @@ export function HowWeWork({
   heading = servicesShowcase.howWeWork,
   steps = servicesShowcase.steps,
   variant = "solid",
+  light = false,
 }: {
   heading?: { title: string; accent: string; body?: string; trail?: string };
   steps?: readonly Step[];
@@ -28,19 +29,31 @@ export function HowWeWork({
    * the ecommerce design draws the same strip.
    */
   variant?: "solid" | "outline";
+  /** Puts the band on the light ground — see WhatWeOffer for why. */
+  light?: boolean;
 }) {
   const outline = variant === "outline";
   return (
-    <section className="relative py-16 sm:py-20">
+    <section className={cn("relative py-16 sm:py-20", light && "bg-mist-50")}>
       <Container className="relative">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
+          <h2
+            className={cn(
+              "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
+              light && "text-slate-heading",
+            )}
+          >
             {heading.title}
-            {heading.accent && <span className="text-[#a855f7]"> {heading.accent}</span>}
+            {heading.accent && <span className={light ? "text-brand-violet" : "text-[#a855f7]"}> {heading.accent}</span>}
             {heading.trail ? ` ${heading.trail}` : ""}
           </h2>
           {heading.body && (
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
+            <p
+              className={cn(
+                "mx-auto mt-4 max-w-md text-[15px] leading-relaxed",
+                light ? "text-slate-body" : "text-white/55",
+              )}
+            >
               {heading.body}
             </p>
           )}

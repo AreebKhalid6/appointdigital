@@ -61,9 +61,10 @@ export default function Page() {
           variant="outline"
           heading={marketingPage.process.heading}
           steps={marketingPage.process.steps}
+          light
         />
         <WhyChoose content={marketingPage.whyChoose} />
-        <TechStack tech={marketingPage.tech} />
+        <TechStack tech={marketingPage.tech} light />
         <ServicePackages packages={marketingPage.packages} light />
         <WebsiteReviews reviews={marketingPage.reviews} />
         <Faqs

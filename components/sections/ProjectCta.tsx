@@ -1,4 +1,4 @@
-import { Container } from "@/components/ui/Container";
+import { CtaShell } from "@/components/ui/CtaShell";
 import { Button } from "@/components/ui/Button";
 import { ArtStage } from "@/components/ui/ArtStage";
 import { servicesShowcase } from "@/lib/pages";
@@ -48,41 +48,28 @@ export function ProjectCta({
 }) {
 
   return (
-    /* The band is light and the card inside it is not — the same arrangement
-       UrgentBanner uses to close every other page, so the service pages now
-       end the way the rest of the site does rather than on more ink. */
-    <section className="bg-mist-50 pb-16 pt-14 sm:pb-24 sm:pt-16">
-      <Container>
-        <div className="relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-gradient-to-br from-[#1a1348] via-[#140f38] to-[#0d0a24] px-6 py-10 sm:px-12 sm:py-14">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute right-[8%] top-0 size-[460px] rounded-full opacity-70 blur-[110px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(168,85,247,0.55), rgba(34,211,238,0.18) 55%, transparent 72%)",
-            }}
-          />
-
-          <div className="relative flex flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-center lg:gap-14">
+    <CtaShell>
+      <div className="flex flex-col items-center gap-10 text-center lg:flex-row lg:items-center lg:justify-center lg:gap-14 lg:text-left">
             <div className="lg:max-w-[46rem]">
               <h2 className="text-[26px] font-extrabold leading-tight text-white sm:text-[34px] lg:text-[38px]">
-                {cta.lead} <span className="text-gradient-magenta">{cta.accent}</span> {cta.trail}
+                {cta.lead} <span className="text-white/70">{cta.accent}</span> {cta.trail}
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/60 lg:mx-0">
+              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/75 lg:mx-0">
                 {cta.body}
               </p>
               <div className="mt-8 flex justify-center lg:justify-start">
-                <Button href={cta.button.href} size="lg" arrow>
+                <Button href={cta.button.href} size="lg" variant="light" arrow>
                   {cta.button.label}
                 </Button>
               </div>
             </div>
 
             {/*
-              The supplied render, which already carries its own orbit. It
-              blends with `screen` and fades radially, because this card's
-              indigo is far lighter than the near-black it was rendered
-              against — see ArtStage.
+              The supplied render, which already carries its own orbit. The
+              PNG is opaque with a near-black ground, so it needs both the
+              `screen` blend and the radial fade to sit on a card at all —
+              without them it is a black rectangle. That is doubly true now
+              the card is the brand gradient rather than ink.
             */}
             <ArtStage
               id={art.id ?? "project-cta"}
@@ -97,9 +84,7 @@ export function ProjectCta({
               sizes="(min-width: 1280px) 30rem, (min-width: 1024px) 26rem, 18rem"
               className="w-60 shrink-0 sm:w-72 lg:w-[26rem] xl:w-[30rem]"
             />
-          </div>
-        </div>
-      </Container>
-    </section>
+      </div>
+    </CtaShell>
   );
 }

@@ -67,9 +67,10 @@ export default function Page() {
           variant="outline"
           heading={ecommercePage.process.heading}
           steps={ecommercePage.process.steps}
+          light
         />
         <WhyChoose content={ecommercePage.whyChoose} art={StoreArt} />
-        <TechStack tech={ecommercePage.tech} />
+        <TechStack tech={ecommercePage.tech} light />
         <ServicePackages packages={ecommercePage.packages} light />
         <WebsiteReviews reviews={ecommercePage.reviews} />
         <Faqs

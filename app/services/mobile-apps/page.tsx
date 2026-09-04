@@ -75,9 +75,10 @@ export default function Page() {
           variant="outline"
           heading={mobileAppsPage.process.heading}
           steps={mobileAppsPage.process.steps}
+          light
         />
         <WhyChoose content={mobileAppsPage.whyChoose} />
-        <TechStack tech={mobileAppsPage.tech} />
+        <TechStack tech={mobileAppsPage.tech} light />
         <ServicePackages packages={mobileAppsPage.packages} light />
         <WebsiteReviews reviews={mobileAppsPage.reviews} />
         <Faqs

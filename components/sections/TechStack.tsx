@@ -1,6 +1,7 @@
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { TechLogo } from "@/components/ui/TechLogos";
+import { cn } from "@/lib/utils";
 import { webDesignPage } from "@/lib/pages";
 
 type Tech = {
@@ -17,18 +18,35 @@ type Tech = {
  * The stack rail. Each pill lights up in its own brand colour on hover.
  * Shared by the website-design and ecommerce pages.
  */
-export function TechStack({ tech = webDesignPage.tech }: { tech?: Tech }) {
+export function TechStack({
+  tech = webDesignPage.tech,
+  light = false,
+}: {
+  tech?: Tech;
+  /** Puts the band on the light ground — see WhatWeOffer for why. */
+  light?: boolean;
+}) {
   return (
-    <section className="relative py-16 sm:py-20">
+    <section className={cn("relative py-16 sm:py-20", light && "bg-mist-50")}>
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
+          <h2
+            className={cn(
+              "text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]",
+              light && "text-slate-heading",
+            )}
+          >
             {tech.title}
-            {tech.accent && <span className="text-[#a855f7]"> {tech.accent}</span>}
+            {tech.accent && <span className={light ? "text-brand-violet" : "text-[#a855f7]"}> {tech.accent}</span>}
             {tech.trail ? ` ${tech.trail}` : ""}
           </h2>
           {tech.body && (
-            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
+            <p
+              className={cn(
+                "mx-auto mt-4 max-w-lg text-[15px] leading-relaxed",
+                light ? "text-slate-body" : "text-white/55",
+              )}
+            >
               {tech.body}
             </p>
           )}

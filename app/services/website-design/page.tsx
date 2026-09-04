@@ -59,9 +59,10 @@ export default function Page() {
           variant="outline"
           heading={webDesignPage.process.heading}
           steps={webDesignPage.process.steps}
+          light
         />
         <WhyChoose content={webDesignPage.whyChoose} art={GlobeCard} />
-        <TechStack tech={webDesignPage.tech} />
+        <TechStack tech={webDesignPage.tech} light />
         <ServicePackages packages={webDesignPage.packages} light />
         <WebsiteReviews reviews={webDesignPage.reviews} />
         <Faqs

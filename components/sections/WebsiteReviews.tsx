@@ -16,8 +16,15 @@ type Reviews = {
 };
 
 /**
- * Client quotes in the dark treatment. Shared by the website-design and
- * digital-marketing pages, which run the same cards under different headings.
+ * Client quotes, in the dark treatment.
+ *
+ * The quote leads now instead of a decorative mark: it is set at reading size
+ * with a watermark behind it, rather than at 13px under a violet glyph that
+ * was the largest thing on the card. Stars sit with the attribution, where a
+ * rating belongs — beside the person giving it.
+ *
+ * Shared by the website-design and digital-marketing pages, which run the same
+ * cards under different headings.
  */
 export function WebsiteReviews({ reviews = webDesignPage.reviews }: { reviews?: Reviews }) {
   return (
@@ -35,35 +42,24 @@ export function WebsiteReviews({ reviews = webDesignPage.reviews }: { reviews?: 
           )}
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {reviews.items.map((t, i) => (
-            <Reveal key={t.name} delay={Math.min(i, 5) * 0.06}>
-              <figure className="group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white/[0.08] bg-[#08081a] p-6 text-left transition-all duration-300 hover:-translate-y-1.5 hover:border-white/20">
-                <span
+            <Reveal key={t.name} delay={Math.min(i, 5) * 0.06} className="h-full">
+              <figure className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-7 text-left backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]">
+                {/* A watermark, not a bullet: it sits behind the words rather
+                    than above them, so the quote is the first thing read. */}
+                <Quote
                   aria-hidden
-                  className="pointer-events-none absolute -left-10 -top-14 size-56 rounded-full opacity-60 blur-[50px] transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background: "radial-gradient(circle, rgba(139,92,246,0.42), transparent 70%)",
-                  }}
+                  className="pointer-events-none absolute -right-3 -top-3 size-24 text-white/[0.05]"
                 />
 
-                <Quote className="relative size-6 shrink-0 fill-[#a78bfa] text-[#a78bfa]" />
-
-                <blockquote className="relative mt-4 flex-1 text-[13px] leading-relaxed text-white/60">
+                <blockquote className="relative flex-1 text-[15px] leading-relaxed text-white/75">
                   {t.quote}
                 </blockquote>
 
-                {reviews.stars && (
-                  <div className="relative mt-4 flex gap-1" aria-label="Rated five out of five">
-                    {Array.from({ length: 5 }).map((_, n) => (
-                      <Star key={n} className="size-3.5 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-                )}
-
-                <figcaption className="relative mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
+                <figcaption className="relative mt-7 flex items-center gap-3 border-t border-white/10 pt-5">
                   <span
-                    className="grid size-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-violet to-brand-blue text-[13px] font-bold text-white"
+                    className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[13px] font-bold text-white/85"
                     aria-hidden
                   >
                     {t.name
@@ -71,10 +67,19 @@ export function WebsiteReviews({ reviews = webDesignPage.reviews }: { reviews?: 
                       .map((n) => n[0])
                       .join("")}
                   </span>
-                  <span>
+
+                  <span className="min-w-0 flex-1">
                     <span className="block text-[14px] font-bold text-white">{t.name}</span>
-                    <span className="block text-[12px] text-white/45">{t.role}</span>
+                    <span className="block truncate text-[12px] text-white/45">{t.role}</span>
                   </span>
+
+                  {reviews.stars && (
+                    <span className="flex shrink-0 gap-0.5" aria-label="Rated five out of five">
+                      {Array.from({ length: 5 }).map((_, n) => (
+                        <Star key={n} className="size-3 fill-amber-400 text-amber-400" />
+                      ))}
+                    </span>
+                  )}
                 </figcaption>
               </figure>
             </Reveal>

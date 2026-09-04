@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { CtaShell } from "@/components/ui/CtaShell";
 import { ctaBanner, quoteForm } from "@/lib/site";
 
 const field =
@@ -23,18 +23,8 @@ export function CtaBanner() {
   }
 
   return (
-    <section className="bg-mist-50 pb-16 sm:pb-24">
-      <Container>
-        <div className="relative rounded-[28px] bg-gradient-to-r from-brand-violet via-brand-purple to-brand-blue px-6 py-10 sm:px-12 sm:py-12">
-          {/* Decorative glow, clipped to the card so it can't bleed past the corners */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]"
-          >
-            <div className="absolute -left-24 -top-24 size-72 rounded-full bg-white/15 blur-3xl" />
-          </div>
-
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1.6fr_0.6fr]">
+    <CtaShell>
+      <div className="grid items-center gap-8 lg:grid-cols-[1.6fr_0.6fr]">
             <div>
               <h2 className="text-[24px] font-extrabold leading-tight text-white sm:text-[32px]">
                 {ctaBanner.title}
@@ -129,9 +119,7 @@ export function CtaBanner() {
                 className="w-44 object-contain drop-shadow-2xl sm:w-52 lg:w-[20rem] xl:w-[21rem]"
               />
             </div>
-          </div>
-        </div>
-      </Container>
-    </section>
+      </div>
+    </CtaShell>
   );
 }

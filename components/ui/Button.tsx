@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Variant = "gradient" | "dark" | "soft" | "outline" | "outline-dark" | "ghost";
+type Variant = "gradient" | "dark" | "soft" | "light" | "outline" | "outline-dark" | "ghost";
 
 // `cn` concatenates rather than merging, so a display utility passed through
 // `className` sits alongside this `inline-flex` and the cascade — not argument
@@ -25,6 +25,9 @@ const variants: Record<Variant, string> = {
   // one: it still reads as the card's primary action without six of them
   // competing with the one plan we actually want chosen.
   soft: "bg-violet-50 text-brand-violet hover:bg-violet-100",
+  // For the closing CTA card, which is the brand gradient itself — a gradient
+  // button on a gradient card has nothing to stand on.
+  light: "bg-white text-brand-violet hover:-translate-y-0.5 hover:bg-white/90",
   outline:
     "border border-mist-300 bg-white text-slate-heading hover:border-brand-violet hover:text-brand-violet",
   "outline-dark":
