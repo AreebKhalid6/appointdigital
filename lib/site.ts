@@ -26,7 +26,22 @@ export const nav = [
   // itself, so the panel only ever asked for a second click to reach the page
   // the label already goes to. Both menus draw a plain link when a nav item
   // has no children, so removing them is all this takes.
-  { label: "Pricing", href: "/pricing", icon: "Package" },
+  {
+    label: "Pricing",
+    href: "/pricing",
+    icon: "Package",
+    children: [
+      { label: "All packages", href: "/pricing", icon: "Package" },
+      { label: "Website Design", href: "/services/website-design/pricing", icon: "MonitorSmartphone" },
+      { label: "eCommerce Development", href: "/services/ecommerce/pricing", icon: "ShoppingBag" },
+      { label: "Logo & Branding", href: "/services/branding/pricing", icon: "PenTool" },
+      { label: "Mobile Apps", href: "/services/mobile-apps/pricing", icon: "Smartphone" },
+      { label: "Custom Software", href: "/services/software/pricing", icon: "Braces" },
+      { label: "SEO", href: "/services/seo/pricing", icon: "Search" },
+      { label: "PPC Management", href: "/services/ppc/pricing", icon: "MousePointerClick" },
+      { label: "Social Media Marketing", href: "/services/smm/pricing", icon: "Share2" },
+    ],
+  },
   { label: "Our Work", href: "/our-work", icon: "FolderOpen" },
   { label: "Reviews", href: "/reviews", icon: "Star" },
   { label: "About Us", href: "/about", icon: "Users" },
@@ -568,8 +583,11 @@ export const footer = {
         { label: "Website Packages", href: "/pricing#promotional-websites" },
         { label: "eCommerce Packages", href: "/pricing#ecommerce-websites" },
         { label: "Add-ons", href: "/pricing#add-ons" },
+        { label: "Website Design pricing", href: "/services/website-design/pricing" },
+        { label: "SEO pricing", href: "/services/seo/pricing" },
+        { label: "PPC pricing", href: "/services/ppc/pricing" },
+        { label: "Social media pricing", href: "/services/smm/pricing" },
         { label: "Book a consultation", href: "/contact#book" },
-        { label: "Request a quote", href: "/contact" },
       ],
     },
     {

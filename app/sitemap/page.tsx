@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
-import { servicePages } from "@/lib/pages";
+import { servicePages, servicePricing } from "@/lib/pages";
 import { postsByDate } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -41,6 +41,10 @@ const groups: { title: string; links: { label: string; href: string }[] }[] = [
     title: "Pricing",
     links: [
       { label: "All packages", href: "/pricing" },
+      ...servicePricing.map((s) => ({
+        label: `${s.name} pricing`,
+        href: `/services/${s.slug}/pricing`,
+      })),
       { label: "Promotional websites", href: "/pricing#promotional-websites" },
       { label: "Ecommerce packages", href: "/pricing#ecommerce-websites" },
       { label: "Add-ons", href: "/pricing#add-ons" },

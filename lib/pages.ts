@@ -2964,3 +2964,98 @@ export const smmPage = {
     ],
   },
 };
+
+// ---------------------------------------------------------------------------
+// Per-service pricing pages
+//
+// Every service sells its own packages, and until now they were only visible
+// part-way down that service's page. This registry gives each one a pricing
+// page of its own at /services/<slug>/pricing, and the Pricing menu lists them.
+//
+// It points at the same `packages` and `faqs` objects the service pages render,
+// so a price can never be right on one page and stale on the other.
+// ---------------------------------------------------------------------------
+
+export type ServicePricing = {
+  slug: string;
+  /** Nav and breadcrumb label. */
+  name: string;
+  /** The question the page answers, as its headline. */
+  question: string;
+  blurb: string;
+  packages: typeof webDesignPage.packages;
+  faqs: typeof webDesignPage.faqs;
+};
+
+export const servicePricing: readonly ServicePricing[] = [
+  {
+    slug: "website-design",
+    name: "Website Design",
+    question: "How much does a website cost?",
+    blurb:
+      "Promotional websites from a single landing page to an unlimited custom build. Fixed scope, fixed price, no surprises at the end.",
+    packages: webDesignPage.packages,
+    faqs: webDesignPage.faqs,
+  },
+  {
+    slug: "ecommerce",
+    name: "eCommerce Development",
+    question: "How much does an online store cost?",
+    blurb:
+      "Catalogue, cart, payments and shipping — built to sell, priced before we start.",
+    packages: ecommercePage.packages,
+    faqs: ecommercePage.faqs,
+  },
+  {
+    slug: "branding",
+    name: "Logo & Branding",
+    question: "How much does branding cost?",
+    blurb: "A mark, an identity system and the assets to apply it — at a price agreed up front.",
+    packages: brandingPage.packages,
+    faqs: brandingPage.faqs,
+  },
+  {
+    slug: "mobile-apps",
+    name: "Mobile Apps",
+    question: "How much does a mobile app cost?",
+    blurb: "iOS and Android, from a first release to a platform, quoted against a fixed scope.",
+    packages: mobileAppsPage.packages,
+    faqs: mobileAppsPage.faqs,
+  },
+  {
+    slug: "software",
+    name: "Custom Software",
+    question: "How much does custom software cost?",
+    blurb: "Tools built around how your business actually works, scoped and priced before a line is written.",
+    packages: softwarePage.packages,
+    faqs: softwarePage.faqs,
+  },
+  {
+    slug: "seo",
+    name: "SEO",
+    question: "How much does SEO cost?",
+    blurb: "Monthly retainers for technical work, content and authority building, with tracked positions.",
+    packages: seoPage.packages,
+    faqs: seoPage.faqs,
+  },
+  {
+    slug: "ppc",
+    name: "PPC Management",
+    question: "How much does PPC management cost?",
+    blurb:
+      "Monthly management, quoted separately from your ad budget — so you always see what we charged and what the platform charged.",
+    packages: ppcPage.packages,
+    faqs: ppcPage.faqs,
+  },
+  {
+    slug: "smm",
+    name: "Social Media Marketing",
+    question: "How much does social media marketing cost?",
+    blurb: "Monthly retainers with a fixed content count, and an honest answer on which platforms are worth it.",
+    packages: smmPage.packages,
+    faqs: smmPage.faqs,
+  },
+];
+
+export const getServicePricing = (slug: string) =>
+  servicePricing.find((s) => s.slug === slug);
