@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -119,6 +119,8 @@ export function Header() {
               : "border-b border-white/10 bg-white/[0.06] backdrop-blur-md",
         )}
       >
+        <UtilityStrip collapsed={scrolled || mobileOpen} />
+
         <Container>
           <div className="flex h-[72px] items-center justify-between gap-4">
             <HeaderLogo dark={!mobileOpen && scrolled} />
@@ -130,8 +132,6 @@ export function Header() {
             />
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <OfficeStatus onLight={!mobileOpen && scrolled} />
-
               {/*
                 Below lg the menu carries its own "Start Your Project" CTA, so a
                 second quote button in the bar is the same ask twice. The
@@ -176,6 +176,85 @@ export function Header() {
 }
 
 /**
+ * The utility strip, above the nav.
+ *
+ * Where the contact details live, so the bar underneath can be just the logo,
+ * the sections and the ask. It collapses to nothing on scroll — an address is
+ * worth having at the top of a page and worth nothing halfway down it.
+ */
+function UtilityStrip({ collapsed }: { collapsed: boolean }) {
+  const open = useOfficeOpen();
+  const hq = contactDetails.offices[0];
+
+  return (
+    <div
+      className={cn(
+        "hidden overflow-hidden border-b border-white/10 transition-all duration-500 lg:block",
+        collapsed ? "max-h-0 opacity-0" : "max-h-14 opacity-100",
+      )}
+    >
+      <Container>
+        <div className="flex h-11 items-center justify-between gap-6 text-[12px] text-white/55">
+          <div className="flex items-center gap-6">
+            <span className="flex items-center gap-2">
+              <MapPin className="size-3.5 shrink-0 text-brand-violet" />
+              {hq.lines[hq.lines.length - 1]}
+            </span>
+
+            <a
+              href={`mailto:${contactDetails.email}`}
+              className="flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <Mail className="size-3.5 shrink-0 text-brand-violet" />
+              {contactDetails.email}
+            </a>
+
+            {/*
+              The number, and whether ringing it reaches a person. A header
+              number that never says whether the line is staffed is one people
+              ring at 11pm and give up on.
+            */}
+            <a
+              href={contactDetails.phoneHref}
+              className="flex items-center gap-2 transition-colors hover:text-white"
+            >
+              <span aria-hidden className="relative grid size-2 place-items-center">
+                {open && (
+                  <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
+                )}
+                <span
+                  className={cn(
+                    "relative size-2 rounded-full",
+                    open === null ? "bg-white/30" : open ? "bg-emerald-400" : "bg-amber-400",
+                  )}
+                />
+              </span>
+              {contactDetails.phone}
+              <span className="text-white/35">
+                {open === null ? "" : open ? "· Open now" : "· Leave a message"}
+              </span>
+            </a>
+          </div>
+
+          {/* The brand pill, as in the reference. */}
+          <div className="bg-brand-gradient flex items-center gap-5 rounded-full px-5 py-1.5 text-[12px] font-semibold text-white">
+            {[
+              { label: "About", href: "/about" },
+              { label: "Support", href: "/help" },
+              { label: "FAQs", href: "/faqs" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} className="transition-opacity hover:opacity-75">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+}
+
+/**
  * Whether the Croydon office is open right now.
  *
  * The header's one idea: rather than listing links and a number, it says
@@ -206,67 +285,6 @@ function useOfficeOpen() {
   }, []);
 
   return open;
-}
-
-/**
- * The number, and whether calling it will reach anyone.
- *
- * One element doing two jobs: a header phone number that never says whether
- * the line is staffed is a number people ring at 11pm and give up on.
- */
-function OfficeStatus({ onLight }: { onLight: boolean }) {
-  const open = useOfficeOpen();
-
-  return (
-    <a
-      href={contactDetails.phoneHref}
-      title={
-        open === null
-          ? contactDetails.phone
-          : open
-            ? "We are in the office now"
-            : "Outside office hours — leave a message and we will call back"
-      }
-      className={cn(
-        "hidden items-center gap-2.5 rounded-full border py-2 pl-3 pr-3.5 transition-colors xl:inline-flex",
-        onLight
-          ? "border-mist-200 hover:border-brand-violet"
-          : "border-white/15 hover:border-white/35",
-      )}
-    >
-      <span aria-hidden className="relative grid size-2 place-items-center">
-        {/* The halo only runs while someone is actually there to answer. */}
-        {open && (
-          <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
-        )}
-        <span
-          className={cn(
-            "relative size-2 rounded-full",
-            open === null ? "bg-slate-body/40" : open ? "bg-emerald-400" : "bg-amber-400",
-          )}
-        />
-      </span>
-
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "text-[9.5px] font-bold uppercase tracking-[0.13em]",
-            onLight ? "text-slate-body/70" : "text-white/45",
-          )}
-        >
-          {open === null ? "Call us" : open ? "Open now" : "Leave a message"}
-        </span>
-        <span
-          className={cn(
-            "mt-1 text-[13px] font-semibold",
-            onLight ? "text-slate-heading" : "text-white",
-          )}
-        >
-          {contactDetails.phone}
-        </span>
-      </span>
-    </a>
-  );
 }
 
 /**
@@ -337,8 +355,8 @@ function DesktopNav({
   return (
     <nav
       className={cn(
-        "hidden items-center rounded-full border p-1 backdrop-blur-sm lg:flex",
-        onLight ? "border-mist-200 bg-mist-50" : "border-white/10 bg-white/[0.04]",
+        "hidden items-stretch gap-1 border-x px-5 lg:flex",
+        onLight ? "border-mist-200" : "border-white/10",
       )}
       onMouseLeave={() => {
         setHovered(null);
@@ -367,15 +385,16 @@ function DesktopNav({
               }
             }}
           >
-            {/* One shared pill that travels, rather than a fade per item. */}
+            {/*
+              One rule that travels along the base of the row, rather than a
+              pill behind each label. The pill was the thing making every
+              version of this header look like the last one.
+            */}
             {hovered === item.label && (
               <motion.span
                 layoutId="navHover"
                 aria-hidden
-                className={cn(
-                  "absolute inset-0 rounded-full",
-                  onLight ? "bg-white shadow-[0_1px_2px_rgba(16,16,48,0.06)]" : "bg-white/[0.07]",
-                )}
+                className="bg-brand-gradient absolute inset-x-3 bottom-0 h-[2px] rounded-full"
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
@@ -383,7 +402,7 @@ function DesktopNav({
             <Link
               href={item.href}
               className={cn(
-                "relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors",
+                "relative flex h-full items-center gap-1.5 px-3 text-[11.5px] font-bold uppercase tracking-[0.11em] transition-colors",
                 onLight
                   ? active || hovered === item.label
                     ? "text-slate-heading"
@@ -402,10 +421,10 @@ function DesktopNav({
                   )}
                 />
               )}
-              {active && (
+              {active && hovered !== item.label && (
                 <span
                   aria-hidden
-                  className="bg-brand-gradient absolute inset-x-3.5 -bottom-0.5 h-[2px] rounded-full"
+                  className="bg-brand-gradient absolute inset-x-3 bottom-0 h-[2px] rounded-full"
                 />
               )}
             </Link>
