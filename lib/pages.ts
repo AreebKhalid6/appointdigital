@@ -442,7 +442,9 @@ export const contactPage = {
       "Logo & branding",
       "Video animation",
       "Custom software",
-      "Digital marketing",
+      "SEO",
+      "PPC management",
+      "Social media marketing",
       "Something else",
     ],
     regions: ["United Kingdom", "Ireland", "United States", "Europe", "Rest of world"],
@@ -2250,7 +2252,7 @@ export const softwarePage = {
 };
 
 // ---------------------------------------------------------------------------
-// Digital marketing
+// Search engine optimisation
 //
 // Transcribed from image/digital marketing.png. Its render ships as
 // public/images/marketing-hero.png.
@@ -2259,22 +2261,22 @@ export const softwarePage = {
 export const seoPage = {
   hero: {
     eyebrow: "OUR SERVICE",
-    titleLine1: "Digital Marketing",
-    titleLead: "That Drives",
-    titleGradient: "Real Results",
-    body: "We create data-driven digital marketing strategies that increase brand visibility, attract the right audience, and grow your business online.",
+    titleLine1: "Search Optimisation",
+    titleLead: "That Wins",
+    titleGradient: "Real Rankings",
+    body: "Technical fixes, content and authority building aimed at the searches your buyers actually run — with positions you can track.",
     primaryCta: { label: "Get Free Consultation", href: "/contact" },
     highlights: [
-      { icon: "ChartNoAxesCombined", label: "Data-Driven Strategies" },
-      { icon: "Target", label: "Targeted Audience Reach" },
-      { icon: "TrendingUp", label: "Measurable Growth" },
-      { icon: "CircleDollarSign", label: "ROI-Focused Campaigns" },
+      { icon: "Search", label: "Technical & On-Page SEO" },
+      { icon: "PenLine", label: "Content Built To Rank" },
+      { icon: "ChartNoAxesCombined", label: "Tracked Positions" },
+      { icon: "TrendingUp", label: "Organic Traffic Growth" },
     ],
   },
 
   offer: {
     title: "Our",
-    accent: "Digital Marketing",
+    accent: "SEO",
     trail: "Services",
     cards: [
       {
@@ -2317,7 +2319,7 @@ export const seoPage = {
   },
 
   process: {
-    heading: { title: "Our", accent: "Digital Marketing", trail: "Process" },
+    heading: { title: "Our", accent: "SEO", trail: "Process" },
     steps: [
       { n: "01", icon: "Search", accent: "violet", title: "Research & Analysis", body: "We analyze your business, competitors, and audience to find growth opportunities." },
       { n: "02", icon: "Target", accent: "blue", title: "Strategy Development", body: "We create a customized strategy tailored to your goals and budget." },
@@ -2724,6 +2726,23 @@ export const ppcPage = {
       { quote: "They rebuilt an account another agency had let run for two years. Same budget, roughly half the cost per lead within two months.", name: "Daniel Reeve", role: "Director, Reeve Plumbing" },
       { quote: "The first agency that told us to switch a channel off. It cost them fee and it saved us money — that is why we are still with them.", name: "Priya Shah", role: "Founder, Shah Interiors" },
       { quote: "Shopping feed was a mess and we knew it. They fixed it, and Q4 was our best quarter on record by a distance.", name: "Marcus Webb", role: "Ecommerce Manager, Northline" },
+    ],
+  },
+
+  calculator: {
+    eyebrow: "PPC COST CALCULATOR",
+    title: "What will managing",
+    accent: "your ads cost?",
+    body: "Pick the monthly ad budget you have in mind and we will show you the management fee that goes with it. The budget itself is paid to Google or Meta from your own account — this is our fee, and nothing else.",
+    label: "Your monthly ad spend",
+    placeholder: "Choose a budget",
+    note: "Management fee only. Ad spend is billed by the platform to your own account.",
+    cta: { label: "Get a custom proposal", href: "/contact" },
+    bands: [
+      { id: "s", label: "Under £1,500 a month", plan: "Starter", price: "£299", channels: "1 channel", blurb: "One platform, rebuilt and run properly — the right place to start." },
+      { id: "g", label: "£1,500 – £5,000 a month", plan: "Growth", price: "£499", channels: "2 channels", blurb: "Search and shopping together, with a landing page built and tested." },
+      { id: "c", label: "£5,000 – £20,000 a month", plan: "Scale", price: "£999", channels: "4 channels", blurb: "The whole funnel, paid social included, tuned weekly." },
+      { id: "e", label: "Over £20,000 a month", plan: "Enterprise", price: "£1499", channels: "Unlimited", blurb: "Unlimited channels and spend, with a dedicated senior strategist." },
     ],
   },
 

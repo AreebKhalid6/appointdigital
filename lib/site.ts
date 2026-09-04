@@ -81,7 +81,9 @@ export const quoteForm = {
     "eCommerce Development",
     "Mobile App Development",
     "Custom Software",
-    "Digital Marketing",
+    "SEO",
+    "PPC Management",
+    "Social Media Marketing",
   ],
   budgets: [
     "Under £1,000",

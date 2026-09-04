@@ -5,6 +5,7 @@ import { HowWeWork } from "@/components/sections/HowWeWork";
 import { WhyChoose } from "@/components/sections/WhyChoose";
 import { TechStack } from "@/components/sections/TechStack";
 import { ServicePackages } from "@/components/sections/ServicePackages";
+import { PpcCalculator } from "@/components/sections/PpcCalculator";
 import { WebsiteReviews } from "@/components/sections/WebsiteReviews";
 import { Faqs } from "@/components/sections/Faqs";
 import { MarketingArt } from "@/components/sections/heroArt";
@@ -65,6 +66,7 @@ export default function Page() {
         />
         <WhyChoose content={ppcPage.whyChoose} />
         <TechStack tech={ppcPage.tech} light />
+        <PpcCalculator />
         <ServicePackages packages={ppcPage.packages} light />
         <WebsiteReviews reviews={ppcPage.reviews} />
         <Faqs
