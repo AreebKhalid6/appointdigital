@@ -4,12 +4,18 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 import { quoteForm } from "@/lib/site";
+import { convertText } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
 
 const fieldBase =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 text-[13px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-brand-violet focus:bg-white/8";
 
 export function QuoteForm() {
   const [state, setState] = useState<"idle" | "sending">("idle");
+  // The budget bands are quoted in the visitor's currency too — asking a New
+  // York client to place themselves in a pounds bracket is a needless bit of
+  // homework. An <option> cannot hold markup, so this converts in JavaScript.
+  const currency = useCurrency();
   const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -91,7 +97,7 @@ export function QuoteForm() {
           </option>
           {quoteForm.budgets.map((b) => (
             <option key={b} value={b} className="bg-ink-800">
-              {b}
+              {convertText(b, currency)}
             </option>
           ))}
         </select>

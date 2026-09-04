@@ -4,7 +4,31 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingRail } from "@/components/layout/FloatingRail";
 import { MeetingPopup } from "@/components/layout/MeetingPopup";
+import { EURO_HINT } from "@/lib/currency";
 import "./globals.css";
+
+/**
+ * The currency, decided before the first paint.
+ *
+ * Prices for all three currencies are in the HTML and CSS shows one of them,
+ * so this attribute is what picks. It has to be set before the body is painted
+ * or a visitor would watch the prices change under them — which is why it is
+ * an inline script in the head rather than anything React does.
+ *
+ * The cookie is set at the edge from the visitor's country (see middleware.ts)
+ * or by the footer's picker. The browser's own region is the fallback for
+ * anywhere the edge did not run, local development included.
+ */
+const currencyScript = `(function(){try{
+var m=document.cookie.match(/(?:^|; )ad_currency=([^;]*)/);
+var c=m?decodeURIComponent(m[1]):"";
+if(c!=="GBP"&&c!=="USD"&&c!=="EUR"){
+var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+var r=(l.split("-")[1]||"").toUpperCase();
+c=r==="GB"?"GBP":${JSON.stringify(EURO_HINT)}.indexOf(r)>-1?"EUR":r?"USD":"GBP";
+}
+document.documentElement.setAttribute("data-currency",c);
+}catch(e){}})();`;
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -55,7 +79,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    <html lang="en" className={jakarta.variable} data-currency="GBP" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: currencyScript }} />
+      </head>
       {/*
         Grammarly, ColorZilla and friends stamp their own attributes onto
         <body> before React hydrates, which React then reports as a mismatch.

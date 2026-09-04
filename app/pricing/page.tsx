@@ -9,6 +9,7 @@ import { PackageGrid } from "@/components/sections/PackageGrid";
 import { Faqs } from "@/components/sections/Faqs";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { ecommercePricing, pricing, pricingPage } from "@/lib/site";
+import { Money } from "@/components/ui/Money";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -133,7 +134,7 @@ export default function PricingPage() {
                     <Icon name={a.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <h3 className="mt-4 text-[15px] font-bold text-slate-heading">{a.name}</h3>
-                  <p className="text-gradient mt-1 text-[15px] font-extrabold">{a.price}</p>
+                  <p className="text-gradient mt-1 text-[15px] font-extrabold"><Money>{a.price}</Money></p>
                   <p className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-body">
                     {a.body}
                   </p>

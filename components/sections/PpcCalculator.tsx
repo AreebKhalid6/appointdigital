@@ -6,6 +6,9 @@ import { ArrowUpRight, Calculator, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ppcPage } from "@/lib/pages";
 import { cn } from "@/lib/utils";
+import { Money } from "@/components/ui/Money";
+import { convertText } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
 
 type Band = (typeof ppcPage.calculator.bands)[number];
 
@@ -23,6 +26,9 @@ type Band = (typeof ppcPage.calculator.bands)[number];
  */
 export function PpcCalculator({ copy = ppcPage.calculator }: { copy?: typeof ppcPage.calculator }) {
   const [band, setBand] = useState<Band | null>(null);
+  // An <option> holds text, not markup, so the band labels are converted in
+  // JavaScript rather than through <Money> like the fee below them.
+  const currency = useCurrency();
 
   return (
     <section className="relative bg-mist-50 py-16 sm:py-20">
@@ -61,7 +67,7 @@ export function PpcCalculator({ copy = ppcPage.calculator }: { copy?: typeof ppc
                 <option value="">{copy.placeholder}</option>
                 {copy.bands.map((b) => (
                   <option key={b.id} value={b.id}>
-                    {b.label}
+                    {convertText(b.label, currency)}
                   </option>
                 ))}
               </select>
@@ -85,7 +91,7 @@ export function PpcCalculator({ copy = ppcPage.calculator }: { copy?: typeof ppc
                         {band.plan} · {band.channels}
                       </p>
                       <p className="mt-2 text-[42px] font-extrabold leading-none tracking-[-0.03em] text-slate-heading">
-                        {band.price}
+                        <Money>{band.price}</Money>
                         <span className="ml-1.5 text-[15px] font-semibold text-slate-body">
                           / month
                         </span>

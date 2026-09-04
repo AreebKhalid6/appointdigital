@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { Money } from "@/components/ui/Money";
 
 /**
  * Accordion FAQ. Built on buttons and `hidden` panels rather than <details>,
@@ -130,7 +131,7 @@ export function Faqs({
                         dark ? "text-white/55" : "text-slate-body",
                       )}
                     >
-                      {f.a}
+                      <Money>{f.a}</Money>
                     </p>
                   </div>
                 </li>

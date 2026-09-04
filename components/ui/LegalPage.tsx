@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
+import { Money } from "@/components/ui/Money";
 
 export type LegalSection = { heading: string; paras?: string[]; bullets?: string[] };
 
@@ -65,7 +66,7 @@ export function LegalPage({
                   <div className="mt-3 flex flex-col gap-3 pl-[calc(2ch+0.75rem)]">
                     {s.paras?.map((p) => (
                       <p key={p} className="text-[14px] leading-relaxed text-slate-body">
-                        {p}
+                        <Money>{p}</Money>
                       </p>
                     ))}
                     {s.bullets && (
@@ -75,7 +76,7 @@ export function LegalPage({
                             key={b}
                             className="relative pl-5 text-[14px] leading-relaxed text-slate-body before:absolute before:left-0 before:top-[0.6em] before:size-1.5 before:rounded-full before:bg-brand-violet/45"
                           >
-                            {b}
+                            <Money>{b}</Money>
                           </li>
                         ))}
                       </ul>

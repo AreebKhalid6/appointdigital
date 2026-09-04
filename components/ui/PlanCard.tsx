@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Money } from "@/components/ui/Money";
 import { cn } from "@/lib/utils";
 
 export type PlanCardData = {
@@ -95,8 +96,9 @@ export function PlanCard({
           )}
         </div>
 
-        {/* The symbol is read off the price string rather than hardcoded, so the
-            currency lives in one place in the data. */}
+        {/* Prices go through <Money>, which shows them in the visitor's own
+            currency. The features carry them too — "up to £5k spend" is a
+            price as much as the headline number is. */}
         <div className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <span
             className={cn(
@@ -104,7 +106,7 @@ export function PlanCard({
               dark ? "text-white" : "text-slate-heading",
             )}
           >
-            {plan.price}
+            <Money>{plan.price}</Money>
           </span>
           <span
             className={cn(
@@ -112,7 +114,7 @@ export function PlanCard({
               dark ? "text-white/35" : "text-slate-body/60",
             )}
           >
-            {plan.was}
+            <Money>{plan.was}</Money>
           </span>
           <span
             className={cn(
@@ -181,14 +183,14 @@ export function PlanCard({
                   )}
                   strokeWidth={1.9}
                 />
-                {f}
+                <Money>{f}</Money>
               </li>
             ))}
           </ul>
         </div>
 
         <p className={cn("mt-5 text-[11px]", dark ? "text-white/40" : "text-slate-body/70")}>
-          {chrome.rushNote}
+          <Money>{chrome.rushNote}</Money>
         </p>
 
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-5">

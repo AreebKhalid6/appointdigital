@@ -7,6 +7,9 @@ import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { Icon, tints } from "@/components/ui/Icon";
 import { orderForm, type Plan } from "@/lib/site";
+import { BASE_CURRENCY, convertText, type CurrencyCode } from "@/lib/currency";
+import { useCurrency } from "@/lib/use-currency";
+import { Money } from "@/components/ui/Money";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -17,10 +20,15 @@ const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
  * Everything the prefilled "Package details" says is derived here, from the
  * plan that was clicked — there is no second copy of the pricing to fall out
  * of step with the card.
+ *
+ * It is quoted in the currency the visitor has been reading all along, so the
+ * enquiry that lands in the inbox says the same number they were looking at
+ * when they clicked.
  */
-export function packageSummary(plan: Plan) {
+export function packageSummary(plan: Plan, currency: CurrencyCode = BASE_CURRENCY) {
   const includes = plan.features.slice(0, 3).join(", ");
-  return `${plan.tagline}. ${plan.price} (was ${plan.was}). Includes: ${includes}.`;
+  const summary = `${plan.tagline}. ${plan.price} (was ${plan.was}). Includes: ${includes}.`;
+  return convertText(summary, currency);
 }
 
 /**
@@ -29,6 +37,7 @@ export function packageSummary(plan: Plan) {
  */
 export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () => void }) {
   const [state, setState] = useState<"idle" | "sending">("idle");
+  const currency = useCurrency();
   const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -85,10 +94,10 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
                 {plan.name}
               </h2>
               <span className="text-gradient text-[20px] font-extrabold leading-none">
-                {plan.price}
+                <Money>{plan.price}</Money>
               </span>
               <span className="text-[13px] font-semibold text-slate-body/60 line-through">
-                {plan.was}
+                <Money>{plan.was}</Money>
               </span>
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-600">
                 {plan.discount}
@@ -100,7 +109,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
             <form onSubmit={onSubmit} className="mt-5">
               {/* Carries the choice into the submitted form data. */}
               <input type="hidden" name="package" value={plan.name} />
-              <input type="hidden" name="price" value={plan.price} />
+              <input type="hidden" name="price" value={convertText(plan.price, currency)} />
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="sm:col-span-2">
@@ -160,7 +169,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
                     id="of-details"
                     name="details"
                     rows={3}
-                    defaultValue={packageSummary(plan)}
+                    defaultValue={packageSummary(plan, currency)}
                     className={`${fieldBase} resize-none py-2.5`}
                   />
                 </div>

@@ -344,3 +344,30 @@
     border-right: 1px solid var(--color-mist-200);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Prices in the visitor's currency.
+
+   <Money> renders every currency into the page and these rules reveal one,
+   keyed off the data-currency the head script sets before the first paint.
+   Doing the swap in CSS is what keeps the prices correct on frame one without
+   giving up static rendering — and display:none keeps the copies that are not
+   showing out of the accessibility tree, so a screen reader reads one price.
+
+   Pounds are the default, so a visitor with JavaScript off still sees a real
+   price rather than a gap.
+--------------------------------------------------------------------------- */
+[data-money] {
+  display: none;
+}
+[data-money="GBP"] {
+  display: inline;
+}
+:root[data-currency="USD"] [data-money="GBP"],
+:root[data-currency="EUR"] [data-money="GBP"] {
+  display: none;
+}
+:root[data-currency="USD"] [data-money="USD"],
+:root[data-currency="EUR"] [data-money="EUR"] {
+  display: inline;
+}

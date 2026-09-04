@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { CurrencySwitcher } from "@/components/ui/CurrencySwitcher";
 import { NewsletterForm } from "./NewsletterForm";
 import { footer } from "@/lib/site";
 
@@ -103,6 +104,12 @@ export function Footer() {
             <p>{footer.copyright}</p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {/*
+                Prices are quoted in the visitor's own currency, picked from
+                where they are. This is the correction for the times that is
+                wrong — a VPN, a trip, a UK client buying for a US office.
+              */}
+              <CurrencySwitcher />
               <p className="flex items-center gap-2.5">
                 {footer.regions.map((r, i) => (
                   <span key={r} className="flex items-center gap-2.5">
