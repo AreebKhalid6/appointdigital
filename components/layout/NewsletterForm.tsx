@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { footer } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 /**
  * The footer sign-up.
@@ -14,7 +15,7 @@ import { footer } from "@/lib/site";
  * button that broke the site. It now lands on /thank-you like every other form
  * on the site.
  */
-export function NewsletterForm() {
+export function NewsletterForm({ className }: { className?: string }) {
   const [state, setState] = useState<"idle" | "sending">("idle");
   const router = useRouter();
 
@@ -27,7 +28,13 @@ export function NewsletterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex items-center rounded-full bg-white p-1.5 pl-5">
+    <form
+      onSubmit={onSubmit}
+      className={cn(
+        "flex items-center rounded-full border border-mist-200 bg-mist-50 p-1.5 pl-4 transition-colors focus-within:border-brand-violet",
+        className,
+      )}
+    >
       <label htmlFor="footer-email" className="sr-only">
         Email address
       </label>
@@ -38,13 +45,13 @@ export function NewsletterForm() {
         required
         autoComplete="email"
         placeholder={footer.newsletter.placeholder}
-        className="min-w-0 flex-1 bg-transparent text-[13px] text-slate-heading outline-none placeholder:text-slate-body/60"
+        className="min-w-0 flex-1 bg-transparent text-[13px] text-slate-heading outline-none placeholder:text-slate-body/55"
       />
       <button
         type="submit"
         disabled={state === "sending"}
         aria-label="Subscribe"
-        className="bg-brand-gradient grid size-9 shrink-0 place-items-center rounded-full text-white transition-transform hover:scale-105 disabled:opacity-70"
+        className="grid size-8 shrink-0 place-items-center rounded-full bg-ink-950 text-white transition-colors hover:bg-brand-violet disabled:opacity-70"
       >
         {state === "sending" ? (
           <Loader2 className="size-4 animate-spin" />
