@@ -29,7 +29,7 @@ export function WebsiteReviews({ reviews = webDesignPage.reviews }: { reviews?: 
             {reviews.trail ? ` ${reviews.trail}` : ""}
           </h2>
           {reviews.body && (
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
               {reviews.body}
             </p>
           )}
@@ -72,8 +72,8 @@ export function WebsiteReviews({ reviews = webDesignPage.reviews }: { reviews?: 
                       .join("")}
                   </span>
                   <span>
-                    <span className="block text-[13.5px] font-bold text-white">{t.name}</span>
-                    <span className="block text-[11.5px] text-white/45">{t.role}</span>
+                    <span className="block text-[14px] font-bold text-white">{t.name}</span>
+                    <span className="block text-[12px] text-white/45">{t.role}</span>
                   </span>
                 </figcaption>
               </figure>

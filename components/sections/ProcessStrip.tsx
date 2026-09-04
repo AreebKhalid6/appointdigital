@@ -64,7 +64,7 @@ export function ProcessStrip({
 
                 <div className="p-5">
                   <h3 className="text-[16px] font-bold">{s.title}</h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-white/55">{s.body}</p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-white/55">{s.body}</p>
                 </div>
               </li>
             </Reveal>

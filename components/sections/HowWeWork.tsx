@@ -40,7 +40,7 @@ export function HowWeWork({
             {heading.trail ? ` ${heading.trail}` : ""}
           </h2>
           {heading.body && (
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/55">
               {heading.body}
             </p>
           )}
@@ -80,7 +80,7 @@ export function HowWeWork({
               <li key={s.n} className="relative z-10">
                 <Reveal delay={i * 0.08} className="flex flex-col items-center text-center">
                   {!outline && (
-                    <span className="grid size-9 place-items-center rounded-full border border-white/20 bg-ink-950 text-[11.5px] font-bold text-white/70">
+                    <span className="grid size-9 place-items-center rounded-full border border-white/20 bg-ink-950 text-[12px] font-bold text-white/70">
                       {s.n}
                     </span>
                   )}
@@ -107,7 +107,7 @@ export function HowWeWork({
                     <span className="mt-4 text-[14px] font-bold text-[#c084fc]">{s.n}</span>
                   )}
 
-                  <h3 className={cn("text-[19px] font-bold text-white", outline ? "mt-1.5" : "mt-5")}>
+                  <h3 className={cn("text-[20px] font-bold text-white", outline ? "mt-1.5" : "mt-5")}>
                     {s.title}
                   </h3>
                   <p className="mx-auto mt-2 max-w-[15rem] text-[13px] leading-relaxed text-white/50">

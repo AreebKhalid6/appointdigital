@@ -45,7 +45,7 @@ export function Faqs({
             <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] text-white sm:text-[40px]">
               {title} <span className="text-[#a855f7]">{accent}</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
               {body}
             </p>
           </div>
@@ -130,7 +130,7 @@ export function Faqs({
             <Link
               href={viewAll.href}
               className={cn(
-                "inline-flex items-center gap-2 text-[13.5px] font-bold transition-all hover:gap-3.5",
+                "inline-flex items-center gap-2 text-[14px] font-bold transition-all hover:gap-3.5",
                 dark ? "text-[#a78bfa]" : "text-brand-violet",
               )}
             >

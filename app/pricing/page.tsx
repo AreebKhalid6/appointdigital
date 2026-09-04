@@ -67,7 +67,7 @@ export default function PricingPage() {
                   </span>
                   <div>
                     <p className="text-[14px] font-bold text-slate-heading">{t.title}</p>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-slate-body">{t.body}</p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-slate-body">{t.body}</p>
                   </div>
                 </li>
               </Reveal>
@@ -134,7 +134,7 @@ export default function PricingPage() {
                   </span>
                   <h3 className="mt-4 text-[15px] font-bold text-slate-heading">{a.name}</h3>
                   <p className="text-gradient mt-1 text-[15px] font-extrabold">{a.price}</p>
-                  <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-slate-body">
+                  <p className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-body">
                     {a.body}
                   </p>
                 </li>

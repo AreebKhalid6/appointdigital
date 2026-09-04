@@ -21,7 +21,7 @@ export function ServiceGrid() {
           <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
             {whatWeDo.title} <span className="text-[#a855f7]">{whatWeDo.accent}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/55">
+          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
             {whatWeDo.body}
           </p>
         </div>
@@ -47,10 +47,10 @@ export function ServiceGrid() {
                     <Icon name={c.icon} className="size-7 text-white" strokeWidth={1.7} />
                   </span>
 
-                  <h3 className="relative mt-6 text-[19px] font-bold leading-snug text-white">
+                  <h3 className="relative mt-6 text-[20px] font-bold leading-snug text-white">
                     {c.name}
                   </h3>
-                  <p className="relative mt-3 text-[13.5px] leading-relaxed text-white/50">
+                  <p className="relative mt-3 text-[14px] leading-relaxed text-white/50">
                     {c.body}
                   </p>
 
@@ -64,9 +64,9 @@ export function ServiceGrid() {
                   </ul>
 
                   <span
-                    className={`relative mt-7 inline-flex items-center gap-2 text-[13.5px] font-bold ${a.text} transition-all group-hover:gap-3.5`}
+                    className={`relative mt-7 inline-flex items-center gap-2 text-[14px] font-bold ${a.text} transition-all group-hover:gap-3.5`}
                   >
-                    Learn More
+                    Learn more
                     <ArrowRight className="size-4" strokeWidth={2.5} />
                   </span>
                 </Link>

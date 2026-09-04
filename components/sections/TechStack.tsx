@@ -28,7 +28,7 @@ export function TechStack({ tech = webDesignPage.tech }: { tech?: Tech }) {
             {tech.trail ? ` ${tech.trail}` : ""}
           </h2>
           {tech.body && (
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
               {tech.body}
             </p>
           )}

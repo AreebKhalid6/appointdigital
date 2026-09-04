@@ -18,8 +18,8 @@ import { cn } from "@/lib/utils";
  * carries no `href`.
  */
 const actions = [
-  { label: "Request a Call Back", icon: PhoneCall, href: null },
-  { label: "Live Chat", icon: MessagesSquare, href: contactDetails.liveChatHref },
+  { label: "Request a callback", icon: PhoneCall, href: null },
+  { label: "Live chat", icon: MessagesSquare, href: contactDetails.liveChatHref },
   { label: "WhatsApp", icon: MessageCircle, href: contactDetails.whatsappHref },
 ];
 
@@ -72,7 +72,7 @@ export function FloatingRail() {
                 </span>
                 {/* Labels only once the gutter is wide enough to hold them
                     without the rail creeping over the content. */}
-                <span className="hidden text-[9.5px] font-semibold leading-[1.2] text-slate-body 2xl:block">
+                <span className="hidden text-[10px] font-semibold leading-[1.2] text-slate-body 2xl:block">
                   {label}
                 </span>
               </>
@@ -139,7 +139,7 @@ export function FloatingRail() {
           <span className="grid size-8 place-items-center rounded-full bg-white/20">
             <Phone className="size-4" />
           </span>
-          Call Now
+          Call now
         </a>
 
         <div className="flex items-end gap-3">

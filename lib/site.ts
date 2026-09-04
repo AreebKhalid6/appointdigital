@@ -88,7 +88,7 @@ export const quoteForm = {
     "$10,000 – $25,000",
     "$25,000+",
   ],
-  submit: "Get My Free Quote",
+  submit: "Get my free quote",
   assurances: ["No Obligation", "100% Confidential"],
 };
 
@@ -237,7 +237,7 @@ export const pricing = {
   title: "Simple, Transparent & Flexible",
   titleGradient: "Pricing",
   footnote: "Need something custom? We'll build a solution tailored to your business.",
-  footnoteCta: { label: "Request Custom Quote", href: "/contact" },
+  footnoteCta: { label: "Request a custom quote", href: "/contact" },
   // Repeated under every card rather than stored per plan — the terms are the
   // same for all three, and duplicating them in the data invites drift.
   rushNote: "*Rush delivery = $500",
@@ -324,7 +324,7 @@ export const pricing = {
       icon: "Layers",
       tint: "purple",
       name: "The Ultimate",
-      tagline: "Hassle free design",
+      tagline: "Smart design solution",
       price: "$599",
       was: "$2995",
       discount: "80% off!",
@@ -350,7 +350,7 @@ export const pricing = {
       icon: "Rocket",
       tint: "rose",
       name: "Startup",
-      tagline: "Hassle free design",
+      tagline: "Business design solutions",
       price: "$799",
       was: "$3995",
       discount: "80% off!",
@@ -373,7 +373,7 @@ export const pricing = {
       icon: "Building2",
       tint: "blue",
       name: "Business Plus",
-      tagline: "Hassle free design",
+      tagline: "Ideal design solutions",
       price: "$899",
       was: "$4495",
       discount: "80% off!",
@@ -396,7 +396,7 @@ export const pricing = {
       icon: "Briefcase",
       tint: "emerald",
       name: "Enterprise",
-      tagline: "Hassle free design",
+      tagline: "Perfect design solution",
       price: "$1099",
       was: "$5495",
       discount: "80% off!",
@@ -419,7 +419,7 @@ export const pricing = {
       icon: "Crown",
       tint: "orange",
       name: "Enterprise Plus",
-      tagline: "Hassle free design",
+      tagline: "Complete design solution",
       price: "$1599",
       was: "$7995",
       discount: "80% off!",
@@ -506,7 +506,7 @@ export const blog = {
 export const ctaBanner = {
   title: "Ready To Build Something Exceptional?",
   body: "Share your idea with us and we'll turn it into a digital product that grows your business.",
-  submit: "Request Consultation",
+  submit: "Request consultation",
   assurances: ["Free Consultation", "No Obligations", "Quick Response", "100% Confidential"],
 };
 
@@ -532,8 +532,8 @@ export const footer = {
         { label: "Website Packages", href: "/pricing#promotional-websites" },
         { label: "eCommerce Packages", href: "/pricing#ecommerce-websites" },
         { label: "Add-ons", href: "/pricing#add-ons" },
-        { label: "Book a Consultation", href: "/contact#book" },
-        { label: "Request a Quote", href: "/contact" },
+        { label: "Book a consultation", href: "/contact#book" },
+        { label: "Request a quote", href: "/contact" },
       ],
     },
     {

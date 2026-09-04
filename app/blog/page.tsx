@@ -55,7 +55,7 @@ export default function BlogIndexPage() {
                   <span className="bg-brand-gradient rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                     {blogPage.featuredLabel}
                   </span>
-                  <span className="rounded-full bg-violet-100 px-3 py-1 text-[10.5px] font-bold text-brand-violet">
+                  <span className="rounded-full bg-violet-100 px-3 py-1 text-[11px] font-bold text-brand-violet">
                     {featured.tag}
                   </span>
                 </div>
@@ -122,11 +122,11 @@ function Meta({ post, className = "" }: { post: BlogPost; className?: string }) 
         </span>
         <span className="text-[12px] font-semibold text-slate-heading">{post.author.name}</span>
       </span>
-      <span className="flex items-center gap-1.5 text-[11.5px] text-slate-body">
+      <span className="flex items-center gap-1.5 text-[12px] text-slate-body">
         <CalendarDays className="size-3.5 text-brand-violet" />
         {post.date}
       </span>
-      <span className="flex items-center gap-1.5 text-[11.5px] text-slate-body">
+      <span className="flex items-center gap-1.5 text-[12px] text-slate-body">
         <Clock className="size-3.5 text-brand-violet" />
         {post.readTime}
       </span>

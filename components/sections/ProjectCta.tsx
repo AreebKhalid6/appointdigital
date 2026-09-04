@@ -65,7 +65,7 @@ export function ProjectCta({
               <h2 className="text-[26px] font-extrabold leading-tight text-white sm:text-[34px] lg:text-[38px]">
                 {cta.lead} <span className="text-gradient-magenta">{cta.accent}</span> {cta.trail}
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-relaxed text-white/60 lg:mx-0">
+              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/60 lg:mx-0">
                 {cta.body}
               </p>
               <div className="mt-8 flex justify-center lg:justify-start">

@@ -36,7 +36,7 @@ export function WhyChoose({ content, art }: { content: Content; art?: React.Reac
             </h2>
 
             {content.body && (
-              <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-relaxed text-white/55 lg:mx-0">
+              <p className="mx-auto mt-4 max-w-md text-[15px] leading-relaxed text-white/55 lg:mx-0">
                 {content.body}
               </p>
             )}
@@ -45,7 +45,7 @@ export function WhyChoose({ content, art }: { content: Content; art?: React.Reac
               {content.points.map((p) => (
                 <li
                   key={p}
-                  className="flex items-start justify-center gap-3 text-[13.5px] leading-snug text-white/75 lg:justify-start"
+                  className="flex items-start justify-center gap-3 text-[14px] leading-snug text-white/75 lg:justify-start"
                 >
                   <CircleCheck
                     className="mt-px size-[18px] shrink-0 text-[#a78bfa]"
@@ -77,7 +77,7 @@ export function WhyChoose({ content, art }: { content: Content; art?: React.Reac
                     <dt className="text-[22px] font-extrabold leading-none text-white">
                       {s.value}
                     </dt>
-                    <dd className="mt-1.5 text-[11.5px] leading-tight text-white/50">{s.label}</dd>
+                    <dd className="mt-1.5 text-[12px] leading-tight text-white/50">{s.label}</dd>
                   </div>
                 </div>
               ))}

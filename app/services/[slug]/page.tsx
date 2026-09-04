@@ -124,7 +124,7 @@ export default async function ServiceDetailPage({
                   >
                     <Icon name={d.icon} className="size-5" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-4 text-[15.5px] font-bold text-slate-heading">{d.title}</h3>
+                  <h3 className="mt-4 text-[16px] font-bold text-slate-heading">{d.title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-slate-body">{d.body}</p>
                 </article>
               </Reveal>
@@ -158,7 +158,7 @@ export default async function ServiceDetailPage({
                   <span className={`grid size-10 place-items-center rounded-xl ${tints[o.tint]}`}>
                     <Icon name={o.icon} className="size-4" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-3.5 flex-1 text-[14.5px] font-bold text-slate-heading">
+                  <h3 className="mt-3.5 flex-1 text-[15px] font-bold text-slate-heading">
                     {o.name}
                   </h3>
                   <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-bold text-brand-violet transition-all group-hover:gap-2.5">

@@ -15,7 +15,7 @@ const SEEN_KEY = "ad-meeting-popup-seen";
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
 
-const labelBase = "mb-1.5 block text-[11.5px] font-semibold text-slate-heading";
+const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
 
 /**
  * Timed "Schedule a meeting" modal. Split panel from the design: the brand side
@@ -97,7 +97,7 @@ export function MeetingPopup() {
           >
             {meetingPopup.title}
           </h2>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-slate-body">
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-body">
             {meetingPopup.subtitle}
           </p>
 
@@ -114,7 +114,7 @@ export function MeetingPopup() {
                       aria-pressed={active}
                       onClick={() => setService(active ? null : s.label)}
                       className={cn(
-                        "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold transition-colors",
+                        "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors",
                         active
                           ? "bg-brand-gradient border-transparent text-white"
                           : "border-mist-200 bg-mist-50 text-slate-body hover:border-brand-violet/40 hover:text-slate-heading",

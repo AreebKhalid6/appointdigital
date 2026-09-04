@@ -100,7 +100,7 @@ export function ServiceHero({
 
             <ul className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3 lg:justify-start">
               {highlights.map((h) => (
-                <li key={h.label} className="flex items-center gap-2 text-[13.5px] text-white/70">
+                <li key={h.label} className="flex items-center gap-2 text-[14px] text-white/70">
                   {h.icon ? (
                     <Icon
                       name={h.icon}

@@ -45,10 +45,10 @@ export function ModalBrandPanel({
           className="h-7 w-auto object-contain lg:h-8"
         />
 
-        <p className="mt-3.5 text-[15px] font-extrabold leading-snug lg:mt-7 lg:text-[19px]">
+        <p className="mt-3.5 text-[15px] font-extrabold leading-snug lg:mt-7 lg:text-[20px]">
           {title}
         </p>
-        <p className="mt-2 hidden text-[12.5px] leading-relaxed text-white/55 lg:block">{body}</p>
+        <p className="mt-2 hidden text-[13px] leading-relaxed text-white/55 lg:block">{body}</p>
 
         <Image
           src="/images/mascot.png"
@@ -63,7 +63,7 @@ export function ModalBrandPanel({
         {/* A wrapping row on the banner, a stacked list in the column. */}
         <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 lg:mt-auto lg:flex-col lg:gap-1.5 lg:pt-5">
           {points.map((p) => (
-            <li key={p} className="flex items-center gap-1.5 text-[11.5px] text-white/70">
+            <li key={p} className="flex items-center gap-1.5 text-[12px] text-white/70">
               <CheckCircle2 className="size-3.5 shrink-0 text-brand-magenta" />
               {p}
             </li>
@@ -72,7 +72,7 @@ export function ModalBrandPanel({
 
         <a
           href={`tel:${footer.phone.replace(/\s/g, "")}`}
-          className="mt-4 hidden text-[11.5px] font-semibold text-white/45 transition-colors hover:text-white lg:block"
+          className="mt-4 hidden text-[12px] font-semibold text-white/45 transition-colors hover:text-white lg:block"
         >
           Prefer to talk now? {footer.phone}
         </a>

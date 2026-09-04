@@ -26,23 +26,23 @@ export function PostCard({ post }: { post: BlogPost }) {
         <span className="bg-brand-gradient absolute left-3 top-3 grid size-12 place-items-center rounded-xl text-white shadow-lg">
           <span className="text-center leading-none">
             <span className="block text-[15px] font-extrabold">{post.day}</span>
-            <span className="block text-[9px] font-medium opacity-90">{post.month}</span>
+            <span className="block text-[10px] font-medium opacity-90">{post.month}</span>
           </span>
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <span className="w-fit rounded-full bg-violet-100 px-2.5 py-1 text-[10.5px] font-bold text-brand-violet">
+        <span className="w-fit rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold text-brand-violet">
           {post.tag}
         </span>
 
-        <h3 className="mt-3 text-[15.5px] font-bold leading-snug text-slate-heading transition-colors group-hover:text-brand-violet">
+        <h3 className="mt-3 text-[16px] font-bold leading-snug text-slate-heading transition-colors group-hover:text-brand-violet">
           {post.title}
         </h3>
 
-        <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-slate-body">{post.excerpt}</p>
+        <p className="mt-2 flex-1 text-[13px] leading-relaxed text-slate-body">{post.excerpt}</p>
 
-        <p className="mt-4 flex items-center gap-2 border-t border-mist-200 pt-3.5 text-[11.5px] text-slate-body">
+        <p className="mt-4 flex items-center gap-2 border-t border-mist-200 pt-3.5 text-[12px] text-slate-body">
           <Clock className="size-3.5 shrink-0 text-brand-violet" />
           {post.readTime}
           <span className="text-mist-300">•</span>

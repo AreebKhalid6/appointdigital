@@ -53,7 +53,7 @@ export function EcomCta() {
             />
 
             <div>
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.2em] text-brand-magenta">
+              <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-brand-magenta">
                 {cta.eyebrow}
               </p>
 

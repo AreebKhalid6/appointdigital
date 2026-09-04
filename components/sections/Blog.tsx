@@ -45,7 +45,7 @@ export function Blog() {
                     <span className="bg-brand-gradient absolute left-3 top-3 grid size-12 place-items-center rounded-xl text-white shadow-lg">
                       <span className="text-center leading-none">
                         <span className="block text-[15px] font-extrabold">{post.day}</span>
-                        <span className="block text-[9px] font-medium opacity-90">
+                        <span className="block text-[10px] font-medium opacity-90">
                           {post.month}
                         </span>
                       </span>
@@ -57,7 +57,7 @@ export function Blog() {
                   </h3>
                 </Link>
 
-                <p className="mt-2.5 flex items-center justify-center gap-2 text-[11.5px] lg:justify-start">
+                <p className="mt-2.5 flex items-center justify-center gap-2 text-[12px] lg:justify-start">
                   <span className="font-semibold text-brand-violet">{post.tag}</span>
                   <span className="text-mist-300">•</span>
                   <span className="text-slate-body">{post.readTime}</span>

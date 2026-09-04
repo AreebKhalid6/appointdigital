@@ -51,7 +51,7 @@ export function ServicePackages({
           <h2 className="text-[30px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[40px]">
             {packages.title} <span className="text-[#a855f7]">{packages.accent}</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/55">
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/55">
             {packages.body}
           </p>
         </div>
@@ -76,7 +76,7 @@ export function ServicePackages({
                   />
 
                   {p.badge && (
-                    <span className="bg-brand-gradient absolute right-5 top-5 whitespace-nowrap rounded-full px-3 py-1 text-[9.5px] font-bold uppercase tracking-wider text-white">
+                    <span className="bg-brand-gradient absolute right-5 top-5 whitespace-nowrap rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                       {p.badge}
                     </span>
                   )}
@@ -87,7 +87,7 @@ export function ServicePackages({
                     >
                       <Icon name={p.icon} className="size-5 text-white" strokeWidth={1.8} />
                     </span>
-                    <h3 className="text-[17px] font-bold text-white">{p.name}</h3>
+                    <h3 className="text-[18px] font-bold text-white">{p.name}</h3>
                   </div>
 
                   <p className="relative mt-4 border-b border-white/10 pb-5 text-[13px] text-white/50">
@@ -142,14 +142,14 @@ export function ServicePackages({
                   <div className="relative mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/10 pt-3.5">
                     <Link
                       href={packages.chat.href}
-                      className="flex items-center gap-1.5 text-[11.5px] font-semibold text-[#a78bfa] hover:underline"
+                      className="flex items-center gap-1.5 text-[12px] font-semibold text-[#a78bfa] hover:underline"
                     >
                       <MessageCircle className="size-3.5" />
                       {packages.chat.label}
                     </Link>
                     <a
                       href={`tel:${packages.phone.replace(/\s/g, "")}`}
-                      className="flex items-center gap-1.5 text-[11.5px] font-semibold text-white/55 transition-colors hover:text-white"
+                      className="flex items-center gap-1.5 text-[12px] font-semibold text-white/55 transition-colors hover:text-white"
                     >
                       <Phone className="size-3.5" />
                       {packages.phone}

@@ -75,7 +75,7 @@ export function Header() {
               */}
               <div className="hidden lg:block">
                 <Button href="/contact" size="sm" arrow>
-                  Get A Free Quote
+                  Get a free quote
                 </Button>
               </div>
               <MenuToggle
@@ -154,7 +154,7 @@ function DesktopNav({
             <Link
               href={item.href}
               className={cn(
-                "relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13.5px] font-medium transition-colors",
+                "relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-medium transition-colors",
                 active || hovered === item.label ? "text-white" : "text-white/70",
               )}
             >
@@ -215,7 +215,7 @@ function DesktopNav({
                     </ul>
 
                     <div className="relative mt-2 flex items-center justify-between rounded-2xl bg-white/[0.03] px-4 py-3">
-                      <span className="text-[11.5px] text-white/45">
+                      <span className="text-[12px] text-white/45">
                         Not sure which one you need?
                       </span>
                       <Link
@@ -371,7 +371,7 @@ function MobileMenu({
                             <Icon name={item.icon} className="size-[18px]" strokeWidth={1.9} />
                           </span>
 
-                          <span className="flex-1 text-[17px] font-semibold tracking-[-0.01em] text-white/90 group-hover:text-white">
+                          <span className="flex-1 text-[18px] font-semibold tracking-[-0.01em] text-white/90 group-hover:text-white">
                             {item.label}
                           </span>
 
@@ -424,7 +424,7 @@ function MobileMenu({
                                     <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-violet/25 text-brand-magenta">
                                       <Icon name={child.icon} className="size-3.5" />
                                     </span>
-                                    <span className="text-[11.5px] font-medium leading-tight text-white/70">
+                                    <span className="text-[12px] font-medium leading-tight text-white/70">
                                       {child.label}
                                     </span>
                                   </Link>
@@ -461,7 +461,7 @@ function MobileMenu({
                     <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
                       Talk to us
                     </span>
-                    <span className="block truncate text-[13.5px] font-semibold text-white">
+                    <span className="block truncate text-[14px] font-semibold text-white">
                       {footer.phone}
                     </span>
                   </span>
@@ -487,7 +487,7 @@ function MobileMenu({
                     </a>
                   ))}
                 </div>
-                <p className="mt-4 text-center text-[10.5px] text-white/30">
+                <p className="mt-4 text-center text-[11px] text-white/30">
                   {footer.regions.join(" · ")}
                 </p>
               </motion.div>

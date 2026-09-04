@@ -33,7 +33,7 @@ export default function AboutPage() {
         the moment the headline ends — the page used to run three light sections
         back to back from here, which read as one undifferentiated stretch.
       */}
-      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-10 text-white sm:py-12">
+      <section className="relative overflow-hidden bg-ink-950 py-10 text-white sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-40 w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[110px]"
@@ -57,10 +57,10 @@ export default function AboutPage() {
                     <Icon name={s.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <div>
-                    <dt className="text-[26px] font-extrabold leading-none tracking-[-0.02em] sm:text-[30px]">
-                      <span className="text-gradient">{s.value}</span>
+                    <dt className="text-[26px] font-extrabold leading-none tracking-[-0.02em] text-white sm:text-[30px]">
+                      {s.value}
                     </dt>
-                    <dd className="mt-1.5 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-white/45">
+                    <dd className="mt-1.5 text-[11px] font-semibold uppercase tracking-[0.13em] text-white/45">
                       {s.label}
                     </dd>
                   </div>
@@ -114,7 +114,7 @@ export default function AboutPage() {
                 {aboutPage.intro.points.map((p) => (
                   <li
                     key={p}
-                    className="card-light flex items-start gap-3 rounded-xl px-4 py-3 text-[13.5px] leading-relaxed text-slate-body"
+                    className="card-light flex items-start gap-3 rounded-xl px-4 py-3 text-[14px] leading-relaxed text-slate-body"
                   >
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-violet-100 text-brand-violet">
                       <Check className="size-3" strokeWidth={3.5} />
@@ -155,12 +155,12 @@ export default function AboutPage() {
             <figure className="mx-auto max-w-3xl text-center">
               <Quote aria-hidden className="mx-auto size-9 text-brand-magenta" />
 
-              <blockquote className="mt-6 text-[19px] font-semibold leading-[1.55] tracking-[-0.01em] text-white/85 sm:text-[24px]">
+              <blockquote className="mt-6 text-[20px] font-semibold leading-[1.55] tracking-[-0.01em] text-white/85 sm:text-[24px]">
                 {aboutPage.quote.text}
               </blockquote>
 
               <figcaption className="mt-7 flex items-center justify-center gap-3">
-                <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[13px] font-bold text-white/85">
                   {aboutPage.quote.name
                     .split(" ")
                     .map((w) => w[0])
@@ -193,7 +193,7 @@ export default function AboutPage() {
                   title={aboutPage.valuesHeading.title}
                   gradient={aboutPage.valuesHeading.titleGradient}
                 />
-                <p className="mt-4 text-[13.5px] leading-relaxed text-slate-body">
+                <p className="mt-4 text-[14px] leading-relaxed text-slate-body">
                   Five things we commit to on day one and are still holding to at
                   launch — the reasons clients come back with their next build.
                 </p>
@@ -208,7 +208,7 @@ export default function AboutPage() {
                   >
                     <Icon name={f.icon} className="size-5" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-4 text-[15.5px] font-bold text-slate-heading">{f.title}</h3>
+                  <h3 className="mt-4 text-[16px] font-bold text-slate-heading">{f.title}</h3>
                   <p className="mt-2 text-[13px] leading-relaxed text-slate-body">{f.body}</p>
                 </article>
               </Reveal>

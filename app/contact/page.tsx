@@ -34,7 +34,7 @@ export default function ContactPage() {
         its own, and it broke the run of ink the page opens with. It now carries
         the hero's background down to the form.
       */}
-      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-10 text-white sm:py-12">
+      <section className="relative overflow-hidden bg-ink-950 py-10 text-white sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-40 w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[110px]"
@@ -57,11 +57,11 @@ export default function ContactPage() {
                     <Icon name={c.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/40">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
                       {c.label}
                     </p>
-                    <p className="mt-1.5 truncate text-[14.5px] font-bold">{c.value}</p>
-                    <p className="mt-0.5 text-[11.5px] text-white/45">{c.note}</p>
+                    <p className="mt-1.5 truncate text-[15px] font-bold">{c.value}</p>
+                    <p className="mt-0.5 text-[12px] text-white/45">{c.note}</p>
                   </div>
                 </a>
               </Reveal>
@@ -71,7 +71,7 @@ export default function ContactPage() {
       </section>
 
       {/* Form + offices */}
-      <section id="enquiry" className="scroll-mt-24 border-t border-white/[0.07] bg-ink-950 py-16 sm:py-20">
+      <section id="enquiry" className="scroll-mt-24 bg-ink-950 py-16 sm:py-20">
         <Container>
           <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
             <ContactForm />
@@ -92,7 +92,7 @@ export default function ContactPage() {
                         <span aria-hidden className="text-[18px] leading-none">
                           {o.flag}
                         </span>
-                        <h3 className="text-[14.5px] font-bold text-slate-heading">{o.city}</h3>
+                        <h3 className="text-[15px] font-bold text-slate-heading">{o.city}</h3>
                         <span className="ml-auto shrink-0 rounded-full bg-violet-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-violet">
                           {o.label}
                         </span>
@@ -100,7 +100,7 @@ export default function ContactPage() {
 
                       <address className="mt-3 flex gap-2.5 not-italic">
                         <MapPin className="mt-0.5 size-3.5 shrink-0 text-brand-violet" />
-                        <span className="text-[12.5px] leading-relaxed text-slate-body">
+                        <span className="text-[13px] leading-relaxed text-slate-body">
                           {o.lines.map((l) => (
                             <span key={l} className="block">
                               {l}

@@ -55,7 +55,7 @@ export function WhatWeOffer({
             {offer.trail ? ` ${offer.trail}` : ""}
           </h2>
           {offer.body && (
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/55">
               {offer.body}
             </p>
           )}
@@ -99,10 +99,10 @@ export function WhatWeOffer({
                     )}
                   </span>
 
-                  <h3 className="relative mt-5 text-[16.5px] font-bold leading-snug text-white">
+                  <h3 className="relative mt-5 text-[16px] font-bold leading-snug text-white">
                     {c.title}
                   </h3>
-                  <p className="relative mt-3 text-[12.5px] leading-relaxed text-white/50">
+                  <p className="relative mt-3 text-[13px] leading-relaxed text-white/50">
                     {c.body}
                   </p>
                 </article>

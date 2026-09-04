@@ -66,7 +66,7 @@ export default async function BlogPostPage({
         <Container className="relative">
           <div className="mx-auto max-w-3xl py-14 text-center sm:py-16">
             <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center justify-center gap-1 text-[11.5px] text-white/40">
+              <ol className="flex flex-wrap items-center justify-center gap-1 text-[12px] text-white/40">
                 <li>
                   <Link href="/" className="transition-colors hover:text-white">
                     Home
@@ -85,7 +85,7 @@ export default async function BlogPostPage({
               </ol>
             </nav>
 
-            <p className="mt-5 inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-brand-magenta">
+            <p className="mt-5 inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-magenta">
               {post.tag}
             </p>
 
@@ -93,7 +93,7 @@ export default async function BlogPostPage({
               {post.title}
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-[14.5px] leading-relaxed text-white/60">
+            <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-white/60">
               {post.excerpt}
             </p>
 
@@ -206,7 +206,7 @@ function Block({ block }: { block: BlogBlock }) {
   switch (block.kind) {
     case "h":
       return (
-        <h2 className="mt-10 text-[21px] font-extrabold leading-snug tracking-[-0.01em] text-slate-heading sm:text-[24px]">
+        <h2 className="mt-10 text-[22px] font-extrabold leading-snug tracking-[-0.01em] text-slate-heading sm:text-[24px]">
           {block.text}
         </h2>
       );
@@ -214,7 +214,7 @@ function Block({ block }: { block: BlogBlock }) {
       return (
         <ul className="mt-5 space-y-3">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-3 text-[14.5px] leading-relaxed text-slate-body">
+            <li key={item} className="flex gap-3 text-[15px] leading-relaxed text-slate-body">
               <span
                 aria-hidden
                 className="bg-brand-gradient mt-2.5 size-1.5 shrink-0 rounded-full"

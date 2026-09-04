@@ -41,7 +41,7 @@ export function Work() {
                 type="button"
                 onClick={() => setActive(f)}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-[12.5px] font-medium transition-all",
+                  "shrink-0 rounded-full px-4 py-2 text-[13px] font-medium transition-all",
                   active === f
                     ? "bg-brand-gradient text-white"
                     : "border border-white/15 text-white/60 hover:border-white/35 hover:text-white",

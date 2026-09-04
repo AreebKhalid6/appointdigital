@@ -10,7 +10,7 @@ import { callbackForm } from "@/lib/site";
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
 
-const labelBase = "mb-1.5 block text-[11.5px] font-semibold text-slate-heading";
+const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
 
 // Drawn in CSS rather than as an element, so the native select keeps its own
 // keyboard behaviour.
@@ -66,7 +66,7 @@ export function CallbackModal({ open, onClose }: { open: boolean; onClose: () =>
           >
             {callbackForm.title}
           </h2>
-          <p className="mt-2 text-[12.5px] leading-relaxed text-slate-body">
+          <p className="mt-2 text-[13px] leading-relaxed text-slate-body">
             {callbackForm.subtitle}
           </p>
 

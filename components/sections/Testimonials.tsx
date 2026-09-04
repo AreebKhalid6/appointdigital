@@ -27,7 +27,7 @@ export function Testimonials() {
                 ))}
               </div>
             </div>
-            <p className="mt-2.5 text-[12.5px] font-medium text-brand-violet">
+            <p className="mt-2.5 text-[13px] font-medium text-brand-violet">
               {testimonials.reviewCount}
             </p>
           </div>
@@ -54,7 +54,7 @@ export function Testimonials() {
                       <span className="block text-[13px] font-bold text-slate-heading">
                         {t.name}
                       </span>
-                      <span className="block text-[11.5px] text-slate-body">{t.role}</span>
+                      <span className="block text-[12px] text-slate-body">{t.role}</span>
                     </span>
                   </figcaption>
                 </figure>

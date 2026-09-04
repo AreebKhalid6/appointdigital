@@ -88,7 +88,7 @@ export function PageHero({
             <nav aria-label="Breadcrumb">
               <ol
                 className={cn(
-                  "flex flex-wrap items-center justify-center gap-1 text-[11.5px] text-white/40",
+                  "flex flex-wrap items-center justify-center gap-1 text-[12px] text-white/40",
                   hasStage && "lg:justify-start",
                 )}
               >
@@ -107,7 +107,7 @@ export function PageHero({
               </ol>
             </nav>
 
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/70">
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70">
               <Sparkles className="size-3 text-brand-magenta" />
               {eyebrow}
             </p>
@@ -118,7 +118,7 @@ export function PageHero({
 
             <p
               className={cn(
-                "mt-4 text-[14.5px] leading-relaxed text-white/60",
+                "mt-4 text-[15px] leading-relaxed text-white/60",
                 hasStage ? "max-w-xl" : "mx-auto max-w-2xl",
               )}
             >

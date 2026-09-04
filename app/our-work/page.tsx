@@ -35,7 +35,7 @@ export default function OurWorkPage() {
         read as its own section. It now carries the hero's ink straight down
         into the work, separated only by a hairline and the counters themselves.
       */}
-      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-10 text-white sm:py-12">
+      <section className="relative overflow-hidden bg-ink-950 py-10 text-white sm:py-12">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-40 w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[110px]"
@@ -55,8 +55,8 @@ export default function OurWorkPage() {
                     i % 2 === 0 ? "border-l-0" : "border-l"
                   } ${i % 4 === 0 ? "lg:border-l-0" : "lg:border-l"}`}
                 >
-                  <dt className="text-[34px] font-extrabold leading-none tracking-[-0.02em] sm:text-[40px]">
-                    <span className="text-gradient">{s.value}</span>
+                  <dt className="text-[34px] font-extrabold leading-none tracking-[-0.02em] sm:text-[40px] text-white">
+                    {s.value}
                   </dt>
                   <dd className="mt-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/45">
                     {s.label}
@@ -69,7 +69,7 @@ export default function OurWorkPage() {
       </section>
 
       {/* Live builds */}
-      <section className="border-t border-white/[0.07] bg-ink-950 py-16 text-white sm:py-20">
+      <section className="bg-ink-950 py-16 text-white sm:py-20">
         <Container>
           <SectionHeading
             eyebrow={workPage.liveHeading.eyebrow}
@@ -108,7 +108,7 @@ export default function OurWorkPage() {
                       aria-hidden
                       className="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/25 to-transparent"
                     />
-                    <span className="absolute left-4 top-4 rounded-full bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-wide backdrop-blur-sm">
+                    <span className="absolute left-4 top-4 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide backdrop-blur-sm">
                       {p.industry}
                     </span>
                   </div>
@@ -129,14 +129,14 @@ export default function OurWorkPage() {
                       {p.tags.map((t) => (
                         <li
                           key={t}
-                          className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10.5px] font-semibold text-white/65"
+                          className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-white/65"
                         >
                           {t}
                         </li>
                       ))}
                     </ul>
 
-                    <p className="mt-4 text-[11.5px] font-bold text-brand-magenta">
+                    <p className="mt-4 text-[12px] font-bold text-brand-magenta">
                       Visit live site
                     </p>
                   </div>
@@ -169,8 +169,8 @@ export default function OurWorkPage() {
                   <span className={`grid size-11 place-items-center rounded-2xl ${tints[s.tint]}`}>
                     <Icon name={s.icon} className="size-5" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-4 text-[14.5px] font-bold text-slate-heading">{s.label}</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-relaxed text-slate-body">{s.body}</p>
+                  <h3 className="mt-4 text-[15px] font-bold text-slate-heading">{s.label}</h3>
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-slate-body">{s.body}</p>
                 </li>
               </Reveal>
             ))}

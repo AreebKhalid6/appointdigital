@@ -51,7 +51,7 @@ export function PackageGrid({
               )}
             >
               {p.badge && (
-                <span className="bg-brand-gradient absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1 text-[9.5px] font-bold uppercase tracking-wider text-white">
+                <span className="bg-brand-gradient absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                   {p.badge}
                 </span>
               )}
@@ -63,7 +63,7 @@ export function PackageGrid({
                 <h3 className="text-[15px] font-bold text-slate-heading">{p.name}</h3>
               </div>
 
-              <p className="mt-3 border-b border-mist-200 pb-4 text-[12.5px] text-slate-body">
+              <p className="mt-3 border-b border-mist-200 pb-4 text-[13px] text-slate-body">
                 {p.tagline}
               </p>
 
@@ -71,7 +71,7 @@ export function PackageGrid({
                 {p.features.map((f) => (
                   <li
                     key={f}
-                    className="flex items-start justify-center gap-2 text-[12.5px] text-slate-body lg:justify-start"
+                    className="flex items-start justify-center gap-2 text-[13px] text-slate-body lg:justify-start"
                   >
                     <Check className="mt-0.5 size-3.5 shrink-0 text-brand-violet" strokeWidth={3} />
                     {f}
@@ -115,14 +115,14 @@ export function PackageGrid({
               <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-mist-200 pt-3 lg:justify-start">
                 <Link
                   href={pricing.chat.href}
-                  className="flex items-center gap-1.5 text-[11.5px] font-semibold text-brand-violet hover:underline"
+                  className="flex items-center gap-1.5 text-[12px] font-semibold text-brand-violet hover:underline"
                 >
                   <MessageCircle className="size-3.5" />
                   {pricing.chat.label}
                 </Link>
                 <a
                   href={`tel:${pricing.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-body hover:text-slate-heading"
+                  className="flex items-center gap-1.5 text-[12px] font-semibold text-slate-body hover:text-slate-heading"
                 >
                   <Phone className="size-3.5" />
                   {pricing.phone}

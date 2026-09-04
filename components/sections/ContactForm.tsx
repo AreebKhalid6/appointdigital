@@ -8,7 +8,7 @@ import { contactPage } from "@/lib/pages";
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
 
-const labelBase = "mb-1.5 block text-[11.5px] font-semibold text-slate-heading";
+const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
 
 // The arrow is drawn in CSS rather than added as an element, so the native
 // select keeps its own keyboard behaviour.
@@ -32,7 +32,7 @@ export function ContactForm() {
   return (
     <div className="card-light rounded-3xl p-6 sm:p-8">
       <h2 className="text-[20px] font-extrabold text-slate-heading">{contactPage.form.title}</h2>
-      <p className="mt-2 text-[12.5px] leading-relaxed text-slate-body">{contactPage.form.body}</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-slate-body">{contactPage.form.body}</p>
 
       <form onSubmit={onSubmit} className="mt-6 grid gap-3.5 sm:grid-cols-2">
         <div>
@@ -114,7 +114,7 @@ export function ContactForm() {
             {contactPage.form.contactMethods.map((m, i) => (
               <label
                 key={m}
-                className="flex cursor-pointer items-center gap-2 rounded-full border border-mist-200 bg-mist-50 px-3.5 py-2 text-[12.5px] font-semibold text-slate-body transition-colors has-[:checked]:border-brand-violet has-[:checked]:bg-violet-100 has-[:checked]:text-brand-violet"
+                className="flex cursor-pointer items-center gap-2 rounded-full border border-mist-200 bg-mist-50 px-3.5 py-2 text-[13px] font-semibold text-slate-body transition-colors has-[:checked]:border-brand-violet has-[:checked]:bg-violet-100 has-[:checked]:text-brand-violet"
               >
                 <input
                   type="radio"

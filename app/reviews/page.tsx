@@ -96,7 +96,7 @@ export default function ReviewsPage() {
         runs on the hero's ink so the top of the page is one continuous dark
         block, and the score sits in glass rather than floating on white.
       */}
-      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-14 text-white sm:py-16">
+      <section className="relative overflow-hidden bg-ink-950 py-14 text-white sm:py-16">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-64 w-[820px] -translate-x-1/2 -translate-y-1/3 rounded-full opacity-40 blur-[130px]"
@@ -110,7 +110,7 @@ export default function ReviewsPage() {
             <div className="grid lg:grid-cols-[auto_1fr]">
               {/* Score */}
               <div className="border-b border-white/10 px-7 py-8 text-center sm:px-10 lg:border-b-0 lg:border-r lg:text-left">
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/70">
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70">
                   <BadgeCheck className="size-3.5 text-brand-magenta" />
                   {reviewsPage.summary.verdict}
                 </p>
@@ -123,7 +123,7 @@ export default function ReviewsPage() {
                 </p>
 
                 <Stars filled={5} dark size="size-4" className="mt-4 justify-center lg:justify-start" />
-                <p className="mt-3 text-[12.5px] text-white/50">{reviewsPage.summary.count}</p>
+                <p className="mt-3 text-[13px] text-white/50">{reviewsPage.summary.count}</p>
               </div>
 
               {/* Distribution */}
@@ -160,19 +160,22 @@ export default function ReviewsPage() {
             </div>
 
             {/* Counted facts */}
-            <dl className="grid grid-cols-3 border-t border-white/10">
+            {/* Three across from `sm`. On a phone the labels are long enough
+                that three 120px columns wrap every one of them to three lines,
+                so they stack and the divider moves to the top edge. */}
+            <dl className="grid border-t border-white/10 sm:grid-cols-3">
               {facts.map((f, i) => (
                 <div
                   key={f.label}
                   className={cn(
                     "px-4 py-5 text-center",
-                    i > 0 && "border-l border-white/10",
+                    i > 0 && "border-t border-white/10 sm:border-l sm:border-t-0",
                   )}
                 >
                   <dt className="text-[22px] font-extrabold leading-none text-white sm:text-[26px]">
                     {f.value}
                   </dt>
-                  <dd className="mt-2 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-white/40">
+                  <dd className="mt-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-white/40">
                     {f.label}
                   </dd>
                 </div>
@@ -183,7 +186,7 @@ export default function ReviewsPage() {
       </section>
 
       {/* Reviews */}
-      <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink-950 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden bg-ink-950 py-16 text-white sm:py-20">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-40 top-1/3 size-[460px] rounded-full opacity-40 blur-[140px]"
@@ -212,7 +215,7 @@ export default function ReviewsPage() {
                 </blockquote>
 
                 <figcaption className="mt-7 flex flex-wrap items-center gap-3">
-                  <span className="bg-brand-gradient grid size-11 shrink-0 place-items-center rounded-full text-[13px] font-bold text-white">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[13px] font-bold text-white/85">
                     {initials(featured.name)}
                   </span>
                   <span>
@@ -250,7 +253,7 @@ export default function ReviewsPage() {
                   <p className="mt-2 text-[13px] leading-relaxed text-white/55">{r.body}</p>
 
                   <div className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[11.5px] font-bold text-white/80 transition-colors group-hover:border-transparent group-hover:bg-[image:linear-gradient(100deg,var(--color-brand-violet),var(--color-brand-purple)_50%,var(--color-brand-blue))] group-hover:text-white">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-full border border-white/10 bg-white/[0.06] text-[12px] font-bold text-white/80 transition-colors group-hover:border-brand-violet/50 group-hover:bg-brand-violet/15 group-hover:text-white">
                       {initials(r.name)}
                     </span>
                     <div className="min-w-0">
@@ -258,7 +261,7 @@ export default function ReviewsPage() {
                         {r.name}
                         <BadgeCheck className="size-3.5 shrink-0 text-brand-violet" />
                       </p>
-                      <p className="truncate text-[11.5px] text-white/40">
+                      <p className="truncate text-[12px] text-white/40">
                         {r.city} · {r.date}
                       </p>
                     </div>

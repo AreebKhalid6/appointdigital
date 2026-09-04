@@ -40,7 +40,7 @@ export function WhyUs() {
                   <h3 className="mt-4 text-[15px] font-bold text-slate-heading">
                     {p.title}
                   </h3>
-                  <p className="mt-2 text-[12.5px] leading-relaxed text-slate-body">
+                  <p className="mt-2 text-[13px] leading-relaxed text-slate-body">
                     {p.body}
                   </p>
                 </article>

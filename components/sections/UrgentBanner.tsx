@@ -44,7 +44,7 @@ export function UrgentBanner({ padTop = "pt-4" }: { padTop?: string }) {
               <span className="text-gradient">{urgentBanner.titleGradient}</span>
             </h2>
 
-            <p className="mx-auto mt-4 max-w-xl text-[13.5px] leading-relaxed text-white/55">
+            <p className="mx-auto mt-4 max-w-xl text-[14px] leading-relaxed text-white/55">
               {urgentBanner.body}
             </p>
 

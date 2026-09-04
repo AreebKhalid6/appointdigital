@@ -24,11 +24,11 @@ export function QuoteForm() {
 
   return (
     <div className="card-dark rounded-3xl p-6 sm:p-7">
-      <h2 className="text-[21px] font-extrabold leading-tight text-white">
+      <h2 className="text-[22px] font-extrabold leading-tight text-white">
         {quoteForm.titleTop}
         <span className="block text-gradient">{quoteForm.titleGradient}</span>
       </h2>
-      <p className="mt-2.5 text-[12.5px] leading-relaxed text-white/50">
+      <p className="mt-2.5 text-[13px] leading-relaxed text-white/50">
         {quoteForm.subtitle}
       </p>
 

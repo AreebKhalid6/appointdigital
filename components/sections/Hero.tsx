@@ -99,12 +99,12 @@ export function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-1.5 text-[11.5px] font-medium text-white/80 backdrop-blur">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/6 px-4 py-1.5 text-[12px] font-medium text-white/80 backdrop-blur">
               <Sparkles className="size-3.5 text-brand-magenta" />
               {hero.badge}
             </span>
 
-            <h1 className="mt-6 text-[34px] leading-[1.1] font-extrabold tracking-[-0.03em] sm:text-[44px]">
+            <h1 className="mt-6 text-[34px] leading-[1.1] font-extrabold tracking-[-0.03em] sm:text-[42px]">
               {hero.titleLines.map((line, i) => (
                 <span
                   key={line}
@@ -115,7 +115,7 @@ export function Hero() {
               ))}
             </h1>
 
-            <p className="mx-auto mt-5 max-w-md text-[14.5px] leading-relaxed text-white/55 lg:mx-0">
+            <p className="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-white/55 lg:mx-0">
               {hero.body}
             </p>
 
@@ -142,10 +142,10 @@ export function Hero() {
                     className="size-8 shrink-0"
                   />
                   <div className="min-w-0">
-                    <dt className="text-[17px] font-extrabold leading-none text-white">
+                    <dt className="text-[18px] font-extrabold leading-none text-white">
                       {s.value}
                     </dt>
-                    <dd className="mt-1 text-[10.5px] leading-tight text-white/45">
+                    <dd className="mt-1 text-[11px] leading-tight text-white/45">
                       {s.label}
                     </dd>
                   </div>
@@ -420,7 +420,7 @@ function OrbitPill({
       <span className="grid size-5 place-items-center rounded-md bg-brand-violet/30 text-brand-magenta lg:size-7 lg:rounded-lg">
         <Icon name={orbit.icon} className="size-2.5 lg:size-3.5" />
       </span>
-      <span className="whitespace-nowrap text-[9px] font-medium text-white/90 lg:text-[11px]">
+      <span className="whitespace-nowrap text-[10px] font-medium text-white/90 lg:text-[11px]">
         {orbit.label}
       </span>
     </motion.div>

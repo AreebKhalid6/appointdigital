@@ -60,7 +60,7 @@ export function StatsCta({ cta = softwarePage.cta }: { cta?: Copy }) {
                     <dt className="mt-4 text-[26px] font-extrabold leading-none text-white">
                       {s.value}
                     </dt>
-                    <dd className="mt-2 text-[11.5px] leading-tight text-white/50">{s.label}</dd>
+                    <dd className="mt-2 text-[12px] leading-tight text-white/50">{s.label}</dd>
                   </div>
                 </Reveal>
               ))}

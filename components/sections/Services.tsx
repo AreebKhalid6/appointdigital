@@ -42,7 +42,7 @@ export function Services() {
 
                 <ul className="mt-4 flex-1 space-y-2">
                   {s.points.map((p) => (
-                    <li key={p} className="flex items-start justify-center gap-2 text-[12.5px] text-slate-body lg:justify-start">
+                    <li key={p} className="flex items-start justify-center gap-2 text-[13px] text-slate-body lg:justify-start">
                       <Check className="mt-0.5 size-3.5 shrink-0 text-brand-violet" strokeWidth={3} />
                       {p}
                     </li>
@@ -51,9 +51,9 @@ export function Services() {
 
                 <Link
                   href={s.href}
-                  className="mt-5 inline-flex items-center justify-center gap-1.5 text-[12.5px] font-bold text-slate-heading transition-colors hover:text-brand-violet lg:justify-start"
+                  className="mt-5 inline-flex items-center justify-center gap-1.5 text-[13px] font-bold text-slate-heading transition-colors hover:text-brand-violet lg:justify-start"
                 >
-                  Learn More
+                  Learn more
                   <ArrowRight className="size-3.5 text-brand-magenta" strokeWidth={2.5} />
                 </Link>
               </article>

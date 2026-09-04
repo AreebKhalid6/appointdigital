@@ -48,7 +48,7 @@ export default async function ThankYouPage({
               <CheckCircle2 className="size-8" />
             </span>
 
-            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.16em] text-white/70">
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70">
               <Sparkles className="size-3 text-brand-magenta" />
               {thankYou.eyebrow}
             </p>
@@ -57,7 +57,7 @@ export default async function ThankYouPage({
               {copy.title}
             </h1>
 
-            <p className="mx-auto mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/60">
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-white/60">
               {copy.body}
             </p>
 
@@ -93,7 +93,7 @@ export default async function ThankYouPage({
                     <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-body/60">
                       Step {i + 1}
                     </p>
-                    <h2 className="mt-1 text-[15.5px] font-bold text-slate-heading">{n.title}</h2>
+                    <h2 className="mt-1 text-[16px] font-bold text-slate-heading">{n.title}</h2>
                     <p className="mt-1.5 text-[13px] leading-relaxed text-slate-body">{n.body}</p>
                   </div>
                 </li>

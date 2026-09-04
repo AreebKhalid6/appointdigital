@@ -57,8 +57,8 @@ export function ClientQuotes({
                 </blockquote>
 
                 <figcaption className="mt-4 border-t border-mist-200 pt-4">
-                  <p className="text-[13.5px] font-bold text-slate-heading">{t.name}</p>
-                  <p className="mt-0.5 text-[11.5px] text-slate-body">{t.role}</p>
+                  <p className="text-[14px] font-bold text-slate-heading">{t.name}</p>
+                  <p className="mt-0.5 text-[12px] text-slate-body">{t.role}</p>
                 </figcaption>
               </figure>
             </Reveal>

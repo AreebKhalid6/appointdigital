@@ -18,8 +18,8 @@ export function StatsStrip() {
                 strokeWidth={1.5}
               />
               <div className="text-left">
-                <dt className="text-[27px] font-extrabold leading-none text-white">{s.value}</dt>
-                <dd className="mt-1.5 text-[12.5px] text-white/50">{s.label}</dd>
+                <dt className="text-[28px] font-extrabold leading-none text-white">{s.value}</dt>
+                <dd className="mt-1.5 text-[13px] text-white/50">{s.label}</dd>
               </div>
             </div>
           ))}

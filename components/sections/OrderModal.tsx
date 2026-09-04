@@ -11,7 +11,7 @@ import { orderForm, type Plan } from "@/lib/site";
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
 
-const labelBase = "mb-1.5 block text-[11.5px] font-semibold text-slate-heading";
+const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
 
 /**
  * Everything the prefilled "Package details" says is derived here, from the
@@ -95,7 +95,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
               </span>
             </div>
 
-            <p className="mt-2 text-[12.5px] text-slate-body">{plan.tagline}</p>
+            <p className="mt-2 text-[13px] text-slate-body">{plan.tagline}</p>
 
             <form onSubmit={onSubmit} className="mt-5">
               {/* Carries the choice into the submitted form data. */}

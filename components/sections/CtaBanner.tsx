@@ -39,7 +39,7 @@ export function CtaBanner() {
               <h2 className="text-[24px] font-extrabold leading-tight text-white sm:text-[32px]">
                 {ctaBanner.title}
               </h2>
-              <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-white/75">
+              <p className="mt-3 max-w-xl text-[14px] leading-relaxed text-white/75">
                 {ctaBanner.body}
               </p>
 
@@ -104,7 +104,7 @@ export function CtaBanner() {
                 {ctaBanner.assurances.map((a) => (
                   <li
                     key={a}
-                    className="flex items-center justify-center gap-1.5 text-[11.5px] font-medium text-white/80"
+                    className="flex items-center justify-center gap-1.5 text-[12px] font-medium text-white/80"
                   >
                     <span className="size-1.5 rounded-full bg-white/70" />
                     {a}

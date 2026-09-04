@@ -43,8 +43,8 @@ export function WorkGallery() {
                   />
                 </div>
                 <div className="flex items-center justify-between gap-3 p-4">
-                  <h3 className="text-[13.5px] font-bold text-slate-heading">{g.name}</h3>
-                  <span className="shrink-0 rounded-full bg-violet-100 px-2.5 py-1 text-[10.5px] font-bold text-brand-violet">
+                  <h3 className="text-[14px] font-bold text-slate-heading">{g.name}</h3>
+                  <span className="shrink-0 rounded-full bg-violet-100 px-2.5 py-1 text-[11px] font-bold text-brand-violet">
                     {g.industry}
                   </span>
                 </div>

@@ -22,7 +22,7 @@ export function TrustBar() {
               {[...trustBar.logos, ...trustBar.logos].map((logo, i) => (
                 <span
                   key={`${logo}-${i}`}
-                  className="whitespace-nowrap text-[17px] font-bold tracking-tight text-slate-heading/35 transition-colors hover:text-slate-heading/70 sm:text-xl"
+                  className="whitespace-nowrap text-[18px] font-bold tracking-tight text-slate-heading/35 transition-colors hover:text-slate-heading/70 sm:text-xl"
                 >
                   {logo}
                 </span>
