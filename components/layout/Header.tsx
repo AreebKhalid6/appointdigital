@@ -102,6 +102,13 @@ export function Header() {
         it would make the header the containing block for the overlay's fixed
         positioning and trap the whole mobile menu inside these 72px.
       */}
+      {/*
+        A hairline of the brand ramp along the very top edge of the page. It is
+        the one thing on the bar that is there for its own sake — a header that
+        is only a container for links has nothing of the brand in it at all.
+      */}
+      <span aria-hidden className="bg-brand-gradient absolute inset-x-0 top-0 z-30 h-[3px]" />
+
       <div
         className={cn(
           "relative z-20 transition-colors duration-300",
@@ -123,24 +130,7 @@ export function Header() {
             />
 
             <div className="flex items-center gap-2 sm:gap-3">
-              {/*
-                The number, next to the ask. An agency header that only offers a
-                form is asking everyone to wait; some people would rather ring.
-                It hides before the nav does, so it is never what causes the
-                crowding.
-              */}
-              <a
-                href={contactDetails.phoneHref}
-                className={cn(
-                  "hidden items-center gap-2 rounded-full border px-3.5 py-2 text-[13px] font-semibold transition-colors xl:inline-flex",
-                  !mobileOpen && scrolled
-                    ? "border-mist-200 text-slate-heading hover:border-brand-violet hover:text-brand-violet"
-                    : "border-white/15 text-white/85 hover:border-white/35 hover:text-white",
-                )}
-              >
-                <Phone className="size-3.5 text-brand-violet" />
-                {contactDetails.phone}
-              </a>
+              <OfficeStatus onLight={!mobileOpen && scrolled} />
 
               {/*
                 Below lg the menu carries its own "Start Your Project" CTA, so a
@@ -182,6 +172,100 @@ export function Header() {
         onClose={closeMenu}
       />
     </header>
+  );
+}
+
+/**
+ * Whether the Croydon office is open right now.
+ *
+ * The header's one idea: rather than listing links and a number, it says
+ * whether ringing that number will actually reach a person. Mon–Fri, 9am–6pm
+ * London — the hours the contact page already advertises.
+ *
+ * It resolves after mount rather than during render. The server has no idea
+ * what time it is where the visitor is, and rendering a clock-dependent value
+ * on both sides is how you get a hydration mismatch.
+ */
+function useOfficeOpen() {
+  const [open, setOpen] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const check = () => {
+      const now = new Date();
+      const london = new Date(
+        now.toLocaleString("en-US", { timeZone: "Europe/London" }),
+      );
+      const day = london.getDay();
+      const hour = london.getHours();
+      setOpen(day >= 1 && day <= 5 && hour >= 9 && hour < 18);
+    };
+    check();
+    // Re-checked on the minute so the badge cannot sit stale on a long visit.
+    const id = window.setInterval(check, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return open;
+}
+
+/**
+ * The number, and whether calling it will reach anyone.
+ *
+ * One element doing two jobs: a header phone number that never says whether
+ * the line is staffed is a number people ring at 11pm and give up on.
+ */
+function OfficeStatus({ onLight }: { onLight: boolean }) {
+  const open = useOfficeOpen();
+
+  return (
+    <a
+      href={contactDetails.phoneHref}
+      title={
+        open === null
+          ? contactDetails.phone
+          : open
+            ? "We are in the office now"
+            : "Outside office hours — leave a message and we will call back"
+      }
+      className={cn(
+        "hidden items-center gap-2.5 rounded-full border py-2 pl-3 pr-3.5 transition-colors xl:inline-flex",
+        onLight
+          ? "border-mist-200 hover:border-brand-violet"
+          : "border-white/15 hover:border-white/35",
+      )}
+    >
+      <span aria-hidden className="relative grid size-2 place-items-center">
+        {/* The halo only runs while someone is actually there to answer. */}
+        {open && (
+          <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
+        )}
+        <span
+          className={cn(
+            "relative size-2 rounded-full",
+            open === null ? "bg-slate-body/40" : open ? "bg-emerald-400" : "bg-amber-400",
+          )}
+        />
+      </span>
+
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            "text-[9.5px] font-bold uppercase tracking-[0.13em]",
+            onLight ? "text-slate-body/70" : "text-white/45",
+          )}
+        >
+          {open === null ? "Call us" : open ? "Open now" : "Leave a message"}
+        </span>
+        <span
+          className={cn(
+            "mt-1 text-[13px] font-semibold",
+            onLight ? "text-slate-heading" : "text-white",
+          )}
+        >
+          {contactDetails.phone}
+        </span>
+      </span>
+    </a>
   );
 }
 
