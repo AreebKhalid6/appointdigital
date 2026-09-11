@@ -7,6 +7,8 @@ import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { callbackForm } from "@/lib/site";
 import { Select } from "@/components/ui/Select";
+import { PhoneField } from "@/components/ui/PhoneField";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -26,8 +28,7 @@ export function CallbackModal({ open, onClose }: { open: boolean; onClose: () =>
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("callback request", new FormData(e.currentTarget));
     // The rail lives in the root layout and survives the navigation, so the
     // dialog has to be dismissed by hand before the confirmation page shows.
     onClose();
@@ -86,15 +87,7 @@ export function CallbackModal({ open, onClose }: { open: boolean; onClose: () =>
               <label className={labelBase} htmlFor="cb-phone">
                 {callbackForm.fields.phone.label}
               </label>
-              <input
-                id="cb-phone"
-                name="phone"
-                type="tel"
-                required
-                autoComplete="tel"
-                placeholder={callbackForm.fields.phone.placeholder}
-                className={`${fieldBase} h-11`}
-              />
+              <PhoneField id="cb-phone" required placeholder={callbackForm.fields.phone.placeholder} />
             </div>
 
             <div>

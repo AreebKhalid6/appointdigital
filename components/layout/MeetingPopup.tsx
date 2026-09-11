@@ -6,8 +6,10 @@ import { ArrowRight, CalendarCheck, Loader2 } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { Icon } from "@/components/ui/Icon";
+import { PhoneField } from "@/components/ui/PhoneField";
 import { meetingPopup } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { sendEnquiry } from "@/lib/enquiry";
 
 /** Marks the invite as spent so it shows once per browsing session, not once per page. */
 const SEEN_KEY = "ad-meeting-popup-seen";
@@ -61,8 +63,7 @@ export function MeetingPopup() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("meeting request", new FormData(e.currentTarget));
     // The invite lives in the root layout, so it survives the navigation —
     // it has to be dismissed by hand or it would follow them to /thank-you.
     close();
@@ -164,14 +165,7 @@ export function MeetingPopup() {
                 <label className={labelBase} htmlFor="mp-phone">
                   {meetingPopup.fields.phone.label}
                 </label>
-                <input
-                  id="mp-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder={meetingPopup.fields.phone.placeholder}
-                  className={`${fieldBase} h-11`}
-                />
+                <PhoneField id="mp-phone" placeholder={meetingPopup.fields.phone.placeholder} />
               </div>
 
               <div className="sm:col-span-2">

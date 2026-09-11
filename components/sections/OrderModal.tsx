@@ -17,6 +17,8 @@ import {
 } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
 import { Money, MoneyWas } from "@/components/ui/Money";
+import { PhoneField } from "@/components/ui/PhoneField";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -65,8 +67,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("package order", new FormData(e.currentTarget));
     // Dismiss first: the confirmation is a page now, and a dialog left open
     // over it would hide the calendar it exists to show.
     onClose();
@@ -167,14 +168,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
                   <label className={labelBase} htmlFor="of-phone">
                     {orderForm.fields.phone.label}
                   </label>
-                  <input
-                    id="of-phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder={orderForm.fields.phone.placeholder}
-                    className={`${fieldBase} h-11`}
-                  />
+                  <PhoneField id="of-phone" placeholder={orderForm.fields.phone.placeholder} />
                 </div>
 
                 <div className="sm:col-span-2">

@@ -133,7 +133,7 @@ export const meetingPopup = {
     service: "What can we help with?",
     name: { label: "Full name", placeholder: "Your full name" },
     email: { label: "Email", placeholder: "you@example.com" },
-    phone: { label: "Phone number", placeholder: "+44 \u2026" },
+    phone: { label: "Phone number", placeholder: "20 3633 3784" },
     message: {
       label: "Message",
       placeholder: "Tell us when you prefer to meet and what you need",
@@ -503,7 +503,7 @@ export const orderForm = {
   fields: {
     name: { label: "Full name", placeholder: "Your full name" },
     email: { label: "Email", placeholder: "you@example.com" },
-    phone: { label: "Phone number", placeholder: "+44 \u2026" },
+    phone: { label: "Phone number", placeholder: "20 3633 3784" },
     details: { label: "Package details" },
   },
   submit: "Let\u2019s get started",
@@ -754,7 +754,7 @@ export const callbackForm = {
   times: ["As soon as possible", "Morning (9am – 12pm)", "Afternoon (12pm – 5pm)", "Evening (5pm – 8pm)"],
   fields: {
     name: { label: "Full name", placeholder: "Your full name" },
-    phone: { label: "Phone number", placeholder: "+44 …" },
+    phone: { label: "Phone number", placeholder: "20 3633 3784" },
     time: { label: "Best time to call" },
     message: { label: "What is it about?", placeholder: "A new website, a store, a quote — a line is plenty" },
   },
