@@ -20,16 +20,21 @@ const RING = { cx: 707, cy: 462, r: 309 };
 const LOGO = { cx: 704, cy: 508 };
 const BURST = { cx: 711, cy: 756 };
 
-// The AD glyphs live in their own layer (hero-logo.png) so they can move
-// independently of the ring they sit inside; hero-base.png is the same render
-// with those glyphs taken out. Together they recompose the original exactly.
-// This box is where the logo layer sits within the artwork frame.
-const LOGO_BOX = {
-  left: `${(428 / ART_W) * 100}%`,
-  top: `${(186 / ART_H) * 100}%`,
-  width: `${(550 / ART_W) * 100}%`,
-  height: `${(474 / ART_H) * 100}%`,
+// hero-art.webp is the whole render — ring, podium, glyphs, nothing removed —
+// so no cut can clip a letterform. hero-glyphs.webp is the AD cut from that
+// same render and laid back exactly on top of its own twin, which is what lets
+// it drift without opening a hole in the artwork behind it. Cutting the glyphs
+// OUT of the base is what used to chop the A's foot and leave a dark seam.
+const GLYPH_BOX = {
+  left: `${(436 / ART_W) * 100}%`,
+  top: `${(269 / ART_H) * 100}%`,
+  width: `${(533 / ART_W) * 100}%`,
+  height: `${(392 / ART_H) * 100}%`,
 };
+
+const GLYPH_CLIP = "url(/images/hero-glyphs.webp)";
+const GLYPH_SHEEN =
+  "linear-gradient(102deg, transparent 38%, rgba(255,255,255,0.30) 47%, rgba(214,232,255,0.44) 50%, rgba(255,255,255,0.30) 53%, transparent 62%)";
 
 // Circumference, so the travelling arcs can be sized as a fraction of the ring.
 const RING_LEN = 2 * Math.PI * RING.r;
@@ -169,7 +174,7 @@ export function Hero() {
               transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
             >
               <Image
-                src="/images/hero-base.png"
+                src="/images/hero-art.webp"
                 alt="Appoint Digital 3D logo on a glowing podium"
                 fill
                 priority
@@ -336,25 +341,26 @@ export function Hero() {
                     </>
                   )}
                 </ellipse>
+
               </svg>
 
               {/*
-                The AD itself. It hovers and breathes inside the ring rather
-                than with it — the ring's own drift is much slower, so the logo
-                reads as floating within the circle.
+                The AD itself, drifting inside the ring. It is cut from the same
+                pass as the stage behind it, so nothing of the letterform is
+                lost between the two — the A keeps its foot.
               */}
               <motion.div
                 className="absolute"
-                style={LOGO_BOX}
+                style={GLYPH_BOX}
                 animate={
                   reduceMotion
                     ? undefined
-                    : { y: [0, -10, 0, 10, 0], scale: [1, 1.035, 1, 0.985, 1] }
+                    : { y: [0, -2, 0, 2, 0], scale: [1, 1.006, 1, 0.997, 1] }
                 }
                 transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
               >
                 <Image
-                  src="/images/hero-logo.png"
+                  src="/images/hero-glyphs.webp"
                   alt=""
                   aria-hidden
                   fill
@@ -362,6 +368,33 @@ export function Hero() {
                   sizes="(min-width: 1536px) 19rem, (min-width: 1280px) 17rem, (min-width: 1024px) 14rem, 36vw"
                   className="object-contain"
                 />
+
+                {/* The sheen. Blending sits on the wrapper, which is what puts
+                    it against the glyphs rather than against its own child. */}
+                {!reduceMotion && (
+                  <div
+                    className="absolute inset-0 overflow-hidden"
+                    style={{
+                      maskImage: GLYPH_CLIP,
+                      WebkitMaskImage: GLYPH_CLIP,
+                      maskSize: "100% 100%",
+                      WebkitMaskSize: "100% 100%",
+                      mixBlendMode: "screen",
+                    }}
+                  >
+                    <motion.div
+                      className="absolute inset-y-0 w-[220%]"
+                      style={{ left: "-60%", background: GLYPH_SHEEN }}
+                      animate={{ x: ["0%", "46%"] }}
+                      transition={{
+                        duration: 2.6,
+                        repeat: Infinity,
+                        repeatDelay: 4.4,
+                        ease: "easeInOut",
+                      }}
+                    />
+                  </div>
+                )}
               </motion.div>
             </motion.div>
 

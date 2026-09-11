@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
@@ -13,7 +13,7 @@ import { contactDetails, contactPage } from "@/lib/pages";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to Appoint Digital about your website, ecommerce store or app. Offices in Croydon, Dublin and Menlo Park — replies within one business hour.",
+    "Talk to Appoint Digital about your website, ecommerce store or app. Offices in Dublin, Croydon and Menlo Park — replies within one business hour.",
 };
 
 export default function ContactPage() {
@@ -108,6 +108,22 @@ export default function ContactPage() {
                           ))}
                         </span>
                       </address>
+
+                      {/* The local numbers, under the address they belong to. */}
+                      <ul className="mt-3 space-y-1.5">
+                        {o.phones.map((t) => (
+                          <li key={t.value} className="flex gap-2.5">
+                            <Phone className="mt-0.5 size-3.5 shrink-0 text-brand-violet" />
+                            <a
+                              href={t.href}
+                              className="text-[13px] font-semibold text-slate-heading transition-colors hover:text-brand-violet"
+                            >
+                              {t.value}
+                              <span className="ml-1.5 font-medium text-slate-body">{t.label}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     </li>
                   </Reveal>
                 ))}
