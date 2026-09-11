@@ -26,7 +26,7 @@ export function Pricing() {
         <div className="bg-brand-gradient-soft mt-8 flex flex-col items-center gap-4 rounded-2xl px-6 py-6 text-center sm:flex-row sm:justify-center sm:text-left">
           <p className="text-[14px] font-medium text-slate-heading">{pricing.footnote}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Button href="/pricing" size="sm" variant="outline" className="shrink-0">
+            <Button href="/services/website-design/pricing" size="sm" variant="outline" className="shrink-0">
               See all packages
             </Button>
             <Button href={pricing.footnoteCta.href} size="sm" arrow className="shrink-0">

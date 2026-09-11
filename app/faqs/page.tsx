@@ -102,7 +102,7 @@ export default function FaqsPage() {
         title="What it costs, and"
         titleGradient="when you pay."
         body="Pricing, deposits, the guarantee and what happens if you outgrow a package."
-        viewAll={{ label: "See all packages", href: "/pricing" }}
+        viewAll={{ label: "See website packages", href: "/services/website-design/pricing" }}
       />
 
       <Faqs

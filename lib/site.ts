@@ -22,9 +22,25 @@ export const nav = [
       { label: "Social Media Marketing", href: "/services/smm", icon: "Share2" },
     ],
   },
-  // No Pricing entry: prices are quoted on the service pages themselves, and
-  // /pricing plus the per-service pricing pages are still there for anyone
-  // linked straight to them.
+  // Pricing, one page per service. There is deliberately no "all packages"
+  // entry above them: that page tried to quote eight services at once and was
+  // the only one in the menu that answered a question nobody asks in those
+  // words — people want to know what a website costs, or what SEO costs.
+  {
+    label: "Pricing",
+    href: "/services/website-design/pricing",
+    icon: "Package",
+    children: [
+      { label: "Website Design", href: "/services/website-design/pricing", icon: "MonitorSmartphone" },
+      { label: "eCommerce Development", href: "/services/ecommerce/pricing", icon: "ShoppingBag" },
+      { label: "Logo & Branding", href: "/services/branding/pricing", icon: "PenTool" },
+      { label: "Mobile Apps", href: "/services/mobile-apps/pricing", icon: "Smartphone" },
+      { label: "Custom Software", href: "/services/software/pricing", icon: "Braces" },
+      { label: "SEO", href: "/services/seo/pricing", icon: "Search" },
+      { label: "PPC Management", href: "/services/ppc/pricing", icon: "MousePointerClick" },
+      { label: "Social Media Marketing", href: "/services/smm/pricing", icon: "Share2" },
+    ],
+  },
   { label: "Our Work", href: "/our-work", icon: "FolderOpen" },
   { label: "Reviews", href: "/reviews", icon: "Star" },
   { label: "About Us", href: "/about", icon: "Users" },
@@ -280,7 +296,7 @@ export const pricing = {
   chat: { label: "Live chat", href: "https://wa.me/442036333784" },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
-  detailsCta: { label: "View details", href: "/pricing" },
+  detailsCta: { label: "View details", href: "/services/website-design/pricing" },
   plans: [
     {
       icon: "PenTool",
@@ -564,6 +580,20 @@ export const footer = {
       ],
     },
     {
+      title: "Pricing",
+      links: [
+        { label: "Website Design pricing", href: "/services/website-design/pricing" },
+        { label: "eCommerce pricing", href: "/services/ecommerce/pricing" },
+        { label: "Logo & Branding pricing", href: "/services/branding/pricing" },
+        { label: "Mobile Apps pricing", href: "/services/mobile-apps/pricing" },
+        { label: "Custom Software pricing", href: "/services/software/pricing" },
+        { label: "SEO pricing", href: "/services/seo/pricing" },
+        { label: "PPC pricing", href: "/services/ppc/pricing" },
+        { label: "Social media pricing", href: "/services/smm/pricing" },
+        { label: "Book a consultation", href: "/contact#book" },
+      ],
+    },
+    {
       title: "Company",
       links: [
         { label: "About Us", href: "/about" },
@@ -700,37 +730,6 @@ export const ecommercePricing = {
 export type Plan =
   | (typeof pricing.plans)[number]
   | (typeof ecommercePricing.plans)[number];
-
-/** Copy for /pricing — the two package families plus what sits around them. */
-export const pricingPage = {
-  eyebrow: "PACKAGES & PRICING",
-  title: "Affordable designs for brands of",
-  titleGradient: "every size.",
-  body: "Promotional websites and ecommerce stores with clear scope, fixed prices and 20% off — no toggles, no small print, no surprises at the end.",
-  terms: [
-    { icon: "Wallet", title: "50% upfront", body: "Balance due on completion, never before." },
-    { icon: "HeartHandshake", title: "Satisfaction guarantee", body: "Love it, or we will make it right." },
-    { icon: "CalendarCheck", title: "On-time delivery", body: "Clear timelines, no guesswork." },
-  ],
-  website: {
-    eyebrow: "PROMOTIONAL WEBSITE",
-    title: "Pick a package that's easy on your",
-    titleGradient: "wallet",
-    body: "Eight website packages, from a single landing page to an unlimited custom build. Every one includes a dedicated account manager and a money back guarantee.",
-  },
-  addOns: {
-    eyebrow: "ADD-ONS",
-    title: "Bolt anything on when you",
-    titleGradient: "need it",
-    body: "Add these to any package above, at any point — before you start or long after launch.",
-    items: [
-      { icon: "Search", tint: "violet", name: "SEO boost", price: "From £499", body: "On-page foundations, titles and structure so people can find you." },
-      { icon: "PenLine", tint: "blue", name: "Copywriting", price: "From £299", body: "Clear page copy and CTAs that match your offer and your voice." },
-      { icon: "Wrench", tint: "emerald", name: "Maintenance", price: "From £99/mo", body: "Updates, backups and a steady hand on the site after launch." },
-      { icon: "Palette", tint: "orange", name: "Logo design", price: "From £399", body: "A mark and the basics that sit cleanly on your new site." },
-    ],
-  },
-};
 
 /**
  * The booking calendar embedded on /thank-you and the contact page.

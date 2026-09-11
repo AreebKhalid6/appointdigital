@@ -60,8 +60,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         body={service.blurb}
         breadcrumb={[
           { label: "Home", href: "/" },
-          { label: "Pricing", href: "/pricing" },
-          { label: service.name },
+          { label: "Services", href: "/services" },
+          { label: `${service.name} pricing` },
         ]}
         primaryCta={{ label: "Request a custom quote", href: "/contact" }}
       />
