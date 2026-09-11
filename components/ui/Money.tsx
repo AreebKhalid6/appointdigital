@@ -1,5 +1,12 @@
 import { Fragment } from "react";
-import { CURRENCY_CODES, parsePrices, renderToken } from "@/lib/currency";
+import {
+  BASE_CURRENCY,
+  CURRENCY_CODES,
+  convertWas,
+  format,
+  parsePrices,
+  renderToken,
+} from "@/lib/currency";
 
 /**
  * Text with its prices shown in the visitor's currency.
@@ -43,6 +50,37 @@ export function Money({ children }: { children: string }) {
           </Fragment>
         ),
       )}
+    </>
+  );
+}
+
+/**
+ * The struck-through price on a package card.
+ *
+ * It needs the selling price beside it, which is why it is not just another
+ * `<Money>`: the two figures have to convert together or the discount on the
+ * badge stops being true. See `convertWas`.
+ *
+ * Falls back to a plain `<Money>` if either string has no price in it, so a
+ * package quoted as "On request" cannot break the card.
+ */
+export function MoneyWas({ price, was }: { price: string; was: string }) {
+  const from = parsePrices(price).find((p) => typeof p !== "string");
+  const to = parsePrices(was).find((p) => typeof p !== "string");
+
+  if (typeof from === "string" || typeof to === "string" || !from || !to) {
+    return <Money>{was}</Money>;
+  }
+
+  return (
+    <>
+      {CURRENCY_CODES.map((code) => (
+        <span key={code} data-money={code}>
+          {code === BASE_CURRENCY
+            ? to.source
+            : format(convertWas(from.pounds, to.pounds, code), code)}
+        </span>
+      ))}
     </>
   );
 }

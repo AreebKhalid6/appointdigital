@@ -7,9 +7,16 @@ import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { Icon, tints } from "@/components/ui/Icon";
 import { orderForm, type Plan } from "@/lib/site";
-import { BASE_CURRENCY, convertText, type CurrencyCode } from "@/lib/currency";
+import {
+  BASE_CURRENCY,
+  convertText,
+  convertWas,
+  format,
+  parsePrices,
+  type CurrencyCode,
+} from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
-import { Money } from "@/components/ui/Money";
+import { Money, MoneyWas } from "@/components/ui/Money";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -27,8 +34,23 @@ const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
  */
 export function packageSummary(plan: Plan, currency: CurrencyCode = BASE_CURRENCY) {
   const includes = plan.features.slice(0, 3).join(", ");
-  const summary = `${plan.tagline}. ${plan.price} (was ${plan.was}). Includes: ${includes}.`;
+  const summary = `${plan.tagline}. ${plan.price} (was ${wasText(plan, currency)}). Includes: ${includes}.`;
   return convertText(summary, currency);
+}
+
+/**
+ * The struck-through price as text, converted alongside the selling price so
+ * the emailed summary quotes the same discount the card did. Left in pounds
+ * for `convertText` to pick up when the plan has no parseable price.
+ */
+function wasText(plan: Plan, currency: CurrencyCode): string {
+  if (currency === BASE_CURRENCY) return plan.was;
+
+  const from = parsePrices(plan.price).find((p) => typeof p !== "string");
+  const to = parsePrices(plan.was).find((p) => typeof p !== "string");
+  if (typeof from === "string" || typeof to === "string" || !from || !to) return plan.was;
+
+  return format(convertWas(from.pounds, to.pounds, currency), currency);
 }
 
 /**
@@ -97,7 +119,7 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
                 <Money>{plan.price}</Money>
               </span>
               <span className="text-[13px] font-semibold text-slate-body/60 line-through">
-                <Money>{plan.was}</Money>
+                <MoneyWas price={plan.price} was={plan.was} />
               </span>
               <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-600">
                 {plan.discount}

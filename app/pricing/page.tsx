@@ -14,7 +14,7 @@ import { Money } from "@/components/ui/Money";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Promotional website packages from £175 and ecommerce stores from £699 — fixed scope, 80% off, a dedicated account manager and a money back guarantee.",
+    "Promotional website packages from £175 and ecommerce stores from £699 — fixed scope, 20% off, a dedicated account manager and a money back guarantee.",
 };
 
 const faqs = [

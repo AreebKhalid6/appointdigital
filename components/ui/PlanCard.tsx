@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { Money } from "@/components/ui/Money";
+import { Money, MoneyWas } from "@/components/ui/Money";
 import { cn } from "@/lib/utils";
 
 export type PlanCardData = {
@@ -114,7 +114,7 @@ export function PlanCard({
               dark ? "text-white/35" : "text-slate-body/60",
             )}
           >
-            <Money>{plan.was}</Money>
+            <MoneyWas price={plan.price} was={plan.was} />
           </span>
           <span
             className={cn(

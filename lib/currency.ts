@@ -107,6 +107,49 @@ export function convert(pounds: number, code: CurrencyCode): number {
   return round(pounds * CURRENCIES[code].rate, pounds % 100 === 0);
 }
 
+/**
+ * The smallest price-shaped figure at or above `amount`.
+ *
+ * `round` above rounds to the *nearest* price point, which is right for a
+ * price someone pays. A struck-through price is different: it carries a claim
+ * ("20% off!") that the two numbers either honour or do not, so this one only
+ * ever rounds up. The saving a visitor works out is then always at least the
+ * one on the badge.
+ */
+function pricePointAtLeast(amount: number): number {
+  const step = amount < 1_000 ? 10 : amount < 10_000 ? 100 : 1_000;
+  // Within a step, a price reads naturally on its half mark or its top mark:
+  // 245 or 249, then 3,149 or 3,199, then 18,499 or 18,999.
+  const offsets = step === 10 ? [5, 9] : [step / 2 - 1, step - 1];
+
+  for (let base = Math.floor(amount / step) * step; ; base += step) {
+    for (const offset of offsets) {
+      const candidate = base + offset;
+      if (candidate >= amount) return candidate;
+    }
+  }
+}
+
+/**
+ * The struck-through price, in `code`, derived from the *converted* selling
+ * price rather than converted on its own.
+ *
+ * Converting the two numbers independently is what breaks the offer. Each one
+ * lands on its own nearest price point, the gap between them drifts, and a
+ * card that reads "£899 was £1,125 — 20% off!" turns into "€1,099 was €1,299 —
+ * 20% off!", which is 15%. Here the ratio the pounds were authored with is
+ * applied to the converted price, so the discount on the badge survives the
+ * trip into dollars and euros.
+ */
+export function convertWas(
+  poundsPrice: number,
+  poundsWas: number,
+  code: CurrencyCode,
+): number {
+  if (code === BASE_CURRENCY) return poundsWas;
+  return pricePointAtLeast(convert(poundsPrice, code) * (poundsWas / poundsPrice));
+}
+
 export function format(amount: number, code: CurrencyCode): string {
   return CURRENCIES[code].symbol + amount.toLocaleString("en-GB");
 }
