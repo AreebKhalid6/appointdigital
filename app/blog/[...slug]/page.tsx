@@ -11,8 +11,10 @@ import { PostCard } from "@/components/ui/PostCard";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { blogPage, blogPosts, getPost, type BlogBlock } from "@/lib/blog";
 
+// A catch-all rather than [slug]: the imported posts keep the live site's own
+// paths, and some of those are nested — /blog/marketing/how-to-increase-google-reviews.
 export function generateStaticParams() {
-  return blogPosts.map((p) => ({ slug: p.slug }));
+  return blogPosts.map((p) => ({ slug: p.slug.split("/") }));
 }
 
 // Every article is in `blogPosts`, so anything else is a typo or a dead link.
@@ -21,10 +23,10 @@ export const dynamicParams = false;
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string[] }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = getPost(slug.join("/"));
   if (!post) return {};
   return {
     title: post.title,
@@ -42,10 +44,10 @@ export async function generateMetadata({
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string[] }>;
 }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = getPost(slug.join("/"));
   if (!post) notFound();
 
   const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
