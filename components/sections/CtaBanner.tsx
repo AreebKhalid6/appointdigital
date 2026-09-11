@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { CtaShell } from "@/components/ui/CtaShell";
 import { ctaBanner, quoteForm } from "@/lib/site";
 import { Select } from "@/components/ui/Select";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const field =
   "h-11 w-full rounded-full border border-white/25 bg-white/95 px-4 text-[13px] text-slate-heading outline-none transition-shadow placeholder:text-slate-body/55 focus:ring-2 focus:ring-white";
@@ -27,8 +28,7 @@ export function CtaBanner() {
     setTried(true);
     if (!service) return;
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("quote request", new FormData(e.currentTarget));
     router.push("/thank-you?from=quote");
   }
 

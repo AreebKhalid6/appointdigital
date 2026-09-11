@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { contactPage } from "@/lib/pages";
-import { DIAL_CODES } from "@/lib/region";
 import { Select } from "@/components/ui/Select";
+import { PhoneField } from "@/components/ui/PhoneField";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
@@ -14,7 +15,6 @@ const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
 
 export function ContactForm() {
   const [state, setState] = useState<"idle" | "sending">("idle");
-  const [dial, setDial] = useState(DIAL_CODES[0].code);
   const [help, setHelp] = useState("");
   const [region, setRegion] = useState("");
   // A custom listbox cannot lean on the browser's own "please choose an item"
@@ -23,27 +23,13 @@ export function ContactForm() {
   const [tried, setTried] = useState(false);
   const router = useRouter();
 
-  /*
-   * Preselect the caller's own country code.
-   *
-   * `data-region` is stamped on <html> before the first paint from the
-   * visitor's country (see app/layout.tsx), but this field has to start on the
-   * same value the server rendered or React reports a mismatch — so it starts
-   * on the UK and corrects itself once mounted. Nothing moves on screen except
-   * the flag in a select nobody has opened yet.
-   */
-  useEffect(() => {
-    const region = document.documentElement.dataset.region;
-    if (region && DIAL_CODES.some((d) => d.code === region)) setDial(region);
-  }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTried(true);
     if (!help || !region) return;
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("contact form", new FormData(e.currentTarget));
     // The confirmation lives on /thank-you, where the booking calendar is —
     // so the reply is a slot they can take rather than a wait.
     router.push("/thank-you?from=contact");
@@ -84,70 +70,11 @@ export function ContactForm() {
           />
         </div>
 
-        {/*
-          Phone number, with the dial code as its own control.
-          Splitting the code off means the number that reaches us is
-          unambiguous — "020 3633 3784" from an Irish visitor is not the same
-          number as it is from a British one — and the flag saves the caller
-          typing a prefix they would otherwise have to look up.
-        */}
         <div>
           <label className={labelBase} htmlFor="cf-phone">
             {contactPage.form.phone.label}
           </label>
-          {/*
-            The code and the number share one field's footprint: a single
-            rounded shell with a hairline between the two, so the row matches
-            the inputs either side of it instead of reading as two controls
-            that happen to sit together. The widths are set on the wrappers —
-            `fieldBase` carries `w-full`, and a second width utility on the
-            same element is a coin toss over which one the stylesheet emits
-            last.
-          */}
-          <div className="flex h-11 items-stretch rounded-xl border border-mist-200 bg-mist-50 transition-colors focus-within:border-brand-violet focus-within:bg-white">
-            <div className="flex w-[7.25rem] shrink-0 border-r border-mist-200">
-              <Select
-                name="dial"
-                value={dial}
-                onChange={setDial}
-                options={DIAL_CODES.map((d) => ({
-                  value: d.code,
-                  label: `${d.label} ${d.dial}`,
-                  // Three columns rather than one run-on string: the codes are
-                  // two to four characters, so left-aligned text alone leaves
-                  // the country names in a ragged stack.
-                  node: (
-                    <span className="flex items-center gap-2.5">
-                      <span aria-hidden className="w-4 shrink-0 text-[13px] leading-none">
-                        {d.flag}
-                      </span>
-                      <span className="w-10 shrink-0 font-semibold tabular-nums">{d.dial}</span>
-                      <span className="min-w-0 flex-1 truncate text-slate-body">{d.label}</span>
-                    </span>
-                  ),
-                }))}
-                // The button shows the flag and the code; the list adds the
-                // country, which is what you scan for when you are looking.
-                renderValue={() => {
-                  const d = DIAL_CODES.find((x) => x.code === dial);
-                  return d ? `${d.flag} ${d.dial}` : "";
-                }}
-                className="flex flex-1"
-                buttonHeight="h-auto"
-                buttonClassName="w-full self-stretch gap-1.5 rounded-l-xl rounded-r-none border-0 bg-transparent px-3 hover:border-0"
-                panelClassName="w-[19rem]"
-              />
-            </div>
-            <input
-              id="cf-phone"
-              name="phone"
-              type="tel"
-              inputMode="tel"
-              autoComplete="tel-national"
-              placeholder={contactPage.form.phone.placeholder}
-              className="h-full min-w-0 flex-1 rounded-r-xl bg-transparent px-3.5 text-[13px] text-slate-heading outline-none placeholder:text-slate-body/45"
-            />
-          </div>
+          <PhoneField id="cf-phone" placeholder={contactPage.form.phone.placeholder} />
         </div>
 
         <div>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { footer } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { sendEnquiry } from "@/lib/enquiry";
 
 /**
  * The footer sign-up.
@@ -22,8 +23,7 @@ export function NewsletterForm({ className }: { className?: string }) {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    // Wire this up to your mailing list provider.
-    await new Promise((r) => setTimeout(r, 500));
+    await sendEnquiry("newsletter sign-up", new FormData(e.currentTarget));
     router.push("/thank-you?from=newsletter");
   }
 

@@ -7,6 +7,7 @@ import { quoteForm } from "@/lib/site";
 import { convertText } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
 import { Select } from "@/components/ui/Select";
+import { sendEnquiry } from "@/lib/enquiry";
 
 const fieldBase =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 text-[13px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-brand-violet focus:bg-white/8";
@@ -29,8 +30,7 @@ export function QuoteForm() {
     setTried(true);
     if (!service || !budget) return;
     setState("sending");
-    // Wire this up to your CRM / email endpoint.
-    await new Promise((r) => setTimeout(r, 700));
+    await sendEnquiry("quote request", new FormData(e.currentTarget));
     // The confirmation is a page of its own now, so the visitor lands
     // somewhere with a calendar rather than on a panel they have to leave.
     router.push("/thank-you?from=quote");
