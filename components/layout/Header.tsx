@@ -11,7 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
 import { footer, nav } from "@/lib/site";
-import { contactDetails } from "@/lib/pages";
+import { OfficeNumbers } from "./OfficeNumbers";
+import { REGIONS, REGION_PHONE } from "@/lib/region";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -109,6 +110,23 @@ export function Header() {
         >
           <div className="px-5 sm:px-7">
           {/*
+            All three offices, on a line of their own above the navigation.
+
+            They were in the nav row first, and the measurements said no: the
+            row is 1342px at its widest, the nav takes 656 and the quote button
+            170, which leaves 326 for three numbers that need 476 between them —
+            so the logo was being squeezed to nothing to make room. A strip is
+            the honest fix. It only exists from `xl`, which is the width the
+            numbers appeared at anyway; below that the menu lists all three.
+          */}
+          <div className="hidden items-center justify-between gap-6 border-b border-white/[0.07] py-2 xl:flex">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/35">
+              {officeOpen === null ? "Three offices, one team" : officeOpen ? "Open now — someone will pick up" : "Closed — leave a message and we will call back"}
+            </p>
+            <OfficeNumbers officeOpen={officeOpen} />
+          </div>
+
+          {/*
             Logo and nav sit together on the left, actions on the right. A nav
             centred between the two is the older template arrangement — reading
             starts at the left edge, so the sections belong next to the mark
@@ -120,35 +138,6 @@ export function Header() {
             <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
             <div className="ml-auto flex items-center gap-2 sm:gap-3">
-              {/*
-                The number, and whether ringing it reaches a person. A header
-                number that never says whether the line is staffed is one people
-                ring at 11pm and give up on. It hides before the nav does, so it
-                is never what causes the crowding.
-              */}
-              <a
-                href={contactDetails.phoneHref}
-                className={cn(
-                  "hidden items-center gap-2.5 text-[13px] font-semibold text-white/85 transition-colors hover:text-white xl:inline-flex",
-                )}
-              >
-                <span aria-hidden className="relative grid size-2 place-items-center">
-                  {officeOpen && (
-                    <span className="absolute size-2 animate-ping rounded-full bg-emerald-400/70" />
-                  )}
-                  <span
-                    className={cn(
-                      "relative size-2 rounded-full",
-                      officeOpen === null
-                        ? "bg-white/30"
-                        : officeOpen
-                          ? "bg-emerald-400"
-                          : "bg-amber-400",
-                    )}
-                  />
-                </span>
-                {contactDetails.phone}
-              </a>
 
               {/*
                 Below lg the menu carries its own "Start Your Project" CTA, so a
@@ -605,22 +594,34 @@ function MobileMenu({
                   Start Your Project
                 </Button>
 
-                <a
-                  href={`tel:${footer.phone.replace(/\s/g, "")}`}
-                  className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors hover:border-white/25"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-violet/25 text-brand-magenta">
-                    <Phone className="size-4" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
-                      Talk to us
-                    </span>
-                    <span className="block truncate text-[14px] font-semibold text-white">
-                      {footer.phone}
-                    </span>
-                  </span>
-                </a>
+                {/*
+                  All three offices, stacked. The bar has room for one number
+                  and picks the local one; a menu that is already a column has
+                  room for the lot, and someone opening it on a phone is the
+                  visitor most likely to be about to dial.
+                */}
+                {REGIONS.map((r) => {
+                  const phone = REGION_PHONE[r];
+                  return (
+                    <a
+                      key={r}
+                      href={phone.tel}
+                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors hover:border-white/25"
+                    >
+                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-violet/25 text-brand-magenta">
+                        <Phone className="size-4" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
+                          {phone.office}
+                        </span>
+                        <span className="block truncate text-[14px] font-semibold text-white">
+                          {phone.number}
+                        </span>
+                      </span>
+                    </a>
+                  );
+                })}
               </motion.div>
 
               <motion.div

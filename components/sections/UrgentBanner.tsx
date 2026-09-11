@@ -1,7 +1,8 @@
 import { Phone, PhoneCall } from "lucide-react";
 import { CtaShell } from "@/components/ui/CtaShell";
 import { Button } from "@/components/ui/Button";
-import { contactDetails, urgentBanner } from "@/lib/pages";
+import { urgentBanner } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 
 /**
  * The closing band on every inner page: call now, or ask us to call you.
@@ -30,13 +31,14 @@ export function UrgentBanner({ padTop = "pt-4" }: { padTop?: string }) {
             </p>
 
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-              <a
-                href={contactDetails.phoneHref}
-                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-brand-violet transition-transform hover:-translate-y-0.5"
-              >
-                <Phone className="size-4" />
-                {urgentBanner.callLabel} {contactDetails.phone}
-              </a>
+              <PhoneLink className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-bold text-brand-violet transition-transform hover:-translate-y-0.5">
+                {(phone) => (
+                  <>
+                    <Phone className="size-4" />
+                    {urgentBanner.callLabel} {phone.number}
+                  </>
+                )}
+              </PhoneLink>
               <Button href={urgentBanner.callbackHref} size="lg" variant="outline-dark">
                 {urgentBanner.callbackLabel}
               </Button>

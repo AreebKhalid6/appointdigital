@@ -15,7 +15,7 @@ const { hero } = servicesShowcase;
 export function ServicesHero() {
   return (
     // Background and ambient light belong to the page, not to this section.
-    <section className="relative pt-[72px]">
+    <section className="relative pt-[72px] xl:pt-[112px]">
       <Container className="relative">
         <div className="grid items-center gap-8 py-12 lg:grid-cols-[1fr_1fr] lg:py-16">
           <div>

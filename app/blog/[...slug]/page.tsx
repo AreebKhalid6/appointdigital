@@ -55,7 +55,7 @@ export default async function BlogPostPage({
   return (
     <>
       {/* Article header */}
-      <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
+      <section className="relative overflow-hidden bg-ink-950 pt-[72px] xl:pt-[112px] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[880px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { thankYou } from "@/lib/site";
-import { contactDetails } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 
 export const metadata: Metadata = {
   title: "Thank you",
@@ -32,7 +32,7 @@ export default async function ThankYouPage({
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
+      <section className="relative overflow-hidden bg-ink-950 pt-[72px] xl:pt-[112px] text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[880px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
@@ -68,12 +68,7 @@ export default async function ThankYouPage({
               >
                 Book a time now
               </a>
-              <a
-                href={contactDetails.phoneHref}
-                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
-              >
-                {contactDetails.phone}
-              </a>
+              <PhoneLink className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5" />
             </div>
           </div>
         </Container>

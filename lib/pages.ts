@@ -37,6 +37,10 @@ export const contactDetails = {
         "D15 PA4C",
       ],
       flag: "\u{1F1EE}\u{1F1EA}",
+      // What the map geocodes on. The postal address has enough qualifiers in
+      // it to confuse a geocoder into centring on the estate and dropping no
+      // pin at all; this is the shortest string that resolves to the door.
+      mapQuery: "Plato Business Park, Damastown, Dublin 15, D15 PA4C, Ireland",
       phones: [
         { label: "Landline", value: "+353 (1) 264-8504", href: "tel:+35312648504" },
         { label: "Cell & WhatsApp", value: "+353 (87) 211-0291", href: "tel:+353872110291" },
@@ -52,6 +56,7 @@ export const contactDetails = {
         "CR0 4HA",
       ],
       flag: "\u{1F1EC}\u{1F1E7}",
+      mapQuery: "Southbridge House, Southbridge Place, Croydon CR0 4HA, United Kingdom",
       phones: [{ label: "Phone", value: "+44 20 3633 3784", href: "tel:+442036333784" }],
     },
     {
@@ -63,6 +68,7 @@ export const contactDetails = {
         "94025",
       ],
       flag: "\u{1F1FA}\u{1F1F8}",
+      mapQuery: "255 Constitution Drive, Menlo Park, CA 94025, United States",
       phones: [
         { label: "Phone", value: "+1 (620) 383-9514", href: "tel:+16203839514" },
         { label: "Phone", value: "+1 (650) 447-2271", href: "tel:+16504472271" },
@@ -642,6 +648,7 @@ export const contactPage = {
       "Social media marketing",
       "Something else",
     ],
+    phone: { label: "Phone number", placeholder: "20 3633 3784" },
     regions: ["United Kingdom", "Ireland", "United States", "Europe", "Rest of world"],
     contactMethods: ["Email", "Phone", "WhatsApp"],
     consent: "Sign me up for updates about web design, ecommerce and studio news.",
@@ -649,6 +656,9 @@ export const contactPage = {
   },
   channels: [
     {
+      // `regional`: the number and the hours are the local office's, filled in
+      // at render from the visitor's region rather than written here.
+      regional: true,
       icon: "Phone",
       tint: "violet",
       label: "Call us",
@@ -1311,7 +1321,7 @@ export const webDesignPage = {
     accent: "your business",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing#promotional-websites" },
+    detailsCta: { label: "View details", href: "/services/website-design/pricing" },
     plans: [
       {
         icon: "LayoutTemplate",
@@ -1570,7 +1580,7 @@ export const ecommercePage = {
     accent: "your store",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/ecommerce/pricing" },
     plans: [
       {
         icon: "ShoppingCart",
@@ -1816,7 +1826,7 @@ export const brandingPage = {
     accent: "your brand",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/branding/pricing" },
     plans: [
       {
         icon: "PenTool",
@@ -2170,7 +2180,7 @@ export const mobileAppsPage = {
     accent: "your app",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/mobile-apps/pricing" },
     plans: [
       {
         icon: "Smartphone",
@@ -2420,7 +2430,7 @@ export const softwarePage = {
     accent: "your business",
     body: "Same packages, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/software/pricing" },
     plans: [
       {
         icon: "AppWindow",
@@ -2663,7 +2673,7 @@ export const seoPage = {
     accent: "your growth",
     body: "Monthly retainers, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/seo/pricing" },
     plans: [
       {
         icon: "Search",
@@ -2905,7 +2915,7 @@ export const ppcPage = {
     accent: "your spend",
     body: "Monthly management, quoted separately from your ad budget. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/ppc/pricing" },
     plans: [
       {
         icon: "Rocket",
@@ -3147,7 +3157,7 @@ export const smmPage = {
     accent: "growth packages",
     body: "Monthly retainers with a fixed content count. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
-    detailsCta: { label: "View details", href: "/pricing" },
+    detailsCta: { label: "View details", href: "/services/smm/pricing" },
     plans: [
       {
         icon: "Sparkles",

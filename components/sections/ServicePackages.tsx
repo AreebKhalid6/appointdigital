@@ -111,7 +111,6 @@ export function ServicePackages({
                   detailsCta: packages.detailsCta,
                   rushNote: packages.rushNote,
                   chat: packages.chat,
-                  phone: packages.phone,
                 }}
                 dark={!light}
                 onOrder={() => setOrdering(p)}

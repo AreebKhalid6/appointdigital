@@ -80,7 +80,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
+    <section className="relative overflow-hidden bg-ink-950 pt-[72px] xl:pt-[112px] text-white">
       {/* Ambient glows */}
       <div
         aria-hidden

@@ -288,6 +288,12 @@
  *
  * Fields are excluded because centred typing is disorienting, and marquee /
  * filter rails because they scroll rather than wrap.
+ *
+ * So are forms, and the cards they sit in. Excluding only the fields left a
+ * centred label sitting over a left-aligned box, which reads as a mistake
+ * rather than as a choice — a label belongs to the field under it, so it has
+ * to start where the field starts. `:has(form)` catches the heading and the
+ * intro above the fields, which belong to the same block.
  */
 @media (max-width: 1023.98px) {
   main,
@@ -297,6 +303,8 @@
 
   main :is(input, textarea, select),
   footer :is(input, textarea, select),
+  main :is(form, .card-light:has(form)),
+  footer form,
   main .no-scrollbar,
   footer .no-scrollbar {
     text-align: left;
@@ -357,6 +365,18 @@
    Pounds are the default, so a visitor with JavaScript off still sees a real
    price rather than a gap.
 --------------------------------------------------------------------------- */
+/*
+ * The office number, by region. Only the wrong ones are hidden: the visible
+ * one keeps whatever `display` its own classes give it, so a call link that is
+ * a flex row stays a flex row. See components/ui/Phone.tsx.
+ */
+:root[data-region="GB"] [data-phone]:not([data-phone="GB"]),
+:root[data-region="IE"] [data-phone]:not([data-phone="IE"]),
+:root[data-region="US"] [data-phone]:not([data-phone="US"]),
+:root:not([data-region]) [data-phone]:not([data-phone="IE"]) {
+  display: none !important;
+}
+
 [data-money] {
   display: none;
 }

@@ -7,8 +7,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Icon, accents } from "@/components/ui/Icon";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { BookingSection } from "@/components/sections/BookingSection";
+import { OfficeMap } from "@/components/sections/OfficeMap";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { contactDetails, contactPage } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -45,12 +47,9 @@ export default function ContactPage() {
 
         <Container className="relative">
           <div className="grid gap-4 sm:grid-cols-3">
-            {contactPage.channels.map((c, i) => (
-              <Reveal key={c.label} delay={i * 0.06}>
-                <a
-                  href={c.href}
-                  className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]"
-                >
+            {contactPage.channels.map((c, i) => {
+              const card = (value: string, note: string) => (
+                <>
                   <span
                     className={`grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white transition-transform duration-300 group-hover:scale-110 ${accents[c.tint].grad}`}
                   >
@@ -60,12 +59,31 @@ export default function ContactPage() {
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">
                       {c.label}
                     </p>
-                    <p className="mt-1.5 truncate text-[15px] font-bold">{c.value}</p>
-                    <p className="mt-0.5 text-[12px] text-white/45">{c.note}</p>
+                    <p className="mt-1.5 truncate text-[15px] font-bold">{value}</p>
+                    <p className="mt-0.5 text-[12px] text-white/45">{note}</p>
                   </div>
-                </a>
-              </Reveal>
-            ))}
+                </>
+              );
+              const cls =
+                "group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-left backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]";
+
+              return (
+                <Reveal key={c.label} delay={i * 0.06}>
+                  {/* The call card quotes whichever office is local to the
+                      visitor, so its number and its hours come from the
+                      region rather than from the copy. */}
+                  {c.regional ? (
+                    <PhoneLink className={cls}>
+                      {(phone) => card(phone.number, `${phone.office} office, ${phone.hours}`)}
+                    </PhoneLink>
+                  ) : (
+                    <a href={c.href} className={cls}>
+                      {card(c.value, c.note)}
+                    </a>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -132,6 +150,9 @@ export default function ContactPage() {
           </div>
         </Container>
       </section>
+
+      {/* The offices on a map, under the addresses they belong to. */}
+      <OfficeMap />
 
       {/* Booking. Sending the form is one way in; picking a slot is the other,
           and this one puts a time in the diary without waiting on a reply. */}

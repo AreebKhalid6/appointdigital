@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
-import { footer } from "@/lib/site";
+import { PhoneLink } from "@/components/ui/Phone";
 
 /**
  * The dark half of the split dialogs — logo, a line of reassurance, the mascot
@@ -70,12 +70,9 @@ export function ModalBrandPanel({
           ))}
         </ul>
 
-        <a
-          href={`tel:${footer.phone.replace(/\s/g, "")}`}
-          className="mt-4 hidden text-[12px] font-semibold text-white/45 transition-colors hover:text-white lg:block"
-        >
-          Prefer to talk now? {footer.phone}
-        </a>
+        <PhoneLink className="mt-4 hidden text-[12px] font-semibold text-white/45 transition-colors hover:text-white lg:block">
+          {(phone) => <>Prefer to talk now? {phone.number}</>}
+        </PhoneLink>
       </div>
     </div>
   );

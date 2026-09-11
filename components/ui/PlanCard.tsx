@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Money, MoneyWas } from "@/components/ui/Money";
+import { PhoneLink } from "@/components/ui/Phone";
 import { cn } from "@/lib/utils";
 
 export type PlanCardData = {
@@ -20,7 +21,6 @@ export type PlanCardChrome = {
   detailsCta: { label: string; href: string } | null;
   rushNote: string;
   chat: { label: string; href: string };
-  phone: string;
 };
 
 /**
@@ -204,16 +204,19 @@ export function PlanCard({
             <MessageCircle className="size-3.5" />
             {chrome.chat.label}
           </Link>
-          <a
-            href={`tel:${chrome.phone.replace(/\s/g, "")}`}
+          <PhoneLink
             className={cn(
               "flex items-center gap-1.5 text-[12px] font-semibold transition-colors",
               dark ? "text-white/55 hover:text-white" : "text-slate-body hover:text-slate-heading",
             )}
           >
-            <Phone className="size-3.5" />
-            {chrome.phone}
-          </a>
+            {(phone) => (
+              <>
+                <Phone className="size-3.5" />
+                {phone.number}
+              </>
+            )}
+          </PhoneLink>
         </div>
       </div>
     </article>

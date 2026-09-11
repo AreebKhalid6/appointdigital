@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
+import { PhoneLink } from "@/components/ui/Phone";
 import { contactDetails } from "@/lib/pages";
 
 export const metadata: Metadata = {
@@ -23,6 +24,8 @@ export const metadata: Metadata = {
  */
 const channels = [
   {
+    // The local office's number, filled in at render. See lib/region.ts.
+    regional: true,
     icon: "PhoneCall",
     tint: "violet",
     label: "Call us",
@@ -49,7 +52,7 @@ const channels = [
 ];
 
 const answers = [
-  { icon: "CircleDollarSign", tint: "violet", title: "What it costs", body: "Every package, what is in it and what you pay.", href: "/pricing" },
+  { icon: "CircleDollarSign", tint: "violet", title: "What it costs", body: "Every package, what is in it and what you pay.", href: "/services/website-design/pricing" },
   { icon: "MessageSquareText", tint: "blue", title: "Common questions", body: "Timelines, revisions, ownership, hosting and support.", href: "/faqs" },
   { icon: "LayoutGrid", tint: "emerald", title: "What we do", body: "Websites, stores, apps, branding, software and marketing.", href: "/services" },
   { icon: "Images", tint: "orange", title: "Work we have done", body: "Live client sites you can open, plus the full design gallery.", href: "/our-work" },
@@ -78,23 +81,36 @@ export default function HelpPage() {
         />
         <Container className="relative">
           <div className="grid gap-4 sm:grid-cols-3">
-            {channels.map((c, i) => (
-              <Reveal key={c.label} delay={i * 0.06}>
-                <a
-                  href={c.href}
-                  className="group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]"
-                >
+            {channels.map((c, i) => {
+              const card = (value: string, note: string) => (
+                <>
                   <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[0.06] text-brand-magenta transition-transform duration-300 group-hover:scale-110">
                     <Icon name={c.icon} className="size-5" strokeWidth={2} />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-white/40">{c.label}</p>
-                    <p className="mt-1.5 truncate text-[15px] font-bold">{c.value}</p>
-                    <p className="mt-0.5 text-[12px] text-white/45">{c.note}</p>
+                    <p className="mt-1.5 truncate text-[15px] font-bold">{value}</p>
+                    <p className="mt-0.5 text-[12px] text-white/45">{note}</p>
                   </div>
-                </a>
-              </Reveal>
-            ))}
+                </>
+              );
+              const cls =
+                "group flex h-full items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm transition-colors duration-300 hover:border-brand-violet/50 hover:bg-white/[0.055]";
+
+              return (
+                <Reveal key={c.label} delay={i * 0.06}>
+                  {c.regional ? (
+                    <PhoneLink className={cls}>
+                      {(phone) => card(phone.number, `${phone.office} office, ${phone.hours}`)}
+                    </PhoneLink>
+                  ) : (
+                    <a href={c.href} className={cls}>
+                      {card(c.value, c.note)}
+                    </a>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
         </Container>
       </section>

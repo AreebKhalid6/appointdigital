@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { contactDetails } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 import { cn } from "@/lib/utils";
 
 /**
@@ -61,7 +61,7 @@ export function PageHero({
   const hasStage = Boolean(stage);
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
+    <section className="relative overflow-hidden bg-ink-950 pt-[72px] xl:pt-[112px] text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[880px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
@@ -134,12 +134,7 @@ export function PageHero({
               <Button href={primaryCta.href} size="lg" arrow>
                 {primaryCta.label}
               </Button>
-              <a
-                href={contactDetails.phoneHref}
-                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
-              >
-                {contactDetails.phone}
-              </a>
+              <PhoneLink className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5" />
             </div>
           </div>
 

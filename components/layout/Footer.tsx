@@ -7,6 +7,7 @@ import { CurrencySwitcher } from "@/components/ui/CurrencySwitcher";
 import { NewsletterForm } from "./NewsletterForm";
 import { footer } from "@/lib/site";
 import { contactDetails } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 
 /**
  * The footer, built to the supplied reference.
@@ -27,7 +28,7 @@ export function Footer() {
     <footer className="bg-mist-50 pb-8 pt-4">
       <Container>
         <div className="card-light overflow-hidden rounded-[28px] px-6 py-10 sm:px-10 sm:py-12">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-8">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
             {/* Brand */}
             <div>
               {/*
@@ -166,13 +167,14 @@ export function Footer() {
                   </span>
                 ))}
               </p>
-              <a
-                href={`tel:${footer.phone.replace(/\s/g, "")}`}
-                className="flex items-center gap-2 font-semibold text-slate-heading transition-colors hover:text-brand-violet"
-              >
-                <Phone className="size-3.5" />
-                {footer.phone}
-              </a>
+              <PhoneLink className="flex items-center gap-2 font-semibold text-slate-heading transition-colors hover:text-brand-violet">
+                {(phone) => (
+                  <>
+                    <Phone className="size-3.5" />
+                    {phone.number}
+                  </>
+                )}
+              </PhoneLink>
             </div>
           </div>
         </div>

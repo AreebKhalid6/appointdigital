@@ -8,7 +8,7 @@ import { EURO_HINT } from "@/lib/currency";
 import "./globals.css";
 
 /**
- * The currency, decided before the first paint.
+ * The currency and the office number, decided before the first paint.
  *
  * Prices for all three currencies are in the HTML and CSS shows one of them,
  * so this attribute is what picks. It has to be set before the body is painted
@@ -18,16 +18,26 @@ import "./globals.css";
  * The cookie is set at the edge from the visitor's country (see middleware.ts)
  * or by the footer's picker. The browser's own region is the fallback for
  * anywhere the edge did not run, local development included.
+ *
+ * `data-region` picks which of the three office numbers shows, and is resolved
+ * separately from the currency: every country has a currency, but only three
+ * have a local line. Anyone else gets Dublin — see lib/region.ts.
  */
-const currencyScript = `(function(){try{
+const localeScript = `(function(){try{
+var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
+var r=(l.split("-")[1]||"").toUpperCase();
+
 var m=document.cookie.match(/(?:^|; )ad_currency=([^;]*)/);
 var c=m?decodeURIComponent(m[1]):"";
 if(c!=="GBP"&&c!=="USD"&&c!=="EUR"){
-var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
-var r=(l.split("-")[1]||"").toUpperCase();
 c=r==="GB"?"GBP":${JSON.stringify(EURO_HINT)}.indexOf(r)>-1?"EUR":r?"USD":"GBP";
 }
 document.documentElement.setAttribute("data-currency",c);
+
+var rm=document.cookie.match(/(?:^|; )ad_region=([^;]*)/);
+var g=rm?decodeURIComponent(rm[1]):"";
+if(g!=="GB"&&g!=="IE"&&g!=="US"){g=(r==="GB"||r==="IE"||r==="US")?r:"IE";}
+document.documentElement.setAttribute("data-region",g);
 }catch(e){}})();`;
 
 const jakarta = Plus_Jakarta_Sans({
@@ -79,9 +89,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={jakarta.variable} data-currency="GBP" suppressHydrationWarning>
+    <html lang="en" className={jakarta.variable} data-currency="GBP" data-region="IE" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: currencyScript }} />
+        <script dangerouslySetInnerHTML={{ __html: localeScript }} />
       </head>
       {/*
         Grammarly, ColorZilla and friends stamp their own attributes onto

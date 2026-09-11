@@ -49,7 +49,6 @@ export function PackageGrid({
                   : null,
                 rushNote: pricing.rushNote,
                 chat: pricing.chat,
-                phone: pricing.phone,
               }}
               onOrder={() => setOrdering(p)}
             />

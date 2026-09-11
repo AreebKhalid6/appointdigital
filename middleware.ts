@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { CURRENCY_COOKIE, currencyForCountry, isCurrencyCode } from "@/lib/currency";
+import { REGION_COOKIE, isRegion, regionForCountry } from "@/lib/region";
 
 /**
  * Work out which currency to quote this visitor in, at the edge.
@@ -17,21 +18,29 @@ import { CURRENCY_COOKIE, currencyForCountry, isCurrencyCode } from "@/lib/curre
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
-  const chosen = request.cookies.get(CURRENCY_COOKIE)?.value;
-  if (isCurrencyCode(chosen)) return response;
+  const currency = request.cookies.get(CURRENCY_COOKIE)?.value;
+  const region = request.cookies.get(REGION_COOKIE)?.value;
+  if (isCurrencyCode(currency) && isRegion(region)) return response;
 
   // No country means this did not run behind Vercel's edge — local development,
-  // or another host. Leave the cookie unset rather than writing a guess into
-  // it: the head script then falls back to the browser's own region, which is
+  // or another host. Leave the cookies unset rather than writing a guess into
+  // them: the head script then falls back to the browser's own region, which is
   // a better signal than none.
   const country = request.headers.get("x-vercel-ip-country");
   if (!country) return response;
 
-  response.cookies.set(CURRENCY_COOKIE, currencyForCountry(country), {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
+  const year = { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" } as const;
+
+  if (!isCurrencyCode(currency)) {
+    response.cookies.set(CURRENCY_COOKIE, currencyForCountry(country), year);
+  }
+
+  // Which office takes the call. Resolved from the country rather than from
+  // the currency: the two answer different questions, and only three countries
+  // have a local line while every country has a currency.
+  if (!isRegion(region)) {
+    response.cookies.set(REGION_COOKIE, regionForCountry(country), year);
+  }
 
   return response;
 }

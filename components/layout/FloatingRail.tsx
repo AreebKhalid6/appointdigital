@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowUp, MessageCircle, MessagesSquare, Phone, PhoneCall, X } from "lucide-react";
 import { CallbackModal } from "@/components/sections/CallbackModal";
 import { contactDetails } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 import { cn } from "@/lib/utils";
 
 /**
@@ -124,23 +125,26 @@ export function FloatingRail() {
         {/* Phones and tablets: tap to dial, and it says so. The rail carries
             the call back on wider screens, so this is the only place the two
             do not overlap. */}
-        <a
-          href={contactDetails.phoneHref}
-          aria-label={`Call now on ${contactDetails.phone}`}
+        <PhoneLink
+          label={(phone) => `Call our ${phone.office} office on ${phone.number}`}
           className="bg-brand-gradient relative inline-flex h-12 items-center gap-2 rounded-full pl-2 pr-4 text-[13px] font-bold text-white shadow-[0_10px_30px_-8px_rgba(124,58,237,0.9)] transition-transform hover:scale-105 xl:hidden"
         >
-          {/* The halo pulses out from behind the pill rather than growing it,
-              so the tap target never moves under a thumb already on its way
-              down. */}
-          <span
-            aria-hidden
-            className="animate-call-pulse absolute inset-0 -z-10 rounded-full bg-brand-violet/45"
-          />
-          <span className="grid size-8 place-items-center rounded-full bg-white/20">
-            <Phone className="size-4" />
-          </span>
-          Call now
-        </a>
+          {() => (
+            <>
+              {/* The halo pulses out from behind the pill rather than growing
+                  it, so the tap target never moves under a thumb already on
+                  its way down. */}
+              <span
+                aria-hidden
+                className="animate-call-pulse absolute inset-0 -z-10 rounded-full bg-brand-violet/45"
+              />
+              <span className="grid size-8 place-items-center rounded-full bg-white/20">
+                <Phone className="size-4" />
+              </span>
+              Call now
+            </>
+          )}
+        </PhoneLink>
 
         <div className="flex items-end gap-3">
           {/*

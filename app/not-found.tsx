@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
-import { contactDetails } from "@/lib/pages";
+import { PhoneLink } from "@/components/ui/Phone";
 
 /**
  * The 404. It replaces Next's bare default, which rendered black text on white
@@ -13,14 +13,14 @@ import { contactDetails } from "@/lib/pages";
  */
 const routes = [
   { label: "Our services", href: "/services", body: "Websites, stores, apps and branding." },
-  { label: "Pricing", href: "/pricing", body: "Every package and what it costs." },
+  { label: "Website pricing", href: "/services/website-design/pricing", body: "What a site costs, package by package." },
   { label: "Our work", href: "/our-work", body: "Live client builds and the design gallery." },
   { label: "Full sitemap", href: "/sitemap", body: "Every page on the site in one list." },
 ];
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-[72px] text-white">
+    <section className="relative overflow-hidden bg-ink-950 pt-[72px] xl:pt-[112px] text-white">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[880px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
@@ -53,12 +53,7 @@ export default function NotFound() {
             <Button href="/" size="lg" arrow>
               Back to home
             </Button>
-            <a
-              href={contactDetails.phoneHref}
-              className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
-            >
-              {contactDetails.phone}
-            </a>
+            <PhoneLink className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-[15px] font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5" />
           </div>
 
           <ul className="mt-12 grid gap-3 text-left sm:grid-cols-2">
