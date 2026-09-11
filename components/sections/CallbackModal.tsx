@@ -6,16 +6,12 @@ import { ArrowRight, Loader2, PhoneCall } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { ModalBrandPanel } from "@/components/ui/ModalBrandPanel";
 import { callbackForm } from "@/lib/site";
+import { Select } from "@/components/ui/Select";
 
 const fieldBase =
   "w-full rounded-xl border border-mist-200 bg-mist-50 px-3.5 text-[13px] text-slate-heading outline-none transition-colors placeholder:text-slate-body/45 focus:border-brand-violet focus:bg-white";
 
 const labelBase = "mb-1.5 block text-[12px] font-semibold text-slate-heading";
-
-// Drawn in CSS rather than as an element, so the native select keeps its own
-// keyboard behaviour.
-const selectArrow =
-  "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"12\" height=\"8\" fill=\"none\"><path d=\"M1 1l5 5 5-5\" stroke=\"%235b5b76\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10";
 
 /**
  * "Request a call back", opened from the floating rail. Same split shell as
@@ -24,6 +20,7 @@ const selectArrow =
  */
 export function CallbackModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [state, setState] = useState<"idle" | "sending">("idle");
+  const [time, setTime] = useState(callbackForm.times[0]);
   const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -104,18 +101,13 @@ export function CallbackModal({ open, onClose }: { open: boolean; onClose: () =>
               <label className={labelBase} htmlFor="cb-time">
                 {callbackForm.fields.time.label}
               </label>
-              <select
+              <Select
                 id="cb-time"
                 name="time"
-                defaultValue={callbackForm.times[0]}
-                className={`${fieldBase} ${selectArrow} h-11`}
-              >
-                {callbackForm.times.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
+                value={time}
+                onChange={setTime}
+                options={callbackForm.times.map((t) => ({ value: t, label: t }))}
+              />
             </div>
 
             <div className="sm:col-span-2">

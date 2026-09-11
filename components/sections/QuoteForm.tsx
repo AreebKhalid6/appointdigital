@@ -6,12 +6,18 @@ import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 import { quoteForm } from "@/lib/site";
 import { convertText } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
+import { Select } from "@/components/ui/Select";
 
 const fieldBase =
   "w-full rounded-xl border border-white/10 bg-white/5 px-4 text-[13px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-brand-violet focus:bg-white/8";
 
 export function QuoteForm() {
   const [state, setState] = useState<"idle" | "sending">("idle");
+  const [service, setService] = useState("");
+  const [budget, setBudget] = useState("");
+  // The listbox draws its own panel, so the form checks the two choices
+  // itself — but only once it has been submitted.
+  const [tried, setTried] = useState(false);
   // The budget bands are quoted in the visitor's currency too — asking a New
   // York client to place themselves in a pounds bracket is a needless bit of
   // homework. An <option> cannot hold markup, so this converts in JavaScript.
@@ -20,6 +26,8 @@ export function QuoteForm() {
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setTried(true);
+    if (!service || !budget) return;
     setState("sending");
     // Wire this up to your CRM / email endpoint.
     await new Promise((r) => setTimeout(r, 700));
@@ -65,42 +73,35 @@ export function QuoteForm() {
         <label className="sr-only" htmlFor="qf-service">
           Select service
         </label>
-        <select
+        <Select
           id="qf-service"
           name="service"
           required
-          defaultValue=""
-          className={`${fieldBase} h-11 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" fill="none"><path d="M1 1l5 5 5-5" stroke="white" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10`}
-        >
-          <option value="" disabled className="bg-ink-800">
-            Select Service
-          </option>
-          {quoteForm.services.map((s) => (
-            <option key={s} value={s} className="bg-ink-800">
-              {s}
-            </option>
-          ))}
-        </select>
+          dark
+          value={service}
+          onChange={setService}
+          invalid={tried && !service}
+          placeholder="Select Service"
+          options={quoteForm.services.map((s) => ({ value: s, label: s }))}
+        />
 
         <label className="sr-only" htmlFor="qf-budget">
           Budget range
         </label>
-        <select
+        <Select
           id="qf-budget"
           name="budget"
           required
-          defaultValue=""
-          className={`${fieldBase} h-11 appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" fill="none"><path d="M1 1l5 5 5-5" stroke="white" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-10`}
-        >
-          <option value="" disabled className="bg-ink-800">
-            Budget Range
-          </option>
-          {quoteForm.budgets.map((b) => (
-            <option key={b} value={b} className="bg-ink-800">
-              {convertText(b, currency)}
-            </option>
-          ))}
-        </select>
+          dark
+          value={budget}
+          onChange={setBudget}
+          invalid={tried && !budget}
+          placeholder="Budget Range"
+          options={quoteForm.budgets.map((b) => ({
+            value: b,
+            label: convertText(b, currency),
+          }))}
+        />
 
         <label className="sr-only" htmlFor="qf-message">
           Project details

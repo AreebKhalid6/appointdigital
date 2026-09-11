@@ -6,16 +6,26 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { CtaShell } from "@/components/ui/CtaShell";
 import { ctaBanner, quoteForm } from "@/lib/site";
+import { Select } from "@/components/ui/Select";
 
 const field =
   "h-11 w-full rounded-full border border-white/25 bg-white/95 px-4 text-[13px] text-slate-heading outline-none transition-shadow placeholder:text-slate-body/55 focus:ring-2 focus:ring-white";
 
+// The banner's fields are pills on a colour wash, so the service listbox takes
+// the same shape rather than the rounded rectangle it wears on a white card.
+const ctaSelect =
+  "rounded-full border-white/25 bg-white/95 px-4 text-slate-heading hover:border-white/60";
+
 export function CtaBanner() {
   const [state, setState] = useState<"idle" | "sending">("idle");
+  const [service, setService] = useState("");
+  const [tried, setTried] = useState(false);
   const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setTried(true);
+    if (!service) return;
     setState("sending");
     // Wire this up to your CRM / email endpoint.
     await new Promise((r) => setTimeout(r, 700));
@@ -57,22 +67,17 @@ export function CtaBanner() {
                 <label className="sr-only" htmlFor="cta-service">
                   Select service
                 </label>
-                <select
+                <Select
                   id="cta-service"
                   name="service"
                   required
-                  defaultValue=""
-                  className={`${field} appearance-none`}
-                >
-                  <option value="" disabled>
-                    Select Service
-                  </option>
-                  {quoteForm.services.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
-                    </option>
-                  ))}
-                </select>
+                  value={service}
+                  onChange={setService}
+                  invalid={tried && !service}
+                  placeholder="Select Service"
+                  options={quoteForm.services.map((s) => ({ value: s, label: s }))}
+                  buttonClassName={ctaSelect}
+                />
 
                 <button
                   type="submit"

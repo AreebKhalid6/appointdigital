@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Calculator, ChevronDown } from "lucide-react";
+import { ArrowUpRight, Calculator } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ppcPage } from "@/lib/pages";
 import { cn } from "@/lib/utils";
 import { Money } from "@/components/ui/Money";
+import { Select } from "@/components/ui/Select";
 import { convertText } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
 
@@ -53,29 +54,19 @@ export function PpcCalculator({ copy = ppcPage.calculator }: { copy?: typeof ppc
               {copy.label}
             </label>
 
-            {/* The arrow is drawn beside a native select rather than replacing
-                it, so the control keeps its own keyboard and mobile behaviour. */}
-            <div className="relative">
-              <select
-                id="ppc-spend"
-                value={band?.id ?? ""}
-                onChange={(e) =>
-                  setBand(copy.bands.find((b) => b.id === e.target.value) ?? null)
-                }
-                className="h-14 w-full appearance-none rounded-2xl border border-mist-200 bg-mist-50 pl-4 pr-12 text-[15px] font-semibold text-slate-heading outline-none transition-colors focus:border-brand-violet focus:bg-white"
-              >
-                <option value="">{copy.placeholder}</option>
-                {copy.bands.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {convertText(b.label, currency)}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden
-                className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2 text-slate-body"
-              />
-            </div>
+            <Select
+              id="ppc-spend"
+              name="spend"
+              value={band?.id ?? ""}
+              onChange={(v) => setBand(copy.bands.find((b) => b.id === v) ?? null)}
+              placeholder={copy.placeholder}
+              options={copy.bands.map((b) => ({
+                value: b.id,
+                label: convertText(b.label, currency),
+              }))}
+              buttonHeight="h-14"
+              buttonClassName="rounded-2xl px-4 text-[15px] font-semibold"
+            />
 
             {/*
               The result is announced rather than silently swapped in — a
