@@ -6,7 +6,7 @@ import { ArrowUpRight, Calculator } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ppcPage } from "@/lib/pages";
 import { cn } from "@/lib/utils";
-import { Money } from "@/components/ui/Money";
+import { Money, MoneyWas } from "@/components/ui/Money";
 import { Select } from "@/components/ui/Select";
 import { convertText } from "@/lib/currency";
 import { useCurrency } from "@/lib/use-currency";
@@ -81,11 +81,15 @@ export function PpcCalculator({ copy = ppcPage.calculator }: { copy?: typeof ppc
                       <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-brand-violet">
                         {band.plan} · {band.channels}
                       </p>
-                      <p className="mt-2 text-[42px] font-extrabold leading-none tracking-[-0.03em] text-slate-heading">
+                      <p className="mt-2 flex flex-wrap items-baseline gap-x-2.5 text-[42px] font-extrabold leading-none tracking-[-0.03em] text-slate-heading">
                         <Money>{band.price}</Money>
-                        <span className="ml-1.5 text-[15px] font-semibold text-slate-body">
-                          / month
+                        <span className="text-[16px] font-semibold text-slate-body/60 line-through">
+                          <MoneyWas price={band.price} was={band.was} />
                         </span>
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                          20% off!
+                        </span>
+                        <span className="text-[15px] font-semibold text-slate-body">/ month</span>
                       </p>
                     </div>
 

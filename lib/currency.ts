@@ -159,7 +159,13 @@ export function format(amount: number, code: CurrencyCode): string {
  * "£99/mo". Kept deliberately narrow so a stray pound sign in prose is left
  * alone.
  */
-const PRICE = /£(\d[\d,]*)(k\b)?/gi;
+/*
+ * A price is either grouped thousands — £1,200 — or a plain run of digits.
+ * `[\d,]*` was swallowing any comma that followed a price, so "£350, setup
+ * included" tokenised as "£350," and the comma vanished from the converted
+ * copies: dollars read "$439 setup included".
+ */
+const PRICE = /£(\d{1,3}(?:,\d{3})+|\d+)(k\b)?/gi;
 
 /** One `£…` found in a string, and what it becomes in each currency. */
 export type PriceToken = { source: string; pounds: number };
