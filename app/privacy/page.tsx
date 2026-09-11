@@ -13,7 +13,7 @@ const sections: LegalSection[] = [
   {
     heading: "Who we are",
     paras: [
-      "Appoint Digital is a web design and development studio with its head office in Croydon, England, and further offices in Dublin and Menlo Park. When this policy says “we” or “us”, it means Appoint Digital acting as the data controller for the information described below.",
+      "Appoint Digital is a web design and development studio with its headquarters in Dublin, Ireland, and further offices in Croydon, England and Menlo Park, California. When this policy says “we” or “us”, it means Appoint Digital acting as the data controller for the information described below.",
       `If you want to talk to someone about your data, email ${contactDetails.email} or call ${contactDetails.phone}.`,
     ],
   },

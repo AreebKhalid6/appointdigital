@@ -22,26 +22,9 @@ export const nav = [
       { label: "Social Media Marketing", href: "/services/smm", icon: "Share2" },
     ],
   },
-  // No `children`: everything the dropdown listed is a section of /pricing
-  // itself, so the panel only ever asked for a second click to reach the page
-  // the label already goes to. Both menus draw a plain link when a nav item
-  // has no children, so removing them is all this takes.
-  {
-    label: "Pricing",
-    href: "/pricing",
-    icon: "Package",
-    children: [
-      { label: "All packages", href: "/pricing", icon: "Package" },
-      { label: "Website Design", href: "/services/website-design/pricing", icon: "MonitorSmartphone" },
-      { label: "eCommerce Development", href: "/services/ecommerce/pricing", icon: "ShoppingBag" },
-      { label: "Logo & Branding", href: "/services/branding/pricing", icon: "PenTool" },
-      { label: "Mobile Apps", href: "/services/mobile-apps/pricing", icon: "Smartphone" },
-      { label: "Custom Software", href: "/services/software/pricing", icon: "Braces" },
-      { label: "SEO", href: "/services/seo/pricing", icon: "Search" },
-      { label: "PPC Management", href: "/services/ppc/pricing", icon: "MousePointerClick" },
-      { label: "Social Media Marketing", href: "/services/smm/pricing", icon: "Share2" },
-    ],
-  },
+  // No Pricing entry: prices are quoted on the service pages themselves, and
+  // /pricing plus the per-service pricing pages are still there for anyone
+  // linked straight to them.
   { label: "Our Work", href: "/our-work", icon: "FolderOpen" },
   { label: "Reviews", href: "/reviews", icon: "Star" },
   { label: "About Us", href: "/about", icon: "Users" },
@@ -248,14 +231,18 @@ export const work = {
   title: "Digital Experiences We Have Created",
   filters: ["All", "Website", "eCommerce", "Mobile App", "Branding", "Software"],
   cta: { label: "View All Projects", href: "/our-work" },
-  // `image` points at the 4:3 project artwork in public/images/work/.
+  /*
+   * Real builds, with each card showing that site's own hero. The six stock
+   * photographs that used to sit here named projects we cannot link to; the
+   * portfolio page shows the same work, so the home page now agrees with it.
+   */
   items: [
-    { title: "Fintech Platform", category: "Web Application", filter: "Website", image: "/images/work/fintech-platform.jpg" },
-    { title: "Restaurant Website", category: "Web Development", filter: "Website", image: "/images/work/restaurant-website.jpg" },
-    { title: "Fashion eCommerce", category: "eCommerce Development", filter: "eCommerce", image: "/images/work/fashion-ecommerce.jpg" },
-    { title: "Healthcare Portal", category: "Web Development", filter: "Website", image: "/images/work/healthcare-portal.jpg" },
-    { title: "SaaS Dashboard", category: "Software Development", filter: "Software", image: "/images/work/saas-dashboard.jpg" },
-    { title: "Mobile Application", category: "Mobile Development", filter: "Mobile App", image: "/images/work/mobile-app.jpg" },
+    { title: "Contractor Task", category: "Web Application", filter: "Software", image: "/images/portfolio/contractortask-hero.webp" },
+    { title: "24DOC", category: "Web Development", filter: "Website", image: "/images/portfolio/24doc-hero.webp" },
+    { title: "Impact Aminos", category: "eCommerce Development", filter: "eCommerce", image: "/images/portfolio/impactaminos-hero.webp" },
+    { title: "SEF Hospitality", category: "Mobile Development", filter: "Mobile App", image: "/images/portfolio/sefhospitality-hero.webp" },
+    { title: "Titanium Prime", category: "Brand & Web Design", filter: "Branding", image: "/images/portfolio/titaniumprime-hero.webp" },
+    { title: "Shiki-Omaha", category: "Web Development", filter: "Website", image: "/images/portfolio/shikiomaha-hero.webp" },
   ],
 };
 
@@ -301,8 +288,8 @@ export const pricing = {
       name: "Beginner",
       tagline: "Hassle free design",
       price: "£175",
-      was: "£875",
-      discount: "80% off!",
+      was: "£219",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -325,8 +312,8 @@ export const pricing = {
       name: "Budget",
       tagline: "Hassle free design",
       price: "£299",
-      was: "£1495",
-      discount: "80% off!",
+      was: "£375",
+      discount: "20% off!",
       badge: "Most chosen",
       popular: true,
       features: [
@@ -350,8 +337,8 @@ export const pricing = {
       name: "Best Seller",
       tagline: "Hassle free design",
       price: "£449",
-      was: "£2245",
-      discount: "80% off!",
+      was: "£565",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -375,8 +362,8 @@ export const pricing = {
       name: "The Ultimate",
       tagline: "Smart design solution",
       price: "£599",
-      was: "£2995",
-      discount: "80% off!",
+      was: "£749",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -401,8 +388,8 @@ export const pricing = {
       name: "Startup",
       tagline: "Business design solutions",
       price: "£799",
-      was: "£3995",
-      discount: "80% off!",
+      was: "£999",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -424,8 +411,8 @@ export const pricing = {
       name: "Business Plus",
       tagline: "Ideal design solutions",
       price: "£899",
-      was: "£4495",
-      discount: "80% off!",
+      was: "£1125",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -447,8 +434,8 @@ export const pricing = {
       name: "Enterprise",
       tagline: "Perfect design solution",
       price: "£1099",
-      was: "£5495",
-      discount: "80% off!",
+      was: "£1375",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -470,8 +457,8 @@ export const pricing = {
       name: "Enterprise Plus",
       tagline: "Complete design solution",
       price: "£1599",
-      was: "£7995",
-      discount: "80% off!",
+      was: "£1999",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -577,20 +564,6 @@ export const footer = {
       ],
     },
     {
-      title: "Pricing",
-      links: [
-        { label: "All Packages", href: "/pricing" },
-        { label: "Website Packages", href: "/pricing#promotional-websites" },
-        { label: "eCommerce Packages", href: "/pricing#ecommerce-websites" },
-        { label: "Add-ons", href: "/pricing#add-ons" },
-        { label: "Website Design pricing", href: "/services/website-design/pricing" },
-        { label: "SEO pricing", href: "/services/seo/pricing" },
-        { label: "PPC pricing", href: "/services/ppc/pricing" },
-        { label: "Social media pricing", href: "/services/smm/pricing" },
-        { label: "Book a consultation", href: "/contact#book" },
-      ],
-    },
-    {
       title: "Company",
       links: [
         { label: "About Us", href: "/about" },
@@ -646,8 +619,8 @@ export const ecommercePricing = {
       name: "Budget",
       tagline: "Hassle free store",
       price: "£699",
-      was: "£3495",
-      discount: "80% off!",
+      was: "£875",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -670,8 +643,8 @@ export const ecommercePricing = {
       name: "Best Seller",
       tagline: "Hassle free store",
       price: "£1099",
-      was: "£5495",
-      discount: "80% off!",
+      was: "£1375",
+      discount: "20% off!",
       badge: "Most chosen",
       popular: true,
       features: [
@@ -694,8 +667,8 @@ export const ecommercePricing = {
       name: "The Ultimate",
       tagline: "Smart store solution",
       price: "£2999",
-      was: "£14995",
-      discount: "80% off!",
+      was: "£3749",
+      discount: "20% off!",
       badge: null,
       popular: false,
       features: [
@@ -733,7 +706,7 @@ export const pricingPage = {
   eyebrow: "PACKAGES & PRICING",
   title: "Affordable designs for brands of",
   titleGradient: "every size.",
-  body: "Promotional websites and ecommerce stores with clear scope, fixed prices and 80% off — no toggles, no small print, no surprises at the end.",
+  body: "Promotional websites and ecommerce stores with clear scope, fixed prices and 20% off — no toggles, no small print, no surprises at the end.",
   terms: [
     { icon: "Wallet", title: "50% upfront", body: "Balance due on completion, never before." },
     { icon: "HeartHandshake", title: "Satisfaction guarantee", body: "Love it, or we will make it right." },

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { CurrencySwitcher } from "@/components/ui/CurrencySwitcher";
 import { NewsletterForm } from "./NewsletterForm";
 import { footer } from "@/lib/site";
+import { contactDetails } from "@/lib/pages";
 
 /**
  * The footer, built to the supplied reference.
@@ -26,7 +27,7 @@ export function Footer() {
     <footer className="bg-mist-50 pb-8 pt-4">
       <Container>
         <div className="card-light overflow-hidden rounded-[28px] px-6 py-10 sm:px-10 sm:py-12">
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))] lg:gap-8">
             {/* Brand */}
             <div>
               {/*
@@ -92,6 +93,53 @@ export function Footer() {
                       >
                         {link.label}
                       </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/*
+            The three offices. They live here as well as on /contact because a
+            visitor deciding whether to enquire wants to know there is someone
+            in their own country before they go looking for a contact page.
+          */}
+          <div className="mt-12 grid gap-8 border-t border-mist-200 pt-9 sm:grid-cols-3">
+            {contactDetails.offices.map((o) => (
+              <div key={o.city}>
+                <h3 className="flex items-center gap-2 text-[13px] font-bold text-slate-heading">
+                  <span aria-hidden className="text-[15px] leading-none">
+                    {o.flag}
+                  </span>
+                  {o.city}
+                  <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-violet">
+                    {o.label}
+                  </span>
+                </h3>
+
+                <address className="mt-3 flex gap-2 not-italic">
+                  <MapPin className="mt-0.5 size-3.5 shrink-0 text-brand-violet" />
+                  <span className="text-[12px] leading-relaxed text-slate-body">
+                    {o.lines.map((l) => (
+                      <span key={l} className="block">
+                        {l}
+                      </span>
+                    ))}
+                  </span>
+                </address>
+
+                <ul className="mt-2.5 space-y-1">
+                  {o.phones.map((t) => (
+                    <li key={t.value} className="flex gap-2">
+                      <Phone className="mt-0.5 size-3.5 shrink-0 text-brand-violet" />
+                      <a
+                        href={t.href}
+                        className="text-[12px] font-semibold text-slate-heading transition-colors hover:text-brand-violet"
+                      >
+                        {t.value}
+                        <span className="ml-1.5 font-medium text-slate-body">{t.label}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
