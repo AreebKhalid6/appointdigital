@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Globe, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Globe, Mail, MapPin, Phone, Sparkles, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -100,15 +100,19 @@ export function Header() {
       <div className="px-3 pt-3 sm:px-5 sm:pt-4">
         <div
           className={cn(
-            "relative z-20 mx-auto max-w-[1400px] rounded-[28px] border border-white/10 transition-colors duration-300",
+            // Below lg there is no bar. The reference header the client picked
+            // is two objects floating on the hero — a logo shell and a menu
+            // pill — with nothing slab-like behind them, so every background,
+            // border and blur here starts at lg. Nothing above lg changes.
+            "relative z-20 mx-auto max-w-[1400px] rounded-[28px] border border-transparent transition-colors duration-300 lg:border-white/10",
             mobileOpen
-              ? "bg-ink-950"
+              ? "lg:bg-ink-950"
               : scrolled
-                ? "bg-ink-950/80 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)] backdrop-blur-xl"
-                : "bg-white/[0.06] backdrop-blur-md",
+                ? "lg:bg-ink-950/80 lg:shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)] lg:backdrop-blur-xl"
+                : "lg:bg-white/[0.06] lg:backdrop-blur-md",
           )}
         >
-          <div className="px-5 sm:px-7">
+          <div className="px-2 lg:px-7">
           {/*
             All three offices, on a line of their own above the navigation.
 
@@ -132,8 +136,16 @@ export function Header() {
             starts at the left edge, so the sections belong next to the mark
             they belong to, not floating in the middle of the bar.
           */}
-          <div className="flex h-[88px] items-center gap-10">
-            <Logo />
+          <div className="flex h-[72px] items-center gap-10 lg:h-[88px]">
+            {/*
+              The mark gets the reference's own shell below lg — a bordered ink
+              pill. Theirs is a 52px circle around a square glyph; ours is the
+              same height and treatment stretched to hold a wordmark, which is
+              the shape our logo actually is.
+            */}
+            <div className="flex h-[52px] items-center rounded-full border border-white/10 bg-ink-950/90 px-3.5 backdrop-blur lg:h-auto lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+              <Logo />
+            </div>
 
             <DesktopNav openGroup={openGroup} setOpenGroup={setOpenGroup} />
 
@@ -167,18 +179,25 @@ export function Header() {
           */}
           <span
             aria-hidden
-            className="bg-brand-gradient absolute inset-x-8 bottom-0 h-[2px] origin-left rounded-full transition-opacity duration-300"
+            className="bg-brand-gradient absolute inset-x-8 bottom-0 hidden h-[2px] origin-left rounded-full transition-opacity duration-300 lg:block"
             style={{ transform: `scaleX(${progress})`, opacity: scrolled ? 1 : 0 }}
+          />
+
+          {/*
+            Inside the bar, not beside it: the card is positioned off this
+            element's own top right corner, which is the only way it can line
+            up with the pill at every width without hard-coding the page
+            gutters twice.
+          */}
+          <MobileMenu
+            open={mobileOpen}
+            openGroup={openGroup}
+            setOpenGroup={setOpenGroup}
+            onClose={closeMenu}
           />
         </div>
       </div>
 
-      <MobileMenu
-        open={mobileOpen}
-        openGroup={openGroup}
-        setOpenGroup={setOpenGroup}
-        onClose={closeMenu}
-      />
     </header>
   );
 }
@@ -380,8 +399,14 @@ function DesktopNav({
 }
 
 /**
- * Two rules that cross into an X. Drawn rather than swapped between two icons
- * so the shape moves continuously and the control reads as one object.
+ * The menu control, as a labelled pill rather than a bare icon.
+ *
+ * The reference puts the word "Menu" next to the rules and makes the whole
+ * thing a 52px pill — the same height as the logo shell opposite it, so the
+ * two read as a matched pair floating on the hero. When the panel is open the
+ * pill is not redrawn somewhere else: it stays exactly here and the panel's
+ * own header sits on top of it, which is what makes the card look like the
+ * button grew rather than like a second thing appeared.
  */
 function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
   const bar = "absolute h-[1.5px] rounded-full bg-white";
@@ -392,34 +417,27 @@ function MenuToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
       aria-label={open ? "Close menu" : "Open menu"}
       aria-expanded={open}
       aria-controls="mobile-menu"
-      className="relative grid size-11 place-items-center rounded-full border border-white/15 bg-white/5 backdrop-blur transition-colors hover:border-white/35 lg:hidden"
+      className={cn(
+        "flex h-[52px] items-center gap-2.5 rounded-full bg-white/[0.14] pl-4 pr-5 text-[14px] font-semibold text-white backdrop-blur transition-colors hover:bg-white/[0.2] lg:hidden",
+        open && "invisible",
+      )}
     >
-      <motion.span
-        className={bar}
-        animate={{ y: open ? 0 : -4, rotate: open ? 45 : 0, width: 18 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      />
-      <motion.span
-        className={bar}
-        animate={{ y: open ? 0 : 4, rotate: open ? -45 : 0, width: open ? 18 : 12 }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-      />
+      <span className="relative grid size-[18px] place-items-center">
+        <motion.span className={bar} animate={{ y: -4, width: 18 }} />
+        <motion.span className={bar} animate={{ y: 4, width: 12 }} />
+      </span>
+      Menu
     </button>
   );
 }
 
-// The panel opens as a circle growing out of the toggle — 88% across, level
-// with the middle of the 72px bar — rather than sliding in from an edge.
-const REVEAL_FROM = "circle(0% at 88% 36px)";
-const REVEAL_TO = "circle(150% at 88% 36px)";
-
 // Rows resolve top-down instead of the whole list arriving at once.
 const ROW: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 10 },
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: 0.16 + i * 0.05, duration: 0.42, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: 0.06 + i * 0.03, duration: 0.3, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
@@ -436,92 +454,93 @@ function MobileMenu({
 }) {
   const isCurrent = useIsCurrent();
   const reduceMotion = useReducedMotion();
-  const reveal = reduceMotion
+
+  // The card is the pill, grown. It starts squashed to roughly the pill's own
+  // footprint and unfolds from the top right corner, which is why it reads as
+  // the button opening rather than as a panel arriving from somewhere else.
+  const grow = reduceMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
     : {
-        initial: { clipPath: REVEAL_FROM },
-        animate: { clipPath: REVEAL_TO },
-        exit: { clipPath: REVEAL_FROM },
+        initial: { opacity: 0, scaleX: 0.66, scaleY: 0.22 },
+        animate: { opacity: 1, scaleX: 1, scaleY: 1 },
+        exit: { opacity: 0, scaleX: 0.66, scaleY: 0.22 },
       };
 
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
-          id="mobile-menu"
-          className="fixed inset-0 z-10 overflow-hidden bg-ink-950 lg:hidden"
-          {...reveal}
-          transition={{ duration: 0.55, ease: [0.83, 0, 0.17, 1] }}
-        >
-          {/* The hero's own violet/magenta bloom, so the panel belongs to it. */}
-          <div
+        <>
+          {/*
+            Click away to dismiss. Deliberately not a dimmer: the reference
+            leaves the page behind the card at full brightness, and the card
+            carries its own opaque ground instead.
+          */}
+          <motion.button
+            type="button"
             aria-hidden
-            className="pointer-events-none absolute -right-24 -top-16 size-80 rounded-full opacity-60 blur-[100px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(124,58,237,0.75), rgba(217,70,239,0.3) 55%, transparent 72%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-24 -left-20 size-72 rounded-full opacity-50 blur-[110px]"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(33,150,243,0.6), rgba(124,58,237,0.25) 55%, transparent 72%)",
-            }}
+            tabIndex={-1}
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 cursor-default lg:hidden"
           />
 
-          {/* Clears the bar, which is 12px of inset plus an 88px rounded bar. */}
-          <div className="no-scrollbar relative flex h-full flex-col overflow-y-auto pb-8 pt-[104px]">
-            <Container>
+          <motion.div
+            id="mobile-menu"
+            {...grow}
+            transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute right-0 top-[2px] w-[min(19rem,calc(100vw-1.75rem))] origin-top-right rounded-[28px] border border-white/10 bg-ink-950 p-2 shadow-[0_30px_80px_-28px_rgba(0,0,0,0.95)] lg:hidden"
+          >
+            {/*
+              The pill, still in its place. The toggle underneath goes
+              `invisible` rather than unmounting, so nothing shifts and this
+              lands exactly on top of where the finger just was.
+            */}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="flex h-[52px] w-full items-center justify-end gap-2.5 rounded-full bg-white/[0.14] pl-4 pr-5 text-[14px] font-semibold text-white transition-colors hover:bg-white/[0.2]"
+            >
+              <X className="size-[18px]" />
+              Close
+            </button>
+
+            <div className="no-scrollbar max-h-[calc(100dvh-9rem)] overflow-y-auto px-2 pb-2 pt-5">
               <motion.p
                 custom={0}
                 variants={ROW}
                 initial="hidden"
                 animate="show"
-                className="flex items-center justify-center gap-2 pb-3 pt-6 text-[10px] font-bold uppercase tracking-[0.22em] text-white/35"
+                className="flex items-center gap-2 pb-2.5 text-[10px] font-bold uppercase tracking-[0.22em] text-white/35"
               >
                 <Sparkles className="size-3 text-brand-magenta" />
                 Menu
               </motion.p>
 
+              {/*
+                No rules between the rows and no icon per row. The reference
+                list is type and nothing else, and at this size the labels are
+                already the largest thing on the screen — a divider under each
+                one only chops the column up.
+              */}
               <ul>
                 {nav.map((item, i) => {
                   const children = "children" in item ? item.children : undefined;
                   const expanded = openGroup === item.label;
                   return (
-                    <motion.li
-                      key={item.label}
-                      custom={i + 1}
-                      variants={ROW}
-                      initial="hidden"
-                      animate="show"
-                      className="border-b border-white/[0.06] last:border-0"
-                    >
-                      <div className="flex items-center gap-3">
+                    <motion.li key={item.label} custom={i + 1} variants={ROW} initial="hidden" animate="show">
+                      <div className="flex items-center gap-2">
                         <Link
                           href={item.href}
                           onClick={onClose}
-                          className="group flex flex-1 items-center gap-3.5 py-3.5 text-left"
-                        >
-                          <span
-                            className={cn(
-                              "grid size-10 shrink-0 place-items-center rounded-2xl border transition-colors",
-                              isCurrent(item.href)
-                                ? "border-transparent bg-brand-gradient text-white"
-                                : "border-white/10 bg-white/[0.04] text-brand-magenta group-hover:border-white/25",
-                            )}
-                          >
-                            <Icon name={item.icon} className="size-[18px]" strokeWidth={1.9} />
-                          </span>
-
-                          <span className="flex-1 text-[18px] font-semibold tracking-[-0.01em] text-white/90 group-hover:text-white">
-                            {item.label}
-                          </span>
-
-                          {!children && (
-                            <ArrowUpRight className="size-4 shrink-0 text-white/25 transition-colors group-hover:text-white/70" />
+                          className={cn(
+                            "flex-1 py-[7px] text-[24px] font-medium leading-tight tracking-[-0.025em] transition-colors",
+                            isCurrent(item.href) ? "text-white" : "text-white/85 hover:text-white",
                           )}
+                        >
+                          {item.label}
                         </Link>
 
                         {children && (
@@ -531,23 +550,19 @@ function MobileMenu({
                             aria-label={`Toggle ${item.label} submenu`}
                             aria-expanded={expanded}
                             className={cn(
-                              "grid size-8 shrink-0 place-items-center rounded-full border transition-colors",
+                              "grid size-7 shrink-0 place-items-center rounded-full border transition-colors",
                               expanded
                                 ? "border-transparent bg-white text-ink-950"
                                 : "border-white/12 text-white/45",
                             )}
                           >
                             <ChevronDown
-                              className={cn(
-                                "size-4 transition-transform duration-300",
-                                expanded && "rotate-180",
-                              )}
+                              className={cn("size-4 transition-transform duration-300", expanded && "rotate-180")}
                             />
                           </button>
                         )}
                       </div>
 
-                      {/* Children read as a tile grid rather than an indented list. */}
                       <AnimatePresence initial={false}>
                         {children && expanded && (
                           <motion.div
@@ -557,20 +572,15 @@ function MobileMenu({
                             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                             className="overflow-hidden"
                           >
-                            <ul className="grid grid-cols-2 gap-2 pb-4 pt-0.5">
+                            <ul className="border-l border-white/10 pb-2 pl-3">
                               {children.map((child) => (
                                 <li key={child.label}>
                                   <Link
                                     href={child.href}
                                     onClick={onClose}
-                                    className="flex h-full items-center gap-2 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-2.5 text-left transition-colors hover:border-brand-violet/50 hover:bg-white/[0.06]"
+                                    className="block py-[5px] text-[13px] font-medium leading-snug text-white/55 transition-colors hover:text-white"
                                   >
-                                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand-violet/25 text-brand-magenta">
-                                      <Icon name={child.icon} className="size-3.5" />
-                                    </span>
-                                    <span className="text-[12px] font-medium leading-tight text-white/70">
-                                      {child.label}
-                                    </span>
+                                    {child.label}
                                   </Link>
                                 </li>
                               ))}
@@ -583,22 +593,27 @@ function MobileMenu({
                 })}
               </ul>
 
+              {/* The reference closes on a rule and two pills. */}
               <motion.div
                 custom={nav.length + 1}
                 variants={ROW}
                 initial="hidden"
                 animate="show"
-                className="mt-7 grid gap-2.5"
+                className="mt-4 grid gap-2 border-t border-white/10 pt-4"
               >
-                <Button href="/contact" arrow className="w-full" onClick={onClose}>
+                <Link
+                  href="/contact"
+                  onClick={onClose}
+                  className="flex h-11 items-center justify-center rounded-full bg-white text-[14px] font-semibold text-ink-950 transition-colors hover:bg-white/90"
+                >
                   Start Your Project
-                </Button>
+                </Link>
 
                 {/*
-                  All three offices, stacked. The bar has room for one number
-                  and picks the local one; a menu that is already a column has
-                  room for the lot, and someone opening it on a phone is the
-                  visitor most likely to be about to dial.
+                  The bar picks one number; a menu has room for all three, and
+                  someone opening this on a phone is the visitor most likely to
+                  be about to dial. Kept from the old panel — the reference has
+                  a second pill here and this is what ours has to say in it.
                 */}
                 {REGIONS.map((r) => {
                   const phone = REGION_PHONE[r];
@@ -606,19 +621,11 @@ function MobileMenu({
                     <a
                       key={r}
                       href={phone.tel}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-left transition-colors hover:border-white/25"
+                      className="flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 text-[13px] font-semibold text-white transition-colors hover:border-white/35"
                     >
-                      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-violet/25 text-brand-magenta">
-                        <Phone className="size-4" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[10px] uppercase tracking-[0.14em] text-white/40">
-                          {phone.office}
-                        </span>
-                        <span className="block truncate text-[14px] font-semibold text-white">
-                          {phone.number}
-                        </span>
-                      </span>
+                      <Phone className="size-3.5 text-brand-magenta" />
+                      <span className="text-white/45">{phone.office}</span>
+                      {phone.number}
                     </a>
                   );
                 })}
@@ -629,27 +636,22 @@ function MobileMenu({
                 variants={ROW}
                 initial="hidden"
                 animate="show"
-                className="mt-7 border-t border-white/[0.06] pt-5"
+                className="mt-4 flex justify-center gap-2 border-t border-white/10 pt-4"
               >
-                <div className="flex justify-center gap-2">
-                  {footer.socials.map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      aria-label={s.label}
-                      className="grid size-9 place-items-center rounded-xl border border-white/10 text-white/55 transition-colors hover:border-white/30 hover:text-white"
-                    >
-                      <Icon name={s.icon} className="size-4" />
-                    </a>
-                  ))}
-                </div>
-                <p className="mt-4 text-center text-[11px] text-white/30">
-                  {footer.regions.join(" · ")}
-                </p>
+                {footer.socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    aria-label={s.label}
+                    className="grid size-9 place-items-center rounded-xl border border-white/10 text-white/55 transition-colors hover:border-white/30 hover:text-white"
+                  >
+                    <Icon name={s.icon} className="size-4" />
+                  </a>
+                ))}
               </motion.div>
-            </Container>
-          </div>
-        </motion.div>
+            </div>
+          </motion.div>
+        </>
       )}
     </AnimatePresence>
   );
