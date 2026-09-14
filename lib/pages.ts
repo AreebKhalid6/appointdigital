@@ -427,6 +427,35 @@ export const workPage = {
       tags: ["Sports", "Registration", "Responsive"],
     },
   ],
+  appsHeading: {
+    eyebrow: "MOBILE APPS",
+    title: "The same clients, now in",
+    titleGradient: "the app store.",
+    body: "Several builds do not stop at the browser. These are shipped phone apps, shown as they actually look on a handset.",
+  },
+  /*
+    Phone screens, not website shots. They are portrait at roughly 9:19.5, so
+    they get their own section rather than being dropped into a grid that
+    crops to 4:3 and would cut the top and bottom off every one of them.
+  */
+  apps: [
+    {
+      name: "SEF Hospitality",
+      industry: "Cleaning",
+      platform: "Android · iOS",
+      image: "/images/work/sefhospitality-app.webp",
+      body: "The companion app to the booking platform: customers book a clean, watch the job change status and pay without leaving the phone.",
+      tags: ["Booking", "Payments", "Live status"],
+    },
+    {
+      name: "Erodio",
+      industry: "Health & Wellness",
+      platform: "Android · iOS",
+      image: "/images/work/erodio-app.webp",
+      body: "A private audio platform in the pocket — members open straight into their library, with the brand carried from the first frame.",
+      tags: ["Audio", "Membership", "Offline"],
+    },
+  ],
   galleryHeading: {
     eyebrow: "INDUSTRY SHOWCASE",
     title: "Design work across",
