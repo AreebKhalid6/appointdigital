@@ -91,7 +91,7 @@ export default function AboutPage() {
 
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_30px_80px_-40px_rgba(16,16,48,0.6)]">
                   <Image
-                    src="/images/studio/hero/creative-desk.jpg"
+                    src="/images/studio/hero/creative-desk.webp"
                     alt=""
                     aria-hidden
                     fill

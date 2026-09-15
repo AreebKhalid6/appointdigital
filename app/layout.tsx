@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     title: "Appoint Digital",
     description: "Digital experiences that drive growth.",
   },
-  icons: { icon: "/images/logo.png" },
+  icons: { icon: "/images/logo.webp" },
 };
 
 export const viewport: Viewport = {

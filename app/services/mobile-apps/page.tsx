@@ -14,7 +14,7 @@ import { mobileAppsPage } from "@/lib/pages";
 /** The phone render this page closes on, with its own orbit geometry. */
 const CTA_ART = {
   id: "mobile-cta",
-  src: "/images/mobile-cta.png",
+  src: "/images/mobile-cta.webp",
   w: 1536,
   h: 1024,
   rings: [

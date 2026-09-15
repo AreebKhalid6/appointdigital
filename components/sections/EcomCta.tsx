@@ -40,7 +40,7 @@ export function EcomCta() {
           <div className="relative grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
             <ArtStage
               id="ecom-cta"
-              src="/images/ecom-cta.png"
+              src="/images/ecom-cta.webp"
               alt=""
               w={1341}
               h={1173}

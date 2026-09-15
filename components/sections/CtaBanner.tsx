@@ -134,7 +134,7 @@ export function CtaBanner() {
             */}
             <div className="justify-self-center lg:pointer-events-none lg:absolute lg:bottom-0 lg:right-2 xl:right-8">
               <Image
-                src="/images/mascot.png"
+                src="/images/mascot.webp"
                 alt=""
                 aria-hidden
                 width={445}

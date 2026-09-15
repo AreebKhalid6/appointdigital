@@ -166,7 +166,7 @@ export const services = {
       title: "Brand Identity & Logo Design",
       href: "/services/branding",
       body: "Creating memorable brands that connect and leave a lasting impact.",
-      image: "/images/brand-hero.png",
+      image: "/images/brand-hero.webp",
       points: ["Logo Design", "Brand Guidelines", "Visual Identity", "Marketing Assets"],
     },
     {
@@ -175,7 +175,7 @@ export const services = {
       title: "Website Design & Development",
       href: "/services/website-design",
       body: "Beautiful, responsive websites built for performance and conversions.",
-      image: "/images/web-hero.png",
+      image: "/images/web-hero.webp",
       points: ["Corporate Websites", "Landing Pages", "WordPress", "Custom Development"],
     },
     {
@@ -184,7 +184,7 @@ export const services = {
       title: "eCommerce Development",
       href: "/services/ecommerce",
       body: "Powerful online stores designed to sell more and scale seamlessly.",
-      image: "/images/ecom-hero.png",
+      image: "/images/ecom-hero.webp",
       points: ["Shopify Stores", "WooCommerce", "Custom eCommerce", "Payment Integration"],
     },
     {
@@ -193,7 +193,7 @@ export const services = {
       title: "Mobile Application Development",
       href: "/services/mobile-apps",
       body: "Custom mobile apps that deliver seamless experiences.",
-      image: "/images/mobile-hero.png",
+      image: "/images/mobile-hero.webp",
       points: ["iOS Applications", "Android Applications", "UI/UX Design", "App Maintenance"],
     },
     {
@@ -202,7 +202,7 @@ export const services = {
       title: "Custom Software Development",
       href: "/services/software",
       body: "Tailored software solutions to automate processes and drive efficiency.",
-      image: "/images/software-hero.png",
+      image: "/images/software-hero.webp",
       points: ["SaaS Platforms", "CRM Systems", "Automation", "Business Solutions"],
     },
     {
@@ -211,7 +211,7 @@ export const services = {
       title: "Search Engine Optimisation",
       href: "/services/seo",
       body: "Data-driven marketing strategies that grow your brand online.",
-      image: "/images/marketing-hero.png",
+      image: "/images/marketing-hero.webp",
       points: ["SEO Optimization", "PPC Advertising", "Social Media", "Lead Generation"],
     },
     {
@@ -220,7 +220,7 @@ export const services = {
       title: "PPC Management",
       href: "/services/ppc",
       body: "Paid campaigns managed against what a customer actually costs you.",
-      image: "/images/marketing-hero.png",
+      image: "/images/marketing-hero.webp",
       points: ["Google Ads", "Shopping & Feeds", "Paid Social", "Landing Pages"],
     },
     {
@@ -229,7 +229,7 @@ export const services = {
       title: "Social Media Marketing",
       href: "/services/smm",
       body: "Content, community and paid social run as one team.",
-      image: "/images/marketing-hero.png",
+      image: "/images/marketing-hero.webp",
       points: ["Content Creation", "Community Management", "Paid Social", "Influencers"],
     },
   ],

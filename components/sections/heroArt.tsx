@@ -16,7 +16,7 @@ const FRAME = "mx-auto max-w-[34rem] lg:max-w-[38rem] xl:max-w-[42rem]";
 export const BrandArt = (
   <ArtStage
     id="brand-hero"
-    src="/images/brand-hero.png"
+    src="/images/brand-hero.webp"
     alt="The Appoint Digital mascot holding a pen beside a brand identity board, business card and mug"
     w={1402}
     h={1122}
@@ -46,7 +46,7 @@ export const BrandArt = (
 export const WebDesignArt = (
   <ArtStage
     id="web-hero"
-    src="/images/web-hero.png"
+    src="/images/web-hero.webp"
     alt="The Appoint Digital mascot presenting a website on a monitor and a phone"
     w={1408}
     h={1117}
@@ -78,7 +78,7 @@ export const WebDesignArt = (
 export const EcomArt = (
   <ArtStage
     id="ecom-hero"
-    src="/images/ecom-hero.png"
+    src="/images/ecom-hero.webp"
     alt="A phone showing an online store, with the Appoint Digital mascot pushing a shopping trolley"
     w={1341}
     h={1173}
@@ -110,7 +110,7 @@ export const EcomArt = (
 export const MobileArt = (
   <ArtStage
     id="mobile-hero"
-    src="/images/mobile-hero.png"
+    src="/images/mobile-hero.webp"
     alt="Two phones showing an app dashboard and analytics screen, with the Appoint Digital mascot between them"
     w={1402}
     h={1122}
@@ -137,7 +137,7 @@ export const MobileArt = (
 export const SoftwareArt = (
   <ArtStage
     id="software-hero"
-    src="/images/software-hero.png"
+    src="/images/software-hero.webp"
     alt="A laptop showing a custom analytics dashboard, wired to code, database, cloud and security tiles"
     w={1402}
     h={1122}
@@ -170,7 +170,7 @@ export const SoftwareArt = (
 export const MarketingArt = (
   <ArtStage
     id="marketing-hero"
-    src="/images/marketing-hero.png"
+    src="/images/marketing-hero.webp"
     alt="A laptop showing a digital marketing dashboard, flanked by platform tiles"
     w={1538}
     h={1022}

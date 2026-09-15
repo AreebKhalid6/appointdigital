@@ -15,7 +15,7 @@ import { brandingPage } from "@/lib/pages";
 /** The mascot render this page closes on, with its own orbit geometry. */
 const CTA_ART = {
   id: "brand-cta",
-  src: "/images/brand-cta.png",
+  src: "/images/brand-cta.webp",
   w: 1411,
   h: 1114,
   rings: [{ cx: 700, cy: 700, rx: 598, ry: 252, tilt: -6, dur: 10 }],

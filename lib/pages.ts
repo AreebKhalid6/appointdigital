@@ -82,37 +82,37 @@ export const processSteps = [
   {
     n: "01",
     title: "Research",
-    image: "/images/studio/process/research.jpg",
+    image: "/images/studio/process/research.webp",
     body: "Once your order is confirmed, our project management team researches the industry and competitors of your brand. That lets them wireframe something that fits your business model and speaks to your audience.",
   },
   {
     n: "02",
     title: "Ideation",
-    image: "/images/studio/process/ideation.jpg",
+    image: "/images/studio/process/ideation.webp",
     body: "With research complete, our experts draft the first design ideas. These concepts are blueprints — a first step towards web experiences that connect visitors with your brand.",
   },
   {
     n: "03",
     title: "Design",
-    image: "/images/studio/process/design.jpg",
+    image: "/images/studio/process/design.webp",
     body: "Head designers turn blueprints into finished layouts. If you cannot supply copy yet, we lay out with placeholder content while our writers draft the real thing.",
   },
   {
     n: "04",
     title: "Revisions",
-    image: "/images/studio/process/revisions.jpg",
+    image: "/images/studio/process/revisions.webp",
     body: "You may arrive with different ideas, or disagree with the direction. You get the freedom to shape it to your preference — your feedback is taken seriously and implemented.",
   },
   {
     n: "05",
     title: "Development",
-    image: "/images/studio/process/development.jpg",
+    image: "/images/studio/process/development.webp",
     body: "Once the layout is approved, our developers build the site with your brand and industry in mind, down to colours that complement your logo rather than fight it.",
   },
   {
     n: "06",
     title: "Finalisation",
-    image: "/images/studio/process/finalization.jpg",
+    image: "/images/studio/process/finalization.webp",
     body: "When you are completely satisfied with the design, content, functionality and imagery, we finalise and launch, then hand the project over with a formal close-out.",
   },
 ];
@@ -464,24 +464,24 @@ export const workPage = {
   },
   // Filters are derived from these industries, so the two can never disagree.
   gallery: [
-    { name: "Auto Mobile design", industry: "Auto Mobile", image: "/images/portfolio/automobiles-01.jpg" },
-    { name: "Beauty design", industry: "Beauty", image: "/images/portfolio/beauty-01.jpg" },
-    { name: "Cleaning design", industry: "Cleaning", image: "/images/portfolio/cleaning-01.jpg" },
-    { name: "Construction design", industry: "Construction", image: "/images/portfolio/construction-01.jpg" },
-    { name: "Consultancy design", industry: "Consultancy", image: "/images/portfolio/consultancy-01.jpg" },
-    { name: "Creative design", industry: "Creative", image: "/images/portfolio/creative-01.jpg" },
-    { name: "Education design", industry: "Education", image: "/images/portfolio/education-01.jpg" },
-    { name: "Entertainment design", industry: "Entertainment", image: "/images/portfolio/entertainment-01.jpg" },
-    { name: "Fashion design", industry: "Fashion", image: "/images/portfolio/fashion-01.jpg" },
-    { name: "Finance design", industry: "Finance", image: "/images/portfolio/finance-01.jpg" },
-    { name: "Food & dine-in design", industry: "Food", image: "/images/portfolio/food-01.jpg" },
-    { name: "Health design", industry: "Health", image: "/images/portfolio/health-01.jpg" },
-    { name: "Manufacturing design", industry: "Manufacturing", image: "/images/portfolio/manufacturing-01.jpg" },
-    { name: "Non-profit design", industry: "Non profit", image: "/images/portfolio/non-profit-01.jpg" },
-    { name: "Pet care design", industry: "Pet Care", image: "/images/portfolio/pet-care-01.jpg" },
-    { name: "Real estate design", industry: "Real Estate", image: "/images/portfolio/real-estate-01.jpg" },
-    { name: "Technology design", industry: "Technology", image: "/images/portfolio/technology-01.jpg" },
-    { name: "Travel design", industry: "Travel", image: "/images/portfolio/travel-01.jpg" },
+    { name: "Auto Mobile design", industry: "Auto Mobile", image: "/images/portfolio/automobiles-01.webp" },
+    { name: "Beauty design", industry: "Beauty", image: "/images/portfolio/beauty-01.webp" },
+    { name: "Cleaning design", industry: "Cleaning", image: "/images/portfolio/cleaning-01.webp" },
+    { name: "Construction design", industry: "Construction", image: "/images/portfolio/construction-01.webp" },
+    { name: "Consultancy design", industry: "Consultancy", image: "/images/portfolio/consultancy-01.webp" },
+    { name: "Creative design", industry: "Creative", image: "/images/portfolio/creative-01.webp" },
+    { name: "Education design", industry: "Education", image: "/images/portfolio/education-01.webp" },
+    { name: "Entertainment design", industry: "Entertainment", image: "/images/portfolio/entertainment-01.webp" },
+    { name: "Fashion design", industry: "Fashion", image: "/images/portfolio/fashion-01.webp" },
+    { name: "Finance design", industry: "Finance", image: "/images/portfolio/finance-01.webp" },
+    { name: "Food & dine-in design", industry: "Food", image: "/images/portfolio/food-01.webp" },
+    { name: "Health design", industry: "Health", image: "/images/portfolio/health-01.webp" },
+    { name: "Manufacturing design", industry: "Manufacturing", image: "/images/portfolio/manufacturing-01.webp" },
+    { name: "Non-profit design", industry: "Non profit", image: "/images/portfolio/non-profit-01.webp" },
+    { name: "Pet care design", industry: "Pet Care", image: "/images/portfolio/pet-care-01.webp" },
+    { name: "Real estate design", industry: "Real Estate", image: "/images/portfolio/real-estate-01.webp" },
+    { name: "Technology design", industry: "Technology", image: "/images/portfolio/technology-01.webp" },
+    { name: "Travel design", industry: "Travel", image: "/images/portfolio/travel-01.webp" },
   ],
   industriesHeading: {
     eyebrow: "INDUSTRIES WE SERVE",
@@ -803,7 +803,7 @@ export const servicePages: ServicePage[] = [
         "Brand guidelines covering type, colour and spacing",
         "100% ownership rights transferred to you",
       ],
-      image: "/images/portfolio/beauty-01.jpg",
+      image: "/images/portfolio/beauty-01.webp",
     },
     deliverables: [
       { icon: "PenTool", tint: "violet", title: "Logo design", body: "Original concepts drawn for your sector, refined until you would put it on a building." },
@@ -841,7 +841,7 @@ export const servicePages: ServicePage[] = [
         "Complete W3C-certified, accessible markup",
         "Contact and enquiry forms wired to your inbox or CRM",
       ],
-      image: "/images/portfolio/technology-01.jpg",
+      image: "/images/portfolio/technology-01.webp",
     },
     deliverables: [
       { icon: "LayoutTemplate", tint: "blue", title: "Custom design", body: "Layouts drawn for your content and your sector, signed off before a line of code." },
@@ -879,7 +879,7 @@ export const servicePages: ServicePage[] = [
         "Discount coupons, sales and campaign pricing",
         "Product reports so you know what actually sells",
       ],
-      image: "/images/portfolio/food-01.jpg",
+      image: "/images/portfolio/food-01.webp",
     },
     deliverables: [
       { icon: "Boxes", tint: "emerald", title: "Products & categories", body: "Variants, bundles and category trees that stay tidy past a thousand SKUs." },
@@ -917,7 +917,7 @@ export const servicePages: ServicePage[] = [
         "Full QA on real devices before submission",
         "App Store and Play Store submission handled for you",
       ],
-      image: "/images/portfolio/travel-01.jpg",
+      image: "/images/portfolio/travel-01.webp",
     },
     deliverables: [
       { icon: "Palette", tint: "rose", title: "UI/UX design", body: "Prototypes you can tap through and react to before development starts." },
@@ -955,7 +955,7 @@ export const servicePages: ServicePage[] = [
         "Security, backups and audit trails as standard",
         "Integrations with the tools your team already lives in",
       ],
-      image: "/images/portfolio/manufacturing-01.jpg",
+      image: "/images/portfolio/manufacturing-01.webp",
     },
     deliverables: [
       { icon: "Layers", tint: "purple", title: "SaaS platforms", body: "Multi-tenant products with billing, onboarding and account management." },
@@ -993,7 +993,7 @@ export const servicePages: ServicePage[] = [
         "Social media management and community response",
         "Monthly reporting in plain English, no jargon padding",
       ],
-      image: "/images/portfolio/education-01.jpg",
+      image: "/images/portfolio/education-01.webp",
     },
     deliverables: [
       { icon: "Search", tint: "pink", title: "SEO optimisation", body: "Technical fixes, content structure and authority building with tracked positions." },
@@ -2590,7 +2590,7 @@ export const softwarePage = {
 // Search engine optimisation
 //
 // Transcribed from image/digital marketing.png. Its render ships as
-// public/images/marketing-hero.png.
+// public/images/marketing-hero.webp.
 // ---------------------------------------------------------------------------
 
 export const seoPage = {

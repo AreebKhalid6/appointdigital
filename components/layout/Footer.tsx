@@ -40,7 +40,7 @@ export function Footer() {
               <Link href="/" aria-label="Appoint Digital — home" className="flex items-center justify-center gap-2.5 lg:justify-start">
                 <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-ink-950">
                   <Image
-                    src="/images/logo-mark.png"
+                    src="/images/logo-mark.webp"
                     alt=""
                     aria-hidden
                     width={552}
