@@ -4,9 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
 import { quoteForm } from "@/lib/site";
-import { convertText } from "@/lib/currency";
-import { useCurrency } from "@/lib/use-currency";
 import { Select } from "@/components/ui/Select";
+import { PhoneField } from "@/components/ui/PhoneField";
 import { sendEnquiry } from "@/lib/enquiry";
 
 const fieldBase =
@@ -15,20 +14,15 @@ const fieldBase =
 export function QuoteForm() {
   const [state, setState] = useState<"idle" | "sending">("idle");
   const [service, setService] = useState("");
-  const [budget, setBudget] = useState("");
-  // The listbox draws its own panel, so the form checks the two choices
-  // itself — but only once it has been submitted.
+  // The listbox draws its own panel, so the form checks the choice itself —
+  // but only once it has been submitted.
   const [tried, setTried] = useState(false);
-  // The budget bands are quoted in the visitor's currency too — asking a New
-  // York client to place themselves in a pounds bracket is a needless bit of
-  // homework. An <option> cannot hold markup, so this converts in JavaScript.
-  const currency = useCurrency();
   const router = useRouter();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTried(true);
-    if (!service || !budget) return;
+    if (!service) return;
     setState("sending");
     await sendEnquiry("quote request", new FormData(e.currentTarget));
     // The confirmation is a page of its own now, so the visitor lands
@@ -70,6 +64,11 @@ export function QuoteForm() {
           className={`${fieldBase} h-11`}
         />
 
+        <label className="sr-only" htmlFor="qf-phone">
+          Phone number
+        </label>
+        <PhoneField id="qf-phone" dark placeholder="20 3633 3784" />
+
         <label className="sr-only" htmlFor="qf-service">
           Select service
         </label>
@@ -83,24 +82,6 @@ export function QuoteForm() {
           invalid={tried && !service}
           placeholder="Select Service"
           options={quoteForm.services.map((s) => ({ value: s, label: s }))}
-        />
-
-        <label className="sr-only" htmlFor="qf-budget">
-          Budget range
-        </label>
-        <Select
-          id="qf-budget"
-          name="budget"
-          required
-          dark
-          value={budget}
-          onChange={setBudget}
-          invalid={tried && !budget}
-          placeholder="Budget Range"
-          options={quoteForm.budgets.map((b) => ({
-            value: b,
-            label: convertText(b, currency),
-          }))}
         />
 
         <label className="sr-only" htmlFor="qf-message">

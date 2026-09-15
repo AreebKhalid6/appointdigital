@@ -99,13 +99,6 @@ export const quoteForm = {
     "PPC Management",
     "Social Media Marketing",
   ],
-  budgets: [
-    "Under £1,000",
-    "£1,000 – £5,000",
-    "£5,000 – £10,000",
-    "£10,000 – £25,000",
-    "£25,000+",
-  ],
   submit: "Get my free quote",
   assurances: ["No Obligation", "100% Confidential"],
 };

@@ -7,6 +7,7 @@ import { ArrowRight, Loader2 } from "lucide-react";
 import { CtaShell } from "@/components/ui/CtaShell";
 import { ctaBanner, quoteForm } from "@/lib/site";
 import { Select } from "@/components/ui/Select";
+import { PhoneField } from "@/components/ui/PhoneField";
 import { sendEnquiry } from "@/lib/enquiry";
 
 const field =
@@ -16,6 +17,10 @@ const field =
 // the same shape rather than the rounded rectangle it wears on a white card.
 const ctaSelect =
   "rounded-full border-white/25 bg-white/95 px-4 text-slate-heading hover:border-white/60";
+
+// The number field is the same two-part control as every other form's, wearing
+// the banner's pill instead of the rounded rectangle it uses on a white card.
+const ctaPhone = "rounded-full border-white/25 bg-white/95 focus-within:border-white";
 
 export function CtaBanner() {
   const [state, setState] = useState<"idle" | "sending">("idle");
@@ -45,7 +50,11 @@ export function CtaBanner() {
 
               <form
                 onSubmit={onSubmit}
-                className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]"
+                // Four fields and a button will not sit on one line inside
+                // this column — the number is a two-part control, and at five
+                // across the name and email were cut to "Your Na". Three up,
+                // two under.
+                className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
               >
                 <label className="sr-only" htmlFor="cta-name">
                   Your name
@@ -62,6 +71,16 @@ export function CtaBanner() {
                   required
                   placeholder="Email Address"
                   className={field}
+                />
+
+                <label className="sr-only" htmlFor="cta-phone">
+                  Phone number
+                </label>
+                <PhoneField
+                  id="cta-phone"
+                  placeholder="20 3633 3784"
+                  className={ctaPhone}
+                  buttonClassName="rounded-l-full"
                 />
 
                 <label className="sr-only" htmlFor="cta-service">
@@ -82,7 +101,7 @@ export function CtaBanner() {
                 <button
                   type="submit"
                   disabled={state === "sending"}
-                  className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink-900 px-6 text-[13px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-70"
+                  className="flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink-900 px-6 text-[13px] font-bold text-white transition-transform hover:-translate-y-0.5 disabled:opacity-70 sm:col-span-2"
                 >
                   {state === "sending" ? (
                     <Loader2 className="size-4 animate-spin" />

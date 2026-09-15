@@ -160,7 +160,7 @@ export function Header() {
               */}
               <div className="hidden lg:block">
                 <Button href="/contact" size="sm" arrow>
-                  Get a free quote
+                  Schedule meeting
                 </Button>
               </div>
               <MenuToggle
