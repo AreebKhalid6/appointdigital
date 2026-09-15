@@ -84,7 +84,9 @@ export function PhoneField({
                   {d.flag}
                 </span>
                 <span className="w-10 shrink-0 font-semibold tabular-nums">{d.dial}</span>
-                <span className="min-w-0 flex-1 truncate text-slate-body">{d.label}</span>
+                <span className={cn("min-w-0 flex-1 truncate", dark ? "text-white/50" : "text-slate-body")}>
+                  {d.label}
+                </span>
               </span>
             ),
           }))}
