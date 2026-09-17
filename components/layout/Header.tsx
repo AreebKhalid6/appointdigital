@@ -10,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "./Logo";
-import { footer, nav } from "@/lib/site";
+import { calendly, footer, nav } from "@/lib/site";
 import { OfficeNumbers } from "./OfficeNumbers";
 import { REGIONS, REGION_PHONE } from "@/lib/region";
 import { cn } from "@/lib/utils";
@@ -123,10 +123,7 @@ export function Header() {
             the honest fix. It only exists from `xl`, which is the width the
             numbers appeared at anyway; below that the menu lists all three.
           */}
-          <div className="hidden items-center justify-between gap-6 border-b border-white/[0.07] py-2 xl:flex">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/35">
-              {officeOpen === null ? "Three offices, one team" : officeOpen ? "Open now — someone will pick up" : "Closed — leave a message and we will call back"}
-            </p>
+          <div className="hidden items-center justify-end gap-6 border-b border-white/[0.07] py-2 xl:flex">
             <OfficeNumbers officeOpen={officeOpen} />
           </div>
 
@@ -159,7 +156,7 @@ export function Header() {
                 loses to that in the cascade instead of overriding it.
               */}
               <div className="hidden lg:block">
-                <Button href="/contact" size="sm" arrow>
+                <Button href={calendly.url} size="sm" arrow>
                   Schedule meeting
                 </Button>
               </div>

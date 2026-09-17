@@ -20,10 +20,8 @@ export const contactDetails = {
   // The floating rail and the mobile call button read these, so the number
   // only has to be corrected in one place.
   whatsappHref: "https://wa.me/442036333784",
-  // There is no chat widget on the site, so this used to be a dead "#chat"
-  // anchor that swallowed the click. WhatsApp is the live chat channel that
-  // actually exists.
-  liveChatHref: "https://wa.me/442036333784",
+  // Live chat opens the Tawk.to widget loaded in the root layout.
+  liveChatHref: "#live-chat",
   // Each office carries its own numbers: the switchboard differs by country,
   // and a visitor in California should not be asked to dial London.
   offices: [
@@ -708,8 +706,9 @@ export const contactPage = {
       tint: "emerald",
       label: "Live chat",
       value: "Chat with the team",
-      href: contactDetails.whatsappHref,
+      href: contactDetails.liveChatHref,
       note: "Online now",
+      chat: true,
     },
   ],
   officesHeading: {
@@ -1171,7 +1170,7 @@ export const servicesShowcase = {
 
 export const packageTerms = {
   rushNote: "*Rush delivery = £500",
-  chat: { label: "Live chat", href: contactDetails.whatsappHref },
+  chat: { label: "Live chat", href: contactDetails.liveChatHref },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
   footnote: "Need a custom quote?",
@@ -2702,6 +2701,7 @@ export const seoPage = {
     accent: "your growth",
     body: "Monthly retainers, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
+    rushNote: "",
     detailsCta: { label: "View details", href: "/services/seo/pricing" },
     plans: [
       {
@@ -2726,9 +2726,6 @@ export const seoPage = {
           "Rich snippets and breadcrumbs",
           "Off-page: social bookmarking, forums and link building",
           "Directory submission and local business listings",
-          "First month £350, setup included",
-          "Or £950 paid quarterly",
-          "No long-term contract",
         ],
       },
       {
@@ -2753,8 +2750,6 @@ export const seoPage = {
           "Off-page: bookmarking, forums, links and directories",
           "Local business listings",
           "Monthly reporting, with email and phone support",
-          "First month £700, setup included",
-          "Or £1600 paid quarterly",
         ],
       },
       {
@@ -2779,8 +2774,6 @@ export const seoPage = {
           "Off-page: bookmarking, forums, links and directories",
           "Local business listings",
           "Monthly reporting, with email and phone support",
-          "First month £1200, setup included",
-          "Or £2600 paid quarterly",
         ],
       },
     ],

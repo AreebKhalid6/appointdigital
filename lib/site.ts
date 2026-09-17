@@ -286,7 +286,7 @@ export const pricing = {
   // Repeated under every card rather than stored per plan — the terms are the
   // same for all three, and duplicating them in the data invites drift.
   rushNote: "*Rush delivery = £500",
-  chat: { label: "Live chat", href: "https://wa.me/442036333784" },
+  chat: { label: "Live chat", href: "#live-chat" },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
   detailsCta: { label: "View details", href: "/services/website-design/pricing" },

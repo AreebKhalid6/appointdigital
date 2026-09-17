@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingRail } from "@/components/layout/FloatingRail";
 import { MeetingPopup } from "@/components/layout/MeetingPopup";
+import { TawkChat } from "@/components/layout/TawkChat";
 import { EURO_HINT } from "@/lib/currency";
 import "./globals.css";
 
@@ -111,6 +112,7 @@ export default function RootLayout({
         <Footer />
         <FloatingRail />
         <MeetingPopup />
+        <TawkChat />
       </body>
     </html>
   );
