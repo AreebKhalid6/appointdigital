@@ -23,8 +23,14 @@ import "./globals.css";
  * `data-region` picks which of the three office numbers shows, and is resolved
  * separately from the currency: every country has a currency, but only three
  * have a local line. Anyone else gets Dublin — see lib/region.ts.
+ *
+ * It also marks the document as scripted, which is what lets the scroll reveal
+ * hide anything at all: the sections are visible in the HTML and only the `js`
+ * class makes them start hidden, so a visitor whose bundle never arrives reads
+ * the page instead of a column of blank space. See `.reveal` in globals.css.
  */
 const localeScript = `(function(){try{
+document.documentElement.className+=" js";
 var l=(navigator.languages&&navigator.languages[0])||navigator.language||"";
 var r=(l.split("-")[1]||"").toUpperCase();
 
