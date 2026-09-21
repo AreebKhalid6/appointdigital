@@ -18,8 +18,8 @@ import { thankYou } from "@/lib/site";
  *   ENQUIRY_FROM     a sender on a domain verified with Resend,
  *                    e.g. "Appoint Digital <website@appointdigital.com>"
  *
- * Optionally ENQUIRY_TO overrides where they land; it defaults to the address
- * published on the site, so the two cannot drift apart.
+ * Optionally ENQUIRY_TO overrides where they land — a comma separated list if
+ * it is more than one address. Left unset, they go to STUDIO_INBOXES below.
  *
  * With no key configured — local development, a preview deploy — the enquiry
  * is logged and the visitor still gets their confirmation page. That is
@@ -29,6 +29,13 @@ import { thankYou } from "@/lib/site";
  */
 
 export const runtime = "nodejs";
+
+/**
+ * Who gets the enquiry itself. The address published on the site, so the two
+ * cannot drift apart, plus the personal inbox that reads them in practice — an
+ * enquiry should not sit waiting for someone to open the shared mailbox.
+ */
+const STUDIO_INBOXES = [contactDetails.email, "fahadansari91@gmail.com"];
 
 /** Ceilings, so a bot cannot post a novel through the contact form. */
 const MAX_FIELDS = 40;
@@ -143,7 +150,11 @@ ${rows(fields)}
 
   const key = process.env.RESEND_API_KEY;
   const from = process.env.ENQUIRY_FROM;
-  const to = process.env.ENQUIRY_TO || contactDetails.email;
+  const override = (process.env.ENQUIRY_TO ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+  const to = override.length > 0 ? override : STUDIO_INBOXES;
 
   if (!key || !from) {
     console.warn(`[enquiry] RESEND_API_KEY/ENQUIRY_FROM not set — not sent:\n${text}`);
