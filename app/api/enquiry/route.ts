@@ -1,3 +1,4 @@
+import nodemailer, { type SendMailOptions, type Transporter } from "nodemailer";
 import { NextResponse } from "next/server";
 import { contactDetails } from "@/lib/pages";
 import { thankYou } from "@/lib/site";
@@ -11,21 +12,21 @@ import { thankYou } from "@/lib/site";
  * courtesy — /thank-you tells them "a confirmation is on its way", so the
  * promise is already made by the time we get here.
  *
- * Mail goes out through Resend's REST API — a `fetch`, so there is no SDK to
- * install or keep patched — and needs two environment variables:
+ * Mail goes out through the studio's own Hostinger mailbox over SMTP — the
+ * domain's SPF and DKIM already vouch for Hostinger, so there is nothing to
+ * set up in DNS — and needs two environment variables:
  *
- *   RESEND_API_KEY   from resend.com, the only secret involved
- *   ENQUIRY_FROM     a sender on a domain verified with Resend,
- *                    e.g. "Appoint Digital <website@appointdigital.com>"
+ *   SMTP_USER   the mailbox, e.g. info@appointdigital.com — also the sender
+ *   SMTP_PASS   its password, the only secret involved
  *
  * Optionally ENQUIRY_TO overrides where they land — a comma separated list if
  * it is more than one address. Left unset, they go to STUDIO_INBOXES below.
  *
- * With no key configured — local development, a preview deploy — the enquiry
+ * With no mailbox configured — local development, a preview deploy — the enquiry
  * is logged and the visitor still gets their confirmation page. That is
- * deliberate: a missing key is our problem, and losing someone's message
+ * deliberate: a missing mailbox is our problem, and losing someone's message
  * behind an error page is the worst way to tell them about it. The log line is
- * what you grep for if a form was filled in before the key was set.
+ * what you grep for if a form was filled in before the mailbox was set.
  */
 
 export const runtime = "nodejs";
@@ -87,18 +88,14 @@ const rows = (fields: (readonly [string, string])[]) =>
  * One send. Returns whether it left, and never throws: a confirmation that
  * bounces must not take the enquiry down with it.
  */
-async function send(key: string, mail: Record<string, unknown>, what: string, fallbackLog: string) {
+async function send(
+  transport: Transporter,
+  mail: SendMailOptions,
+  what: string,
+  fallbackLog: string,
+) {
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify(mail),
-    });
-
-    if (!res.ok) {
-      console.error(`[enquiry] ${what}: Resend ${res.status}: ${(await res.text()).slice(0, 300)}\n${fallbackLog}`);
-      return false;
-    }
+    await transport.sendMail(mail);
   } catch (error) {
     console.error(`[enquiry] ${what}: send failed`, error, "\n", fallbackLog);
     return false;
@@ -148,26 +145,34 @@ export async function POST(request: Request) {
 ${rows(fields)}
 </table>`;
 
-  const key = process.env.RESEND_API_KEY;
-  const from = process.env.ENQUIRY_FROM;
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
   const override = (process.env.ENQUIRY_TO ?? "")
     .split(",")
     .map((address) => address.trim())
     .filter(Boolean);
   const to = override.length > 0 ? override : STUDIO_INBOXES;
 
-  if (!key || !from) {
-    console.warn(`[enquiry] RESEND_API_KEY/ENQUIRY_FROM not set — not sent:\n${text}`);
+  if (!user || !pass) {
+    console.warn(`[enquiry] SMTP_USER/SMTP_PASS not set — not sent:\n${text}`);
     return NextResponse.json({ ok: true, delivered: false, confirmed: false });
   }
+
+  const transport = nodemailer.createTransport({
+    host: "smtp.hostinger.com",
+    port: 465,
+    secure: true,
+    auth: { user, pass },
+  });
+  const from = `Appoint Digital <${user}>`;
 
   // The visitor's own address goes in reply-to, so hitting reply in the inbox
   // answers them rather than the website.
   const replyTo = fields.find(([k]) => k === "email")?.[1];
 
   const delivered = await send(
-    key,
-    { from, to, subject, text, html, ...(replyTo ? { reply_to: replyTo } : {}) },
+    transport,
+    { from, to, subject, text, html, ...(replyTo ? { replyTo } : {}) },
     "enquiry to studio",
     text,
   );
@@ -223,7 +228,7 @@ ${rows(shown)}
 </div>`;
 
     confirmed = await send(
-      key,
+      transport,
       {
         from,
         to: replyTo,
@@ -232,7 +237,7 @@ ${rows(shown)}
         html: confirmationHtml,
         // Replies to a confirmation belong in the studio inbox, and always at
         // the published address — ENQUIRY_TO may be pointed somewhere else.
-        reply_to: contactDetails.email,
+        replyTo: contactDetails.email,
       },
       "confirmation to visitor",
       confirmationText,
