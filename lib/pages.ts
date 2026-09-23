@@ -13,8 +13,10 @@ import { ecommercePricing, pricing } from "./site";
 // ---------------------------------------------------------------------------
 
 export const contactDetails = {
-  phone: "+44 20 3633 3784",
-  phoneHref: "tel:+442036333784",
+  // The single number the site gives out — the US office's. The header lists
+  // all three (lib/region.ts); everywhere else, this email included, uses this.
+  phone: "+1 (620) 383-9514",
+  phoneHref: "tel:+16203839514",
   phoneLabel: "Toll free",
   email: "info@appointdigital.com",
   // The floating rail and the mobile call button read these, so the number

@@ -287,7 +287,7 @@ export const pricing = {
   // same for all three, and duplicating them in the data invites drift.
   rushNote: "*Rush delivery = £500",
   chat: { label: "Live chat", href: "#live-chat" },
-  phone: "+44 20 3633 3784",
+  phone: "+1 (620) 383-9514",
   orderCta: "Order now",
   detailsCta: { label: "View details", href: "/services/website-design/pricing" },
   plans: [
@@ -620,7 +620,7 @@ export const footer = {
     { label: "YouTube", icon: "Youtube", href: "#" },
   ],
   regions: ["UK", "USA", "Ireland"],
-  phone: "+44 20 3633 3784",
+  phone: "+1 (620) 383-9514",
   email: "info@appointdigital.com",
   copyright: "© 2026 Appoint Digital. All Rights Reserved.",
 };

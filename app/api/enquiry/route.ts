@@ -38,6 +38,13 @@ export const runtime = "nodejs";
  */
 const STUDIO_INBOXES = [contactDetails.email, "fahadansari91@gmail.com"];
 
+/**
+ * Where the confirmation's logo is fetched from. An email is read far from the
+ * site, so the image needs the full address; the image itself is a PNG because
+ * Outlook still does not show WebP.
+ */
+const SITE_URL = "https://appointdigital.com";
+
 /** Ceilings, so a bot cannot post a novel through the contact form. */
 const MAX_FIELDS = 40;
 const MAX_LENGTH = 5000;
@@ -203,6 +210,7 @@ ${rows(fields)}
     // and half of them will throw away anything cleverer than this.
     const confirmationHtml = `<div style="margin:0;padding:24px 12px;background:#f5f5fa">
 <table cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;color:#5b5b76">
+  <tr><td style="padding:22px 28px;background:#000000"><a href="${SITE_URL}" style="text-decoration:none"><img src="${SITE_URL}/images/email-logo.png" width="200" height="49" alt="Appoint Digital" style="display:block;border:0;width:200px;height:auto;color:#ffffff;font-weight:700"></a></td></tr>
   <tr><td style="height:4px;background:#7c3aed;line-height:4px;font-size:0">&nbsp;</td></tr>
   <tr><td style="padding:28px 28px 8px">
     <p style="margin:0 0 4px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#7c3aed">${esc(thankYou.eyebrow)}</p>
