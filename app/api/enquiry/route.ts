@@ -177,7 +177,9 @@ ${rows(fields)}
   // answers them rather than the website.
   const replyTo = fields.find(([k]) => k === "email")?.[1];
 
-  const delivered = await send(
+  // Started here and awaited at the end, with the confirmation alongside: one
+  // after the other, the two sends were most of the wait behind the button.
+  const delivering = send(
     transport,
     { from, to, subject, text, html, ...(replyTo ? { replyTo } : {}) },
     "enquiry to studio",
@@ -187,7 +189,7 @@ ${rows(fields)}
   // And the confirmation back. Not every form asks for an address — the call
   // back dialog wants a number and a time, nothing else — and there is nowhere
   // to send it in that case, which is fine rather than an error.
-  let confirmed = false;
+  let confirming = Promise.resolve(false);
   if (replyTo && replyTo.includes("@")) {
     const copy = thankYou.variants[CONFIRMATION[form]] ?? thankYou.fallback;
     const shown = fields.filter(([k]) => !PRIVATE_FIELDS.has(k));
@@ -235,7 +237,7 @@ ${rows(shown)}
 </table>
 </div>`;
 
-    confirmed = await send(
+    confirming = send(
       transport,
       {
         from,
@@ -252,5 +254,6 @@ ${rows(shown)}
     );
   }
 
+  const [delivered, confirmed] = await Promise.all([delivering, confirming]);
   return NextResponse.json({ ok: true, delivered, confirmed });
 }

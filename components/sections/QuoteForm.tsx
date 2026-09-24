@@ -19,12 +19,12 @@ export function QuoteForm() {
   const [tried, setTried] = useState(false);
   const router = useRouter();
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTried(true);
     if (!service) return;
     setState("sending");
-    await sendEnquiry("quote request", new FormData(e.currentTarget));
+    sendEnquiry("quote request", new FormData(e.currentTarget));
     // The confirmation is a page of its own now, so the visitor lands
     // somewhere with a calendar rather than on a panel they have to leave.
     router.push("/thank-you?from=quote");

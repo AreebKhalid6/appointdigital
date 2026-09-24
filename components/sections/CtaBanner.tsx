@@ -28,12 +28,12 @@ export function CtaBanner() {
   const [tried, setTried] = useState(false);
   const router = useRouter();
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTried(true);
     if (!service) return;
     setState("sending");
-    await sendEnquiry("quote request", new FormData(e.currentTarget));
+    sendEnquiry("quote request", new FormData(e.currentTarget));
     router.push("/thank-you?from=quote");
   }
 

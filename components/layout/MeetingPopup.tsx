@@ -60,10 +60,10 @@ export function MeetingPopup() {
     return () => window.clearTimeout(id);
   }, []);
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    await sendEnquiry("meeting request", new FormData(e.currentTarget));
+    sendEnquiry("meeting request", new FormData(e.currentTarget));
     // The invite lives in the root layout, so it survives the navigation —
     // it has to be dismissed by hand or it would follow them to /thank-you.
     close();

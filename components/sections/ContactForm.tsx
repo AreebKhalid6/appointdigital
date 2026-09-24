@@ -24,12 +24,12 @@ export function ContactForm() {
   const router = useRouter();
 
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setTried(true);
     if (!help || !region) return;
     setState("sending");
-    await sendEnquiry("contact form", new FormData(e.currentTarget));
+    sendEnquiry("contact form", new FormData(e.currentTarget));
     // The confirmation lives on /thank-you, where the booking calendar is —
     // so the reply is a slot they can take rather than a wait.
     router.push("/thank-you?from=contact");
