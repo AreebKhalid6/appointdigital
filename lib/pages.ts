@@ -426,6 +426,14 @@ export const workPage = {
       body: "Youth academy website that leads with the club's identity and sends parents straight into programmes and registration.",
       tags: ["Sports", "Registration", "Responsive"],
     },
+    {
+      name: "Intellurix",
+      industry: "Technology",
+      href: "https://intellurix.vercel.app/services",
+      image: "/images/portfolio/intellurix-hero.webp",
+      body: "Digital studio site in the works — a bold services showcase, pricing and three-office contact routes built to turn visitors into consultations.",
+      tags: ["In progress", "Services", "Lead gen"],
+    },
   ],
   appsHeading: {
     eyebrow: "MOBILE APPS",
