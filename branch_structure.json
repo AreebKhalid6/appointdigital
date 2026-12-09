@@ -1,0 +1,18 @@
+{
+  "default_branch": "main",
+  "branches": [
+    "form-confirmations-and-app-showcase",
+    "logo-pricing-and-site-updates",
+    "main"
+  ],
+  "parent": {
+    "form-confirmations-and-app-showcase": "main",
+    "logo-pricing-and-site-updates": "main",
+    "main": null
+  },
+  "order": [
+    "main",
+    "form-confirmations-and-app-showcase",
+    "logo-pricing-and-site-updates"
+  ]
+}

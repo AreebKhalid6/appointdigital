@@ -18,7 +18,7 @@ export const GlobeCard = (
 export const StoreArt = (
   <ArtStage
     id="ecom-store"
-    src="/images/ecom-store.png"
+    src="/images/ecom-store.webp"
     alt="A laptop showing an online storefront beside a shopping trolley"
     w={1447}
     h={1087}
@@ -40,7 +40,7 @@ export const StoreArt = (
 export const StationeryArt = (
   <ArtStage
     id="brand-stationery"
-    src="/images/brand-stationery.png"
+    src="/images/brand-stationery.webp"
     alt="Branded shopping bag, brand guidelines book, business cards and cup"
     w={1536}
     h={1024}

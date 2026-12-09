@@ -25,10 +25,15 @@ export function LiveImage({
   return (
     <motion.div
       className={`group relative ${ratio} overflow-hidden rounded-3xl shadow-[0_30px_80px_-40px_rgba(16,16,48,0.6)] ${className}`}
-      initial={{ opacity: 0, y: 26 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      /*
+        Begin while the photo is still below the fold so it has arrived by the
+        time it is on screen. A negative margin here held it back until it was
+        80px past the edge, which is a quarter of a phone screen.
+      */
+      viewport={{ once: true, margin: "0px 0px 15% 0px" }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
         className="absolute inset-0"
@@ -44,11 +49,15 @@ export function LiveImage({
         className="absolute inset-0 bg-gradient-to-tr from-brand-violet/25 via-transparent to-brand-blue/20 opacity-70 transition-opacity duration-500 group-hover:opacity-40"
       />
 
-      {/* Light sweeping across the glass. */}
+      {/*
+        Light sweeping across the glass. Pointer devices only: this loops for as
+        long as the page is open, and on a phone it is continuous compositing
+        for a flourish that sits under the thumb rather than the cursor.
+      */}
       {!reduce && (
         <motion.div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 w-[40%] skew-x-[-14deg]"
+          className="pointer-events-none absolute inset-y-0 hidden w-[40%] skew-x-[-14deg] [@media(hover:hover)]:block"
           style={{
             background:
               "linear-gradient(100deg, transparent, rgba(255,255,255,0.28), transparent)",

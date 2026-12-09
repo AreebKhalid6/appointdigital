@@ -32,7 +32,7 @@ export function GlobeArt({ className = "" }: { className?: string }) {
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       >
         <Image
-          src="/images/globe.png"
+          src="/images/globe.webp"
           alt="A glowing globe"
           fill
           sizes="(min-width: 1024px) 26rem, 60vw"

@@ -58,7 +58,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 6, 2026",
     tag: "Design",
     readTime: "5 min read",
-    cover: "/images/blog/website-design-trends-2026.jpg",
+    cover: "/images/blog/website-design-trends-2026.webp",
     excerpt:
       "Most design trends are worth ignoring. These ten are worth the build time, because each one is doing a job beyond looking current.",
     author: { name: "Ellie Marsh", role: "Design Lead" },
@@ -136,7 +136,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 9, 2026",
     tag: "Development",
     readTime: "6 min read",
-    cover: "/images/blog/ai-future-of-ecommerce.jpg",
+    cover: "/images/blog/ai-future-of-ecommerce.webp",
     excerpt:
       "Most AI features bolted onto stores are theatre. A few are quietly moving revenue. Here is how to tell them apart before you pay for one.",
     author: { name: "Daniel Okoye", role: "Head of Engineering" },
@@ -197,7 +197,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 3, 2026",
     tag: "Technology",
     readTime: "4 min read",
-    cover: "/images/blog/custom-software-to-scale.jpg",
+    cover: "/images/blog/custom-software-to-scale.webp",
     excerpt:
       "Off-the-shelf tools get you to your first plateau. The thing that gets you past it is usually the process nobody else has.",
     author: { name: "Rachel Adeyemi", role: "Solutions Director" },
@@ -245,7 +245,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 30, 2026",
     tag: "Marketing",
     readTime: "7 min read",
-    cover: "/images/blog/seo-strategies-that-convert.jpg",
+    cover: "/images/blog/seo-strategies-that-convert.webp",
     excerpt:
       "Traffic is not the goal and never was. Here is how we build search strategies around the handful of pages that actually produce enquiries.",
     author: { name: "Tom Bradshaw", role: "Growth Lead" },
@@ -317,7 +317,7 @@ export const blogPosts: BlogPost[] = [
     date: "April 29, 2025",
     tag: "Marketing",
     readTime: "10 min read",
-    cover: "/images/blog/email-marketing-platforms.jpg",
+    cover: "/images/blog/email-marketing-platforms.webp",
     excerpt: "Email marketing continues to be one of the highest ROI channels for businesses, but only if you find the right email marketing platform! There are a ton of email marketing platforms and.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -450,7 +450,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 15, 2025",
     tag: "Marketing",
     readTime: "8 min read",
-    cover: "/images/blog/what-is-cpa-marketing.jpg",
+    cover: "/images/blog/what-is-cpa-marketing.webp",
     excerpt: "Cost-per-action (CPA) marketing has revolutionized how companies spend their advertising budgets, as they only pay for results that matter to them, such as purchases, sign-ups, or.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -521,7 +521,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 13, 2025",
     tag: "Marketing",
     readTime: "9 min read",
-    cover: "/images/blog/process-of-lead-generation.jpg",
+    cover: "/images/blog/process-of-lead-generation.webp",
     excerpt: "In today’s digital-first world, attracting the right audience and converting them into loyal customers is critical for business success. That’s where the lead generation process comes in—a.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -627,7 +627,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 10, 2025",
     tag: "Marketing",
     readTime: "10 min read",
-    cover: "/images/blog/marketing-lead-generation-in-digital-marketing.jpg",
+    cover: "/images/blog/marketing-lead-generation-in-digital-marketing.webp",
     excerpt: "In the fast-paced digital landscape, businesses face an undeniable challenge: how to capture and retain the attention of their target audience amidst the constant noise of online.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -743,7 +743,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 8, 2025",
     tag: "Marketing",
     readTime: "10 min read",
-    cover: "/images/blog/lead-generation-tools.jpg",
+    cover: "/images/blog/lead-generation-tools.webp",
     excerpt: "In the fast-paced digital landscape, businesses face an undeniable challenge: how to capture and retain the attention of their target audience amidst the constant noise of online.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -859,7 +859,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 8, 2025",
     tag: "Marketing",
     readTime: "9 min read",
-    cover: "/images/blog/lead-generation-tools-2.jpg",
+    cover: "/images/blog/lead-generation-tools-2.webp",
     excerpt: "In today’s competitive business landscape, generating leads is the lifeblood of any organization, regardless of size or industry. But let’s be honest, manually searching for potential.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -949,7 +949,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 6, 2025",
     tag: "SEO",
     readTime: "6 min read",
-    cover: "/images/blog/seo-best-practices.jpg",
+    cover: "/images/blog/seo-best-practices.webp",
     excerpt: "Creating exceptional content is just the first step toward building a successful online presence. In today’s fast-paced digital environment, simply publishing high-quality material isn’t.",
     author: { name: "Yawer Malik", role: "Contributor" },
     body: [
@@ -1025,7 +1025,7 @@ export const blogPosts: BlogPost[] = [
     date: "January 2, 2025",
     tag: "SEO",
     readTime: "6 min read",
-    cover: "/images/blog/what-are-seo-backlinks.jpg",
+    cover: "/images/blog/what-are-seo-backlinks.webp",
     excerpt: "Search Engine Optimization (SEO) involves a wide range of strategies for increasing websites’ visibility on search engines. Backlinks are one of the most crucial elements of SEO. If SEO is.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1108,7 +1108,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 31, 2024",
     tag: "SEO",
     readTime: "6 min read",
-    cover: "/images/blog/best-seo-tools.jpg",
+    cover: "/images/blog/best-seo-tools.webp",
     excerpt: "In today’s digital age, having an online presence isn’t enough; you need to ensure that your website stands out and reaches your target audience. Search Engine Optimization (SEO) is the.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1209,7 +1209,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 30, 2024",
     tag: "SEO",
     readTime: "8 min read",
-    cover: "/images/blog/marketing-how-to-increase-google-reviews.jpg",
+    cover: "/images/blog/marketing-how-to-increase-google-reviews.webp",
     excerpt: "In today’s competitive business environment, online reviews are more important than ever. They serve as a virtual handshake, helping potential customers form their first impression of your.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1271,7 +1271,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 29, 2024",
     tag: "Hosting",
     readTime: "6 min read",
-    cover: "/images/blog/http-vs-https.jpg",
+    cover: "/images/blog/http-vs-https.webp",
     excerpt: "In an age where online security breaches make headlines almost daily, have you ever wondered whether you should switch to HTTPS? With mounting concerns over privacy and data protection, the.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1359,7 +1359,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 27, 2024",
     tag: "SEO",
     readTime: "7 min read",
-    cover: "/images/blog/wordpress-seo-plugins.jpg",
+    cover: "/images/blog/wordpress-seo-plugins.webp",
     excerpt: "Every website owner dreams of ranking high on search engines. But achieving that goal takes more than just great content—it requires a really good SEO strategy. Search Engine Optimization.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1465,7 +1465,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 23, 2024",
     tag: "Hosting",
     readTime: "7 min read",
-    cover: "/images/blog/cloud-vs-server.jpg",
+    cover: "/images/blog/cloud-vs-server.webp",
     excerpt: "Choosing the right hosting solution is one of the most critical decisions for any business operating in today’s digital landscape. Choosing between a cloud vs dedicated server significantly.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1575,7 +1575,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 20, 2024",
     tag: "Hosting",
     readTime: "14 min read",
-    cover: "/images/blog/vertical-vs-horizontal-scaling.jpg",
+    cover: "/images/blog/vertical-vs-horizontal-scaling.webp",
     excerpt: "In the fast-evolving digital world, cloud computing allows businesses to scale their operations and adapt to changing demands more easily than ever before. Whether you’re running a small.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1725,7 +1725,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 19, 2024",
     tag: "Hosting",
     readTime: "7 min read",
-    cover: "/images/blog/hpanel-vs-cpanel.jpg",
+    cover: "/images/blog/hpanel-vs-cpanel.webp",
     excerpt: "When you start building or managing a website, one of the first tools you’ll interact with is a control panel. It acts as the central hub where you manage everything from databases and.",
     author: { name: "Muzammil Javed", role: "Contributor" },
     body: [
@@ -1808,7 +1808,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 18, 2024",
     tag: "Hosting",
     readTime: "6 min read",
-    cover: "/images/blog/hosting-vs-server.jpg",
+    cover: "/images/blog/hosting-vs-server.webp",
     excerpt: "When diving into websites, hosting and servers often come up. At first glance, they might seem interchangeable, but they are far from it. Understanding the difference is crucial for anyone.",
     author: { name: "Yawer Malik", role: "Contributor" },
     body: [
@@ -1901,7 +1901,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 16, 2024",
     tag: "Hosting",
     readTime: "6 min read",
-    cover: "/images/blog/bluehost-vs-godaddy.jpg",
+    cover: "/images/blog/bluehost-vs-godaddy.webp",
     excerpt: "When creating a website, choosing the right web hosting provider is a crucial first step. Your host affects everything from your site’s speed and reliability to how easily visitors can find.",
     author: { name: "Yawer Malik", role: "Contributor" },
     body: [
@@ -1978,7 +1978,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 13, 2024",
     tag: "Hosting",
     readTime: "7 min read",
-    cover: "/images/blog/wix-vs-godaddy.jpg",
+    cover: "/images/blog/wix-vs-godaddy.webp",
     excerpt: "Building a website can feel like a big task, especially when you’re not sure where to start. Your website is more than just a collection of pages—it’s your online home. It’s where customers.",
     author: { name: "Yawer Malik", role: "Contributor" },
     body: [
@@ -2082,7 +2082,7 @@ export const blogPosts: BlogPost[] = [
     date: "December 12, 2024",
     tag: "Development",
     readTime: "8 min read",
-    cover: "/images/blog/how-to-hire-offshore-developer.jpg",
+    cover: "/images/blog/how-to-hire-offshore-developer.webp",
     excerpt: "Offshore development is the practice of hiring a remote team or individual developers. But the twist here is that the developers are from different countries to manage your software, web,.",
     author: { name: "Yawer Malik", role: "Contributor" },
     body: [
@@ -2179,7 +2179,7 @@ export const blogPosts: BlogPost[] = [
     date: "July 31, 2024",
     tag: "Social",
     readTime: "3 min read",
-    cover: "/images/blog/news-8-steps-to-launch-a-powered-up-instagram-content-strategy-social-media.jpg",
+    cover: "/images/blog/news-8-steps-to-launch-a-powered-up-instagram-content-strategy-social-media.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2207,7 +2207,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 12, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/marketing-the-evolution-of-live-stream-content-and-short-form-video-a-look-at-the-tiktok-revolution.jpg",
+    cover: "/images/blog/marketing-the-evolution-of-live-stream-content-and-short-form-video-a-look-at-the-tiktok-revolution.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2235,7 +2235,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 12, 2024",
     tag: "Social",
     readTime: "3 min read",
-    cover: "/images/blog/news-the-metaverse-boom-brands-unite-and-apple-takes-a-rain-check.jpg",
+    cover: "/images/blog/news-the-metaverse-boom-brands-unite-and-apple-takes-a-rain-check.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2263,7 +2263,7 @@ export const blogPosts: BlogPost[] = [
     date: "May 10, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/marketing-verify-your-site-is-protecting-your-business.jpg",
+    cover: "/images/blog/marketing-verify-your-site-is-protecting-your-business.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2291,7 +2291,7 @@ export const blogPosts: BlogPost[] = [
     date: "April 10, 2024",
     tag: "News",
     readTime: "3 min read",
-    cover: "/images/blog/news-googles-march-2023-core-update-winners-losers-analysis.jpg",
+    cover: "/images/blog/news-googles-march-2023-core-update-winners-losers-analysis.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2319,7 +2319,7 @@ export const blogPosts: BlogPost[] = [
     date: "March 31, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/marketing-4-insights-for-smarter-short-form-video-2.jpg",
+    cover: "/images/blog/marketing-4-insights-for-smarter-short-form-video-2.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2347,7 +2347,7 @@ export const blogPosts: BlogPost[] = [
     date: "March 31, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/news-digital-marketing-for-small-businesses-an-introduction.jpg",
+    cover: "/images/blog/news-digital-marketing-for-small-businesses-an-introduction.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2375,7 +2375,7 @@ export const blogPosts: BlogPost[] = [
     date: "March 31, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/marketing-average-roas-by-industry-the-most-difficult-metric-to-measure.jpg",
+    cover: "/images/blog/marketing-average-roas-by-industry-the-most-difficult-metric-to-measure.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2403,7 +2403,7 @@ export const blogPosts: BlogPost[] = [
     date: "March 31, 2024",
     tag: "SEO",
     readTime: "3 min read",
-    cover: "/images/blog/news-what-is-seo-in-digital-marketing-how-does-it-work-the-seo-quick-beginners-guide.jpg",
+    cover: "/images/blog/news-what-is-seo-in-digital-marketing-how-does-it-work-the-seo-quick-beginners-guide.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [
@@ -2431,7 +2431,7 @@ export const blogPosts: BlogPost[] = [
     date: "February 20, 2024",
     tag: "Marketing",
     readTime: "3 min read",
-    cover: "/images/blog/marketing-average-roas-by-industry-the-most-difficult-metric-to-measure-2.jpg",
+    cover: "/images/blog/marketing-average-roas-by-industry-the-most-difficult-metric-to-measure-2.webp",
     excerpt: "In the battle of short form vs. long form video content, only one can win…right? Well, not exactly. Creating videos for your business is a tried-and-true way to boost engagement with your.",
     author: { name: "Amir", role: "Contributor" },
     body: [

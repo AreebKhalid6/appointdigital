@@ -207,13 +207,23 @@ export function Select({
           aria-activedescendant={`${listId}-${active}`}
           tabIndex={-1}
           className={cn(
-            // White, on every platform and in either OS theme — which is the
+            // Ours on every platform and in either OS theme — which is the
             // whole reason this is not a native select.
+            //
+            // And in the form's own colour, not white regardless: a white
+            // panel dropping out of a control on a dark card was the one part
+            // of the listbox that still looked borrowed from somewhere else.
+            // It is opaque either way — a translucent panel lets the text it
+            // covers show through the options.
+            //
             // `min-w-full` rather than `w-full`: a caller that needs a wider
             // panel than its button — the dial code, whose list carries the
             // country name — sets `w-*` in `panelClassName`, and two width
             // utilities on one element is a coin toss over which one wins.
-            "absolute z-40 mt-2 max-h-64 min-w-full overflow-y-auto rounded-xl border border-mist-200 bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(16,16,48,0.35)]",
+            "absolute z-40 mt-2 max-h-64 min-w-full overflow-y-auto rounded-xl border p-1.5",
+            dark
+              ? "border-ink-600/60 bg-ink-800 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]"
+              : "border-mist-200 bg-white shadow-[0_24px_60px_-20px_rgba(16,16,48,0.35)]",
             panelClassName,
           )}
         >
@@ -229,13 +239,21 @@ export function Select({
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => commit(i)}
                 className={cn(
-                  "flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px] text-slate-heading",
-                  i === active && "bg-mist-100",
+                  "flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-[13px]",
+                  dark ? "text-white/85" : "text-slate-heading",
+                  i === active && (dark ? "bg-white/[0.08]" : "bg-mist-100"),
                   isSelected && "font-semibold",
                 )}
               >
                 <span className="min-w-0 flex-1 truncate">{o.node ?? o.label}</span>
-                {isSelected && <Check className="size-3.5 shrink-0 text-brand-violet" />}
+                {isSelected && (
+                  <Check
+                    className={cn(
+                      "size-3.5 shrink-0",
+                      dark ? "text-brand-magenta" : "text-brand-violet",
+                    )}
+                  />
+                )}
               </li>
             );
           })}

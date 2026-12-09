@@ -5,7 +5,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`flex items-center ${className}`} aria-label="Appoint Digital — home">
       <Image
-        src="/images/logo.png"
+        src="/images/logo.webp"
         alt="Appoint Digital"
         width={1774}
         height={887}

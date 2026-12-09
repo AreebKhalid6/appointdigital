@@ -28,6 +28,8 @@ export function PhoneField({
   placeholder = "20 3633 3784",
   required,
   dark,
+  className,
+  buttonClassName,
 }: {
   id?: string;
   name?: string;
@@ -36,6 +38,11 @@ export function PhoneField({
   required?: boolean;
   /** For the forms that sit on ink rather than on a card. */
   dark?: boolean;
+  /** The shell, for forms whose fields are a different shape — the CTA
+      banner's are pills on a colour wash rather than rounded rectangles. */
+  className?: string;
+  /** Passed through to the dial listbox's button, to match. */
+  buttonClassName?: string;
 }) {
   const [dial, setDial] = useState(DIAL_CODES[0].code);
 
@@ -51,6 +58,7 @@ export function PhoneField({
         dark
           ? "border-white/12 bg-white/[0.04] focus-within:border-brand-violet focus-within:bg-white/[0.07]"
           : "border-mist-200 bg-mist-50 focus-within:border-brand-violet focus-within:bg-white",
+        className,
       )}
     >
       {/*
@@ -76,7 +84,9 @@ export function PhoneField({
                   {d.flag}
                 </span>
                 <span className="w-10 shrink-0 font-semibold tabular-nums">{d.dial}</span>
-                <span className="min-w-0 flex-1 truncate text-slate-body">{d.label}</span>
+                <span className={cn("min-w-0 flex-1 truncate", dark ? "text-white/50" : "text-slate-body")}>
+                  {d.label}
+                </span>
               </span>
             ),
           }))}
@@ -88,7 +98,10 @@ export function PhoneField({
           }}
           className="flex flex-1"
           buttonHeight="h-auto"
-          buttonClassName="w-full self-stretch gap-1.5 rounded-l-xl rounded-r-none border-0 bg-transparent px-3 hover:border-0"
+          buttonClassName={cn(
+            "w-full self-stretch gap-1.5 rounded-l-xl rounded-r-none border-0 bg-transparent px-3 hover:border-0",
+            buttonClassName,
+          )}
           panelClassName="w-[19rem]"
         />
       </div>
@@ -102,7 +115,7 @@ export function PhoneField({
         autoComplete="tel-national"
         placeholder={placeholder}
         className={cn(
-          "h-full min-w-0 flex-1 rounded-r-xl bg-transparent px-3.5 text-[13px] outline-none",
+          "h-full min-w-0 flex-1 rounded-r-[inherit] bg-transparent px-3.5 text-[13px] outline-none",
           dark ? "text-white placeholder:text-white/40" : "text-slate-heading placeholder:text-slate-body/45",
         )}
       />

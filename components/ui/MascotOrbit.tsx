@@ -218,7 +218,7 @@ export function MascotOrbit({ className = "" }: { className?: string }) {
           <div className="animate-mascot-bob size-full">
             <div className="animate-mascot-tilt relative size-full">
               <Image
-                src="/images/mascot.png"
+                src="/images/mascot.webp"
                 alt="The Appoint Digital mascot"
                 fill
                 priority

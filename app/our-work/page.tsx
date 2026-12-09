@@ -7,6 +7,7 @@ import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
 import { WorkGallery } from "@/components/sections/WorkGallery";
+import { MobileApps } from "@/components/sections/MobileApps";
 import { ClientQuotes } from "@/components/sections/ClientQuotes";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { clientReviews, workPage } from "@/lib/pages";
@@ -146,6 +147,8 @@ export default function OurWorkPage() {
           </div>
         </Container>
       </section>
+
+      <MobileApps />
 
       <WorkGallery />
 

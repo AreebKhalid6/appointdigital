@@ -6,7 +6,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHero } from "@/components/ui/PageHero";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon, tints } from "@/components/ui/Icon";
-import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { PhoneLink } from "@/components/ui/Phone";
 import { contactDetails } from "@/lib/pages";
@@ -148,8 +147,6 @@ export default function HelpPage() {
           </div>
         </Container>
       </section>
-
-      <BookingSection />
 
       <UrgentBanner />
     </>

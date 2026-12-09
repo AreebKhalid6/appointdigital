@@ -11,6 +11,7 @@ import { OfficeMap } from "@/components/sections/OfficeMap";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 import { contactDetails, contactPage } from "@/lib/pages";
 import { PhoneLink } from "@/components/ui/Phone";
+import { LiveChatButton } from "@/components/ui/LiveChatButton";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -76,6 +77,10 @@ export default function ContactPage() {
                     <PhoneLink className={cls}>
                       {(phone) => card(phone.number, `${phone.office} office, ${phone.hours}`)}
                     </PhoneLink>
+                  ) : "chat" in c && c.chat ? (
+                    <LiveChatButton className={cls} aria-label={c.label}>
+                      {card(c.value, c.note)}
+                    </LiveChatButton>
                   ) : (
                     <a href={c.href} className={cls}>
                       {card(c.value, c.note)}

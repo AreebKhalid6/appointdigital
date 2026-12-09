@@ -17,7 +17,7 @@ type Copy = {
  * draws. Pages with their own render pass `art` instead.
  */
 const DEFAULT_ART = {
-  src: "/images/cta-mascot.png",
+  src: "/images/cta-mascot.webp",
   w: 1376,
   h: 1143,
   rings: [{ cx: 690, cy: 786, rx: 552, ry: 236, tilt: -10, dur: 9 }],

@@ -391,3 +391,59 @@
 :root[data-currency="EUR"] [data-money="EUR"] {
   display: inline;
 }
+
+/**
+ * Scroll reveal.
+ *
+ * This used to be a Framer motion.div per section — 44 of them on some pages,
+ * each setting up its own viewport observer and style engine. On a phone that
+ * is real work on the main thread, and none of it could start until Framer had
+ * downloaded and hydrated, so every revealed section sat at opacity 0 over
+ * finished HTML. It read as the page loading slowly when it had already loaded.
+ *
+ * So the animation is CSS and the only JavaScript left is one shared
+ * IntersectionObserver that flips an attribute. See components/ui/Reveal.tsx.
+ *
+ * The hidden state is scoped to `.js`, set by the inline script in the head, so
+ * a visitor whose JavaScript never arrives reads a fully visible page rather
+ * than a blank one.
+ */
+.reveal {
+  opacity: 1;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 14px), 0);
+  transition:
+    opacity 0.45s var(--ease-out-soft) var(--reveal-delay, 0s),
+    transform 0.45s var(--ease-out-soft) var(--reveal-delay, 0s);
+  /*
+    Belt and braces: if the bundle fails or the observer never runs, this shows
+    the section anyway a moment later. It ends on the same values the observer
+    would have set, so the two cannot disagree.
+  */
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+
+.js .reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* A visitor who has asked for less motion gets the content, not the drift. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

@@ -20,10 +20,10 @@ export function NewsletterForm({ className }: { className?: string }) {
   const [state, setState] = useState<"idle" | "sending">("idle");
   const router = useRouter();
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    await sendEnquiry("newsletter sign-up", new FormData(e.currentTarget));
+    sendEnquiry("newsletter sign-up", new FormData(e.currentTarget));
     router.push("/thank-you?from=newsletter");
   }
 

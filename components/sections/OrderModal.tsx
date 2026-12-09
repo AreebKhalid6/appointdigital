@@ -64,10 +64,10 @@ export function OrderModal({ plan, onClose }: { plan: Plan | null; onClose: () =
   const currency = useCurrency();
   const router = useRouter();
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    await sendEnquiry("package order", new FormData(e.currentTarget));
+    sendEnquiry("package order", new FormData(e.currentTarget));
     // Dismiss first: the confirmation is a page now, and a dialog left open
     // over it would hide the calendar it exists to show.
     onClose();
