@@ -25,10 +25,10 @@ export function CallbackModal({ open, onClose }: { open: boolean; onClose: () =>
   const [time, setTime] = useState(callbackForm.times[0]);
   const router = useRouter();
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setState("sending");
-    await sendEnquiry("callback request", new FormData(e.currentTarget));
+    sendEnquiry("callback request", new FormData(e.currentTarget));
     // The rail lives in the root layout and survives the navigation, so the
     // dialog has to be dismissed by hand before the confirmation page shows.
     onClose();

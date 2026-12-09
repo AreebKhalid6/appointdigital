@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Faqs } from "@/components/sections/Faqs";
-import { BookingSection } from "@/components/sections/BookingSection";
 import { UrgentBanner } from "@/components/sections/UrgentBanner";
 
 export const metadata: Metadata = {
@@ -121,8 +120,6 @@ export default function FaqsPage() {
         titleGradient="it is live."
         body="Ownership, editing your own pages, hosting and support."
       />
-
-      <BookingSection />
 
       <UrgentBanner />
     </>

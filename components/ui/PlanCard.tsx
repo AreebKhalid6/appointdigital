@@ -3,6 +3,7 @@ import { CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Money, MoneyWas } from "@/components/ui/Money";
 import { PhoneLink } from "@/components/ui/Phone";
+import { LiveChatButton } from "@/components/ui/LiveChatButton";
 import { cn } from "@/lib/utils";
 
 export type PlanCardData = {
@@ -189,13 +190,14 @@ export function PlanCard({
           </ul>
         </div>
 
-        <p className={cn("mt-5 text-[11px]", dark ? "text-white/40" : "text-slate-body/70")}>
-          <Money>{chrome.rushNote}</Money>
-        </p>
+        {chrome.rushNote ? (
+          <p className={cn("mt-5 text-[11px]", dark ? "text-white/40" : "text-slate-body/70")}>
+            <Money>{chrome.rushNote}</Money>
+          </p>
+        ) : null}
 
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-5">
-          <Link
-            href={chrome.chat.href}
+          <LiveChatButton
             className={cn(
               "flex items-center gap-1.5 text-[12px] font-semibold hover:underline",
               dark ? "text-[#a78bfa]" : "text-brand-violet",
@@ -203,7 +205,7 @@ export function PlanCard({
           >
             <MessageCircle className="size-3.5" />
             {chrome.chat.label}
-          </Link>
+          </LiveChatButton>
           <PhoneLink
             className={cn(
               "flex items-center gap-1.5 text-[12px] font-semibold transition-colors",

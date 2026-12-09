@@ -27,6 +27,7 @@ const sections: LegalSection[] = [
       "Callback and meeting requests — your name, phone number and the time of day that suits you.",
       "Newsletter sign-ups — your email address, and nothing else.",
       "Booking details — if you book a consultation, the calendar is provided by Calendly and the details you enter go to them as well as to us.",
+      "Live chat — if you use the chat widget, the conversation is provided by Tawk.to.",
     ],
   },
   {
@@ -45,7 +46,7 @@ const sections: LegalSection[] = [
   {
     heading: "Cookies and measurement",
     paras: [
-      "This site sets no advertising or tracking cookies of its own. Two third parties may set cookies when their features load: Calendly, for the booking calendar on the contact and thank-you pages, and Vercel, which hosts the site and records anonymous performance data.",
+      "This site sets no advertising or tracking cookies of its own. Third parties may set cookies when their features load: Calendly, for the booking calendar on the contact and thank-you pages; Tawk.to, for the live chat widget; and Vercel, which hosts the site and records anonymous performance data.",
       "You can block cookies in your browser settings. The site will still work — the booking calendar may not.",
     ],
   },
@@ -56,6 +57,7 @@ const sections: LegalSection[] = [
     ],
     bullets: [
       "Calendly — booking and appointment details.",
+      "Tawk.to — live chat messages.",
       "Our email provider — anything you send us by email or through a form.",
       "Vercel — hosting and site performance data.",
       "HM Revenue & Customs and our accountants, where the law requires records of work we have invoiced.",

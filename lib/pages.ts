@@ -13,17 +13,17 @@ import { ecommercePricing, pricing } from "./site";
 // ---------------------------------------------------------------------------
 
 export const contactDetails = {
-  phone: "+44 20 3633 3784",
-  phoneHref: "tel:+442036333784",
+  // The single number the site gives out — the US office's. The header lists
+  // all three (lib/region.ts); everywhere else, this email included, uses this.
+  phone: "+1 (620) 383-9514",
+  phoneHref: "tel:+16203839514",
   phoneLabel: "Toll free",
   email: "info@appointdigital.com",
   // The floating rail and the mobile call button read these, so the number
   // only has to be corrected in one place.
   whatsappHref: "https://wa.me/442036333784",
-  // There is no chat widget on the site, so this used to be a dead "#chat"
-  // anchor that swallowed the click. WhatsApp is the live chat channel that
-  // actually exists.
-  liveChatHref: "https://wa.me/442036333784",
+  // Live chat opens the Tawk.to widget loaded in the root layout.
+  liveChatHref: "#live-chat",
   // Each office carries its own numbers: the switchboard differs by country,
   // and a visitor in California should not be asked to dial London.
   offices: [
@@ -82,37 +82,37 @@ export const processSteps = [
   {
     n: "01",
     title: "Research",
-    image: "/images/studio/process/research.jpg",
+    image: "/images/studio/process/research.webp",
     body: "Once your order is confirmed, our project management team researches the industry and competitors of your brand. That lets them wireframe something that fits your business model and speaks to your audience.",
   },
   {
     n: "02",
     title: "Ideation",
-    image: "/images/studio/process/ideation.jpg",
+    image: "/images/studio/process/ideation.webp",
     body: "With research complete, our experts draft the first design ideas. These concepts are blueprints — a first step towards web experiences that connect visitors with your brand.",
   },
   {
     n: "03",
     title: "Design",
-    image: "/images/studio/process/design.jpg",
+    image: "/images/studio/process/design.webp",
     body: "Head designers turn blueprints into finished layouts. If you cannot supply copy yet, we lay out with placeholder content while our writers draft the real thing.",
   },
   {
     n: "04",
     title: "Revisions",
-    image: "/images/studio/process/revisions.jpg",
+    image: "/images/studio/process/revisions.webp",
     body: "You may arrive with different ideas, or disagree with the direction. You get the freedom to shape it to your preference — your feedback is taken seriously and implemented.",
   },
   {
     n: "05",
     title: "Development",
-    image: "/images/studio/process/development.jpg",
+    image: "/images/studio/process/development.webp",
     body: "Once the layout is approved, our developers build the site with your brand and industry in mind, down to colours that complement your logo rather than fight it.",
   },
   {
     n: "06",
     title: "Finalisation",
-    image: "/images/studio/process/finalization.jpg",
+    image: "/images/studio/process/finalization.webp",
     body: "When you are completely satisfied with the design, content, functionality and imagery, we finalise and launch, then hand the project over with a formal close-out.",
   },
 ];
@@ -426,6 +426,43 @@ export const workPage = {
       body: "Youth academy website that leads with the club's identity and sends parents straight into programmes and registration.",
       tags: ["Sports", "Registration", "Responsive"],
     },
+    {
+      name: "Intellurix",
+      industry: "Technology",
+      href: "https://intellurix.vercel.app/services",
+      image: "/images/portfolio/intellurix-hero.webp",
+      body: "Digital studio site in the works — a bold services showcase, pricing and three-office contact routes built to turn visitors into consultations.",
+      tags: ["In progress", "Services", "Lead gen"],
+    },
+  ],
+  appsHeading: {
+    eyebrow: "MOBILE APPS",
+    title: "The same clients, now in",
+    titleGradient: "the app store.",
+    body: "Several builds do not stop at the browser. These are shipped phone apps, shown as they actually look on a handset.",
+  },
+  /*
+    Phone screens, not website shots. They are portrait at roughly 9:19.5, so
+    they get their own section rather than being dropped into a grid that
+    crops to 4:3 and would cut the top and bottom off every one of them.
+  */
+  apps: [
+    {
+      name: "SEF Hospitality",
+      industry: "Cleaning",
+      platform: "Android · iOS",
+      image: "/images/work/sefhospitality-app.webp",
+      body: "The companion app to the booking platform: customers book a clean, watch the job change status and pay without leaving the phone.",
+      tags: ["Booking", "Payments", "Live status"],
+    },
+    {
+      name: "Erodio",
+      industry: "Health & Wellness",
+      platform: "Android · iOS",
+      image: "/images/work/erodio-app.webp",
+      body: "A private audio platform in the pocket — members open straight into their library, with the brand carried from the first frame.",
+      tags: ["Audio", "Membership", "Offline"],
+    },
   ],
   galleryHeading: {
     eyebrow: "INDUSTRY SHOWCASE",
@@ -435,24 +472,24 @@ export const workPage = {
   },
   // Filters are derived from these industries, so the two can never disagree.
   gallery: [
-    { name: "Auto Mobile design", industry: "Auto Mobile", image: "/images/portfolio/automobiles-01.jpg" },
-    { name: "Beauty design", industry: "Beauty", image: "/images/portfolio/beauty-01.jpg" },
-    { name: "Cleaning design", industry: "Cleaning", image: "/images/portfolio/cleaning-01.jpg" },
-    { name: "Construction design", industry: "Construction", image: "/images/portfolio/construction-01.jpg" },
-    { name: "Consultancy design", industry: "Consultancy", image: "/images/portfolio/consultancy-01.jpg" },
-    { name: "Creative design", industry: "Creative", image: "/images/portfolio/creative-01.jpg" },
-    { name: "Education design", industry: "Education", image: "/images/portfolio/education-01.jpg" },
-    { name: "Entertainment design", industry: "Entertainment", image: "/images/portfolio/entertainment-01.jpg" },
-    { name: "Fashion design", industry: "Fashion", image: "/images/portfolio/fashion-01.jpg" },
-    { name: "Finance design", industry: "Finance", image: "/images/portfolio/finance-01.jpg" },
-    { name: "Food & dine-in design", industry: "Food", image: "/images/portfolio/food-01.jpg" },
-    { name: "Health design", industry: "Health", image: "/images/portfolio/health-01.jpg" },
-    { name: "Manufacturing design", industry: "Manufacturing", image: "/images/portfolio/manufacturing-01.jpg" },
-    { name: "Non-profit design", industry: "Non profit", image: "/images/portfolio/non-profit-01.jpg" },
-    { name: "Pet care design", industry: "Pet Care", image: "/images/portfolio/pet-care-01.jpg" },
-    { name: "Real estate design", industry: "Real Estate", image: "/images/portfolio/real-estate-01.jpg" },
-    { name: "Technology design", industry: "Technology", image: "/images/portfolio/technology-01.jpg" },
-    { name: "Travel design", industry: "Travel", image: "/images/portfolio/travel-01.jpg" },
+    { name: "Auto Mobile design", industry: "Auto Mobile", image: "/images/portfolio/automobiles-01.webp" },
+    { name: "Beauty design", industry: "Beauty", image: "/images/portfolio/beauty-01.webp" },
+    { name: "Cleaning design", industry: "Cleaning", image: "/images/portfolio/cleaning-01.webp" },
+    { name: "Construction design", industry: "Construction", image: "/images/portfolio/construction-01.webp" },
+    { name: "Consultancy design", industry: "Consultancy", image: "/images/portfolio/consultancy-01.webp" },
+    { name: "Creative design", industry: "Creative", image: "/images/portfolio/creative-01.webp" },
+    { name: "Education design", industry: "Education", image: "/images/portfolio/education-01.webp" },
+    { name: "Entertainment design", industry: "Entertainment", image: "/images/portfolio/entertainment-01.webp" },
+    { name: "Fashion design", industry: "Fashion", image: "/images/portfolio/fashion-01.webp" },
+    { name: "Finance design", industry: "Finance", image: "/images/portfolio/finance-01.webp" },
+    { name: "Food & dine-in design", industry: "Food", image: "/images/portfolio/food-01.webp" },
+    { name: "Health design", industry: "Health", image: "/images/portfolio/health-01.webp" },
+    { name: "Manufacturing design", industry: "Manufacturing", image: "/images/portfolio/manufacturing-01.webp" },
+    { name: "Non-profit design", industry: "Non profit", image: "/images/portfolio/non-profit-01.webp" },
+    { name: "Pet care design", industry: "Pet Care", image: "/images/portfolio/pet-care-01.webp" },
+    { name: "Real estate design", industry: "Real Estate", image: "/images/portfolio/real-estate-01.webp" },
+    { name: "Technology design", industry: "Technology", image: "/images/portfolio/technology-01.webp" },
+    { name: "Travel design", industry: "Travel", image: "/images/portfolio/travel-01.webp" },
   ],
   industriesHeading: {
     eyebrow: "INDUSTRIES WE SERVE",
@@ -679,8 +716,9 @@ export const contactPage = {
       tint: "emerald",
       label: "Live chat",
       value: "Chat with the team",
-      href: contactDetails.whatsappHref,
+      href: contactDetails.liveChatHref,
       note: "Online now",
+      chat: true,
     },
   ],
   officesHeading: {
@@ -774,7 +812,7 @@ export const servicePages: ServicePage[] = [
         "Brand guidelines covering type, colour and spacing",
         "100% ownership rights transferred to you",
       ],
-      image: "/images/portfolio/beauty-01.jpg",
+      image: "/images/portfolio/beauty-01.webp",
     },
     deliverables: [
       { icon: "PenTool", tint: "violet", title: "Logo design", body: "Original concepts drawn for your sector, refined until you would put it on a building." },
@@ -812,7 +850,7 @@ export const servicePages: ServicePage[] = [
         "Complete W3C-certified, accessible markup",
         "Contact and enquiry forms wired to your inbox or CRM",
       ],
-      image: "/images/portfolio/technology-01.jpg",
+      image: "/images/portfolio/technology-01.webp",
     },
     deliverables: [
       { icon: "LayoutTemplate", tint: "blue", title: "Custom design", body: "Layouts drawn for your content and your sector, signed off before a line of code." },
@@ -850,7 +888,7 @@ export const servicePages: ServicePage[] = [
         "Discount coupons, sales and campaign pricing",
         "Product reports so you know what actually sells",
       ],
-      image: "/images/portfolio/food-01.jpg",
+      image: "/images/portfolio/food-01.webp",
     },
     deliverables: [
       { icon: "Boxes", tint: "emerald", title: "Products & categories", body: "Variants, bundles and category trees that stay tidy past a thousand SKUs." },
@@ -888,7 +926,7 @@ export const servicePages: ServicePage[] = [
         "Full QA on real devices before submission",
         "App Store and Play Store submission handled for you",
       ],
-      image: "/images/portfolio/travel-01.jpg",
+      image: "/images/portfolio/travel-01.webp",
     },
     deliverables: [
       { icon: "Palette", tint: "rose", title: "UI/UX design", body: "Prototypes you can tap through and react to before development starts." },
@@ -926,7 +964,7 @@ export const servicePages: ServicePage[] = [
         "Security, backups and audit trails as standard",
         "Integrations with the tools your team already lives in",
       ],
-      image: "/images/portfolio/manufacturing-01.jpg",
+      image: "/images/portfolio/manufacturing-01.webp",
     },
     deliverables: [
       { icon: "Layers", tint: "purple", title: "SaaS platforms", body: "Multi-tenant products with billing, onboarding and account management." },
@@ -964,7 +1002,7 @@ export const servicePages: ServicePage[] = [
         "Social media management and community response",
         "Monthly reporting in plain English, no jargon padding",
       ],
-      image: "/images/portfolio/education-01.jpg",
+      image: "/images/portfolio/education-01.webp",
     },
     deliverables: [
       { icon: "Search", tint: "pink", title: "SEO optimisation", body: "Technical fixes, content structure and authority building with tracked positions." },
@@ -1142,7 +1180,7 @@ export const servicesShowcase = {
 
 export const packageTerms = {
   rushNote: "*Rush delivery = £500",
-  chat: { label: "Live chat", href: contactDetails.whatsappHref },
+  chat: { label: "Live chat", href: contactDetails.liveChatHref },
   phone: "+44 20 3633 3784",
   orderCta: "Order now",
   footnote: "Need a custom quote?",
@@ -2561,7 +2599,7 @@ export const softwarePage = {
 // Search engine optimisation
 //
 // Transcribed from image/digital marketing.png. Its render ships as
-// public/images/marketing-hero.png.
+// public/images/marketing-hero.webp.
 // ---------------------------------------------------------------------------
 
 export const seoPage = {
@@ -2673,6 +2711,7 @@ export const seoPage = {
     accent: "your growth",
     body: "Monthly retainers, clear scope. Click a card to open the brief with price and short details filled in.",
     ...packageTerms,
+    rushNote: "",
     detailsCta: { label: "View details", href: "/services/seo/pricing" },
     plans: [
       {
@@ -2697,9 +2736,6 @@ export const seoPage = {
           "Rich snippets and breadcrumbs",
           "Off-page: social bookmarking, forums and link building",
           "Directory submission and local business listings",
-          "First month £350, setup included",
-          "Or £950 paid quarterly",
-          "No long-term contract",
         ],
       },
       {
@@ -2724,8 +2760,6 @@ export const seoPage = {
           "Off-page: bookmarking, forums, links and directories",
           "Local business listings",
           "Monthly reporting, with email and phone support",
-          "First month £700, setup included",
-          "Or £1600 paid quarterly",
         ],
       },
       {
@@ -2750,8 +2784,6 @@ export const seoPage = {
           "Off-page: bookmarking, forums, links and directories",
           "Local business listings",
           "Monthly reporting, with email and phone support",
-          "First month £1200, setup included",
-          "Or £2600 paid quarterly",
         ],
       },
     ],

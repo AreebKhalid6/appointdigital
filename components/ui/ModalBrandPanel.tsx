@@ -38,7 +38,7 @@ export function ModalBrandPanel({
 
       <div className="relative flex h-full flex-col">
         <Image
-          src="/images/logo.png"
+          src="/images/logo.webp"
           alt="Appoint Digital"
           width={1774}
           height={887}
@@ -51,7 +51,7 @@ export function ModalBrandPanel({
         <p className="mt-2 hidden text-[13px] leading-relaxed text-white/55 lg:block">{body}</p>
 
         <Image
-          src="/images/mascot.png"
+          src="/images/mascot.webp"
           alt=""
           aria-hidden
           width={445}

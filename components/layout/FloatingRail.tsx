@@ -5,6 +5,7 @@ import { ArrowUp, MessageCircle, MessagesSquare, Phone, PhoneCall, X } from "luc
 import { CallbackModal } from "@/components/sections/CallbackModal";
 import { contactDetails } from "@/lib/pages";
 import { PhoneLink } from "@/components/ui/Phone";
+import { LiveChatButton } from "@/components/ui/LiveChatButton";
 import { cn } from "@/lib/utils";
 
 /**
@@ -19,9 +20,9 @@ import { cn } from "@/lib/utils";
  * carries no `href`.
  */
 const actions = [
-  { label: "Request a callback", icon: PhoneCall, href: null },
-  { label: "Live chat", icon: MessagesSquare, href: contactDetails.liveChatHref },
-  { label: "WhatsApp", icon: MessageCircle, href: contactDetails.whatsappHref },
+  { label: "Request a callback", icon: PhoneCall, kind: "callback" as const },
+  { label: "Live chat", icon: MessagesSquare, kind: "chat" as const },
+  { label: "WhatsApp", icon: MessageCircle, kind: "link" as const, href: contactDetails.whatsappHref },
 ];
 
 /**
@@ -58,13 +59,14 @@ export function FloatingRail() {
        */}
       <div className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 xl:block">
         <ul className="flex flex-col gap-1 rounded-l-2xl border border-r-0 border-mist-200 bg-white/90 py-2.5 pl-2 pr-1.5 shadow-[0_10px_44px_-12px_rgba(16,16,48,0.32)] backdrop-blur-md 2xl:pl-2.5 2xl:pr-2">
-          {actions.map(({ label, icon: I, href }) => {
+          {actions.map((action) => {
+            const { label, icon: I } = action;
             const inner = (
               <>
                 <span
                   className={cn(
                     "grid size-9 place-items-center rounded-full transition-transform duration-300 group-hover/r:scale-110",
-                    href === null
+                    action.kind === "callback"
                       ? "bg-brand-gradient text-white shadow-[0_6px_16px_-6px_rgba(124,58,237,0.9)]"
                       : "bg-violet-100 text-brand-violet",
                   )}
@@ -83,7 +85,7 @@ export function FloatingRail() {
 
             return (
               <li key={label}>
-                {href === null ? (
+                {action.kind === "callback" ? (
                   <button
                     type="button"
                     onClick={() => setCallback(true)}
@@ -93,8 +95,12 @@ export function FloatingRail() {
                   >
                     {inner}
                   </button>
+                ) : action.kind === "chat" ? (
+                  <LiveChatButton title={label} aria-label={label} className={shell}>
+                    {inner}
+                  </LiveChatButton>
                 ) : (
-                  <a href={href} title={label} aria-label={label} className={shell}>
+                  <a href={action.href} title={label} aria-label={label} className={shell}>
                     {inner}
                   </a>
                 )}
@@ -153,7 +159,14 @@ export function FloatingRail() {
             of chrome competing for the same corner of a phone.
           */}
           {bubble && (
-            <div className="relative hidden rounded-2xl rounded-br-sm bg-white px-4 py-3 shadow-[0_8px_32px_-8px_rgba(16,16,48,0.28)] sm:block">
+            <div className="relative hidden sm:block">
+              <LiveChatButton
+                aria-label="We're online — open live chat"
+                className="rounded-2xl rounded-br-sm bg-white px-4 py-3 text-left shadow-[0_8px_32px_-8px_rgba(16,16,48,0.28)]"
+              >
+                <p className="text-[13px] font-bold text-slate-heading">We&apos;re Online!</p>
+                <p className="text-[12px] text-slate-body">How can we help you?</p>
+              </LiveChatButton>
               <button
                 type="button"
                 onClick={() => setBubble(false)}
@@ -162,17 +175,14 @@ export function FloatingRail() {
               >
                 <X className="size-3" />
               </button>
-              <p className="text-[13px] font-bold text-slate-heading">We&apos;re Online!</p>
-              <p className="text-[12px] text-slate-body">How can we help you?</p>
             </div>
           )}
-          <a
-            href={contactDetails.whatsappHref}
-            aria-label="Chat on WhatsApp"
-            className="grid size-12 shrink-0 place-items-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+          <LiveChatButton
+            aria-label="Open live chat"
+            className="bg-brand-gradient grid size-12 shrink-0 place-items-center rounded-full text-white shadow-lg transition-transform hover:scale-105"
           >
             <MessageCircle className="size-6" />
-          </a>
+          </LiveChatButton>
         </div>
       </div>
 

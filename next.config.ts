@@ -5,7 +5,18 @@ const nextConfig: NextConfig = {
   // without the two overwriting each other's compiled output.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
-    formats: ["image/avif", "image/webp"],
+    /*
+      No on-demand resizing. `/_next/image` is a route a Node server answers,
+      and the host this is deployed to returns 403 for it — so every picture on
+      the site was a broken request. Unoptimized emits a plain <img> pointing
+      straight at the file in public/, which any web server can serve.
+
+      This is only safe because the files themselves were prepared for it:
+      everything in public/images is WebP, capped at 1600px, 38MB down to 11MB
+      for the set. Turning this on without that step would have shipped the
+      original 2MB PNGs to every visitor.
+    */
+    unoptimized: true,
   },
   async redirects() {
     return [
